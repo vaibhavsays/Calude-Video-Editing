@@ -4,11 +4,9 @@
   1. One take, one pause tightened (edl.json, see tools/edl.py), cuts on the 30 fps grid, 10 ms audio fades.
   2. Voice: denoise (static/hiss), gentle gate against the room tail, less boxiness, a little presence,
      compression, ~-14 LUFS. SFX (whoosh / pop / thud / ding) under the voice on the graphic beats.
-  3. Picture: the wall is already neutral (R/B 1.00), so no white-balance shift. The skin reads pink-red
-     (R/G 1.35-1.49, G/B ~1.02): a mild selective-colour fix on the reds only (less magenta, a touch of yellow,
-     a little lighter) brings it to natural skin (R/G ~1.2-1.3, G/B ~1.1-1.15) without making it yellow;
-     no saturation boost. Brighter mids, lifted shadows, gentle S-curve with a soft highlight roll-off,
-     deblock + light denoise + crisp sharpening on a 4K-upscaled frame for the "shot in 4K" look.
+  3. Picture: colours and skin tone kept exactly as shot (the user rejected the skin fix and the grade):
+     no white balance, no colour, brightness or contrast change. Only light deblock/denoise and mild
+     sharpening on a 4K-upscaled frame.
   4. Camera: hook opens with a white flash and a fast zoom-out reveal; then alternating slow push-ins and
      wide holds per beat, eased kick at every change, framed to keep the top of the frame free for graphics.
   5. HyperFrames overlay (renders/overlay.mov) on top, one CRF 11 encode at the source bitrate (~37 Mbps), MP4
@@ -44,10 +42,8 @@ AUDIO_LATENCY = 0.038
 AAC_PRIMING = 1024 / 44100
 SPLIT = []
 
-TAIL = ("eq=brightness=0.02:saturation=0.96:gamma=1.07,"
-        "curves=master='0/0.012 0.12/0.11 0.3/0.305 0.5/0.55 0.75/0.81 0.9/0.925 1/0.975',cas=strength=0.6")
-PRE = ("deblock=filter=weak:block=8,hqdn3d=1.4:1.1:3:3,"
-       "selectivecolor=reds='0 -0.12 0.03 -0.04':correction_method=absolute")  # skin: less red/magenta, natural
+TAIL = "cas=strength=0.35"  # original colours kept exactly as shot (user request): no grade, only mild sharpening
+PRE = "deblock=filter=weak:block=8,hqdn3d=1.0:0.8:2:2"  # light cleanup only, no colour change
 
 
 def take_of(t):
@@ -111,7 +107,7 @@ def main(out_path):
     g = [f"[0:v]split={n}" + "".join(f"[vs{i}]" for i in range(n))]
     for i, (a, b) in enumerate(PIECES):
         rr, gg, bb = TAKES[take_of(a)][1]
-        g.append(f"[vs{i}]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS,{PRE},colorchannelmixer=rr={rr}:gg={gg}:bb={bb}[vc{i}]")
+        g.append(f"[vs{i}]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS,{PRE}[vc{i}]")
     g.append("".join(f"[vc{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,fps=30,{TAIL},split={1 + len(SPLIT)}[u0]" +
              "".join(f"[u{k + 1}]" for k in range(len(SPLIT))))
     g.append(f"[u0]scale=2160:3840:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}':d=1:s=1080x1920:fps=30[f0]")
@@ -141,7 +137,7 @@ def main(out_path):
     cmd = ["ffmpeg", "-y", "-v", "error", *inputs,
            "-filter_complex", ";\n".join(g), "-map", "[v]", "-map", "[a]",
            "-t", f"{DUR:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "11", "-profile:v", "high", "-pix_fmt", "yuv420p",
-           "-tune", "film", "-r", "30", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+           "-tune", "film", "-r", "30",
            "-c:a", "aac", "-b:a", "256k", "-ar", "44100",
            "-movflags", "+faststart+negative_cts_offsets", "-use_editlist", "0", str(out_path)]
     subprocess.run(cmd, check=True)

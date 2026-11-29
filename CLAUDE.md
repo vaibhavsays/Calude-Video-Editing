@@ -17,10 +17,11 @@ Short-form video editing (9:16 Reels/Shorts). Source footage lives in `raw/`, fi
 - Keep quality: lay graphics over the untouched original and encode once, at CRF 15 or lower. Never render the footage through JPEG frame capture.
 
 ## Look & sound (user's standing brief, every video)
-- **Color correction:** neutralise white balance off a white/grey surface (the iPhone footage runs warm).
-- **Color grading:** natural skin tones, never red/orange (no saturation or vibrance boost); brighter mids, lifted (not muddy) shadows, cinematic contrast (gentle S-curve).
-- **Quality/sharpness:** artifact removal (deblock), noise reduction, gentle sharpening; upscaling (Lanczos) only when the source is below 1080x1920. No motion blur.
-- Reference grade: `GRADE` in `hyperframes/content-tier-list/composite.py`.
+- **Colour: keep the footage's own colours and skin tone exactly as shot** (user's firm instruction, Nov 2026). No white
+  balance shift, no skin fix, no grade, no brightness/contrast/saturation change unless the user asks for one. Copy the
+  source's colour tags (untagged source -> untagged output) so players show it the same. Reference: `hyperframes/day13b-reel/composite.py`.
+- **Quality/sharpness:** light artifact removal (deblock) and noise reduction, mild sharpening; upscaling (Lanczos) only
+  when the source is below 1080x1920. No motion blur. Match the source's file size/bitrate when the user asks (CRF ~11).
 - Voice crisp and front-and-center: denoise static/hiss, tame room echo (gentle gate), cut boxiness, a little presence, ~-14 LUFS.
 - Professional, stable talking-head framing for Reels/YouTube.
 - Lip sync: verify on the finished file (lip closures vs audio dips, frame by frame). Cut picture and sound on the same 30 fps frame grid, remove the voice chain's latency, and write MP4s without edit lists (`-movflags +faststart+negative_cts_offsets -use_editlist 0`, AAC priming pre-trimmed) because phone players ignore edit lists. Reference: `hyperframes/nov4-reel/composite.py`.
