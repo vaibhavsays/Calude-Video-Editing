@@ -1,0 +1,14 @@
+0.246	3.766	So how to use *FAQs* | and *FAQ sections* | in your website | in the *right way*.
+4.146	7.366	So welcome to *Day 13th* | of 100 Days of | *Decoding AI SEO* with Vaibhav.
+7.586	11.106	Dekho abhi bhi agar hum | apni website mein *FAQ page* banate hain | ya phir kisi page mein FAQ
+11.145	14.506	section banate hain, | toh usmein hum generally | ek *generic questions and answers* cover
+14.546	18.046	karte hain. | But aisa nahi hota hai. | Humein waise questions aur answers | cover karne
+18.066	21.846	hain | jo humne *already answer nahi* kiye hue hain | apni website ya uske pages mein. | Humein
+22.026	25.266	karna yeh hai ki | humein jo humne *page* banaya hai | uski *query* ko *Google* par | search karna
+25.285	29.105	hai. | Uske baad usmein jo | *People Also Ask* mein | questions aa rahe hain, | un questions
+29.186	32.746	ke according, | humein khud ko | answer ek generate karna hai. | *Khud answer banana* hai,
+32.806	35.646	*content writers* se banwane hain, | aap bana sakte hain, | aap bana lein. | Un questions ko
+35.686	39.906	*cover* karna hai | apne *FAQ sections* mein, | apne *FAQ pages* mein. | And jab wo particular
+40.046	42.986	FAQ search hoga, | wo particular *question* | search hoga *Google* par again, | toh aapka
+43.066	47.086	hi *answer recommend* kiya jayega | *FAQ sections* mein | ya *People Also Ask* sections
+47.166	50.026	mein. | So *follow* for more such content | and I will see you | in the next one.
