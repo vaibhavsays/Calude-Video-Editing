@@ -2,7 +2,8 @@
 """Final composite for AI SEO ad #2 (ads are short term, SEO is long term; "click the link below").
 
   1. Pauses tightened, three takes (cuts at 9.1 s and 18.4 s, edl.json / tools/edl.py), cuts on the 30 fps grid.
-  2. Voice: denoise, gentle gate, less boxiness, a little presence, compression, ~-14 LUFS. Ad SFX on the beats.
+  2. Voice: the original voice (user request) - background noise removal only (afftdn), a 60 Hz rumble cut, plain
+     +8.5 dB gain and a peak-only limiter; no EQ, gate or compression. Ad SFX on the beats.
   3. Picture: colours and skin tone exactly as shot (no WB, grade, brightness or contrast change; source is
      untagged, so the output is too). Light deblock/denoise + mild sharpening only.
   4. Camera: white flash + fast zoom-out reveal on the hook, flash + kick at both take changes, alternating
@@ -37,7 +38,7 @@ TAKES = [
     (273 / 30, (1.0, 1.0, 1.0), 0.0, .40, .52),   # take 2
     (552 / 30, (1.0, 1.0, 1.0), 0.0, .40, .58),   # take 3
 ]
-AUDIO_LATENCY = 0.038
+AUDIO_LATENCY = 0.030  # measured for the noise-removal-only chain
 AAC_PRIMING = 1024 / 44100
 SPLIT = []
 
@@ -120,10 +121,10 @@ def main(out_path):
     for i, (a, b) in enumerate(KEEP):
         d = b - a
         g.append(f"[as{i}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0, d - 0.012):.3f}:d=0.012[ac{i}]")
-    g.append("".join(f"[ac{i}]" for i in range(len(KEEP))) + f"concat=n={len(KEEP)}:v=0:a=1,highpass=f=80,afftdn=nr=14:nf=-42:tn=1,anlmdn=s=4:p=0.002:r=0.006,"
-             "agate=threshold=0.012:ratio=1.8:attack=6:release=140:range=0.35,"
-             "equalizer=f=280:t=q:w=1.1:g=-2.5,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=9000:t=h:w=1:g=1,"
-             "acompressor=threshold=0.09:ratio=2.5:attack=8:release=160:makeup=1.6,volume=11.0dB,alimiter=limit=0.85:level=0,"
+    g.append("".join(f"[ac{i}]" for i in range(len(KEEP))) + f"concat=n={len(KEEP)}:v=0:a=1,"
+             # original voice (user request): no EQ, gate, compressor or de-esser; only background noise removal,
+             # a rumble cut far below the voice, plain gain, and a peak-only limiter
+             "highpass=f=60,afftdn=nr=12:nf=-50:tn=1,volume=8.5dB,alimiter=limit=0.84:attack=5:release=50:level=0,"
              f"atrim=start={AUDIO_LATENCY:.4f},asetpts=PTS-STARTPTS,apad=pad_dur={AUDIO_LATENCY:.4f}[voice]")
     inputs = ["-i", str(SRC), "-i", str(HERE / "renders/overlay.mov")]
     for k, (name, t, gn) in enumerate(SFX):
