@@ -22,7 +22,10 @@ Short-form video editing (9:16 Reels/Shorts). Source footage lives in `raw/`, fi
   source's colour tags (untagged source -> untagged output) so players show it the same. Reference: `hyperframes/day13b-reel/composite.py`.
 - **Quality/sharpness:** light artifact removal (deblock) and noise reduction, mild sharpening; upscaling (Lanczos) only
   when the source is below 1080x1920. No motion blur. Match the source's file size/bitrate when the user asks (CRF ~11).
-- Voice crisp and front-and-center: denoise static/hiss, tame room echo (gentle gate), cut boxiness, a little presence, ~-14 LUFS.
+- **Voice: keep the original voice** (user's firm instruction, Nov 2026; the processed voice sounded odd to him). Only
+  remove background/surrounding noise (`highpass=f=60,afftdn=nr=12:nf=-50:tn=1`), then plain gain and a peak-only
+  limiter (`alimiter=...:level=0`). No EQ, gate, compressor or extra denoisers. Aim near -14 LUFS but stop around
+  -16 rather than limit hard. Re-measure the chain's latency for lip sync. Reference: `hyperframes/ad2-reel/composite.py`.
 - Professional, stable talking-head framing for Reels/YouTube.
 - Lip sync: verify on the finished file (lip closures vs audio dips, frame by frame). Cut picture and sound on the same 30 fps frame grid, remove the voice chain's latency, and write MP4s without edit lists (`-movflags +faststart+negative_cts_offsets -use_editlist 0`, AAC priming pre-trimmed) because phone players ignore edit lists. Reference: `hyperframes/nov4-reel/composite.py`.
 - Chat file uploads are limited to 30 MB.
