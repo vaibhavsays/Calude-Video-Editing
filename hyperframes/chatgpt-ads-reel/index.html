@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="edl.js"></script>
+    <style>
+      @font-face { font-family: "P5"; src: url("assets/fonts/poppins-latin-500-normal.woff2"); }
+      @font-face { font-family: "P6"; src: url("assets/fonts/poppins-latin-600-normal.woff2"); }
+      @font-face { font-family: "P7"; src: url("assets/fonts/poppins-latin-700-normal.woff2"); }
+      @font-face { font-family: "P8"; src: url("assets/fonts/poppins-latin-800-normal.woff2"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2"); }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/jetbrains-mono-latin-600-normal.woff2"); }
+      :root { --y: #ffd426; --ink: #14121a; --ok: #12a150; --bad: #e5383b; --blue: #1a73e8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      body { font-family: "P7", sans-serif; color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .el { position: absolute; opacity: 0; }
+      .center { left: 0; right: 0; display: flex; justify-content: center; }
+      .pill { font-family: "P8"; font-size: 44px; color: var(--ink); background: #fff; padding: 12px 34px; border-radius: 60px; box-shadow: 0 14px 36px rgba(0,0,0,.35); white-space: nowrap; }
+      .pill.dark { color: #fff; background: rgba(14,12,20,.9); }
+      .pill b { color: var(--blue); } .pill.dark b { color: var(--y); }
+      .glass { background: rgba(14,12,22,.88); border: 2px solid rgba(255,255,255,.12); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); color: #fff; }
+            .stamp { position: absolute; font-family: "Anton"; font-size: 84px; border: 9px solid; border-radius: 22px; padding: 2px 28px; background: rgba(255,255,255,.96); opacity: 0; white-space: nowrap; z-index: 5; }
+      #prog { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: linear-gradient(90deg, #ffd426, #ff7a00); z-index: 90; box-shadow: 0 0 18px rgba(255,170,0,.7); }
+
+      .top { position: absolute; left: 50px; right: 50px; top: 50px; }
+      .low { position: absolute; left: 50px; right: 50px; top: 1020px; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 80; }
+      .card { background: #fff; color: var(--ink); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); padding: 26px 32px; opacity: 0; }
+      .dark { background: rgba(14,12,22,.92); color: #fff; border: 2px solid rgba(255,255,255,.12); }
+      .h { font-family: "P8"; font-size: 44px; line-height: 1.15; } .h b { color: var(--y); } .card:not(.dark) .h b { color: var(--blue); }
+      #hl { display: flex; justify-content: center; opacity: 0; }
+      #hl div { font-family: "Anton"; font-size: 92px; line-height: 1; color: #fff; background: rgba(14,12,22,.92); padding: 12px 38px 20px; border-radius: 30px; box-shadow: 0 24px 60px rgba(0,0,0,.45); white-space: nowrap; }
+      #hl span { color: var(--y); }
+      .lg2 { display: flex; gap: 20px; margin-top: 18px; }
+      .chip2 { display: flex; align-items: center; gap: 12px; font-family: "P8"; font-size: 38px; padding: 14px 24px; border-radius: 22px; background: #fff; color: var(--ink); opacity: 0; }
+      .chip2 img { width: 46px; height: 46px; }
+      /* hook */
+      #old { position: relative; }
+      #new { display: flex; align-items: center; gap: 22px; margin-top: 20px; opacity: 0; }
+      #new .ic { width: 110px; height: 110px; border-radius: 30px; background: #fff; display: grid; place-items: center; }
+      #new .ic img { width: 72px; height: 72px; }
+      #new .t { font-family: "Anton"; font-size: 76px; line-height: 1; color: #fff; } #new .t span { color: #10a37f; }
+      /* screenshot */
+      #shot { padding: 18px; }
+      #shot img { display: block; width: 100%; border-radius: 18px; }
+      #shot .cap0 { font-family: "P8"; font-size: 32px; color: var(--ink); margin: 2px 6px 12px; } #shot .cap0 b { color: #10a37f; }
+      #price { position: absolute; right: -10px; bottom: -30px; font-family: "Anton"; font-size: 70px; line-height: 1; color: #fff; background: #10a37f; padding: 10px 28px 16px; border-radius: 24px; transform: rotate(-5deg); box-shadow: 0 20px 50px rgba(0,0,0,.4); opacity: 0; }
+      #price small { display: block; font-family: "P8"; font-size: 26px; }
+      /* timeline */
+      .tlr { display: flex; align-items: center; gap: 20px; margin-top: 18px; font-family: "P8"; font-size: 40px; opacity: 0; }
+      .tlr em { font-style: normal; font-size: 54px; } .tlr small { display: block; font-family: "P6"; font-size: 26px; color: #bdb8c9; }
+      .tlr .dot { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; background: #10a37f; box-shadow: 0 0 0 8px rgba(16,163,127,.25); }
+      /* full-screen chat b-roll */
+      #broll { position: absolute; inset: 0; background: #212121; opacity: 0; z-index: 40; font-family: "P5"; color: #ececec; }
+      #broll .tb { position: absolute; left: 0; right: 0; top: 0; height: 120px; display: flex; align-items: center; gap: 18px; padding: 0 50px; font-family: "P7"; font-size: 40px; border-bottom: 2px solid #2f2f2f; }
+      #broll .tb img { width: 52px; height: 52px; filter: invert(1); }
+      #broll .q { position: absolute; right: 50px; top: 190px; max-width: 760px; background: #303030; border-radius: 40px; padding: 26px 36px; font-size: 40px; opacity: 0; }
+      #broll .a { position: absolute; left: 50px; right: 60px; top: 340px; font-size: 38px; line-height: 1.5; opacity: 0; }
+      #broll .a b { font-family: "P7"; color: #fff; }
+      #broll .tag { display: inline-block; margin-top: 14px; font-family: "P8"; font-size: 30px; color: #10a37f; background: rgba(16,163,127,.15); border-radius: 14px; padding: 8px 18px; opacity: 0; }
+      #broll .ad { position: absolute; left: 50px; right: 50px; top: 760px; background: #2a2a2a; border: 2px solid #3d3d3d; border-radius: 30px; padding: 26px 30px; opacity: 0; }
+      #broll .ad .sp { font-family: "P7"; font-size: 26px; color: #a0a0a0; letter-spacing: 2px; }
+      #broll .ad .row { display: flex; align-items: center; gap: 22px; margin-top: 14px; }
+      #broll .ad .lo { width: 100px; height: 100px; border-radius: 22px; background: linear-gradient(135deg, #ffd426, #ff7a00); display: grid; place-items: center; font-size: 54px; flex: none; }
+      #broll .ad .tt { font-family: "P8"; font-size: 38px; color: #fff; } #broll .ad .ds { font-size: 28px; color: #b4b4b4; margin-top: 4px; }
+      #broll .ad .bt { margin-top: 18px; display: inline-block; font-family: "P8"; font-size: 30px; color: #111; background: #fff; border-radius: 40px; padding: 12px 28px; }
+      #broll .lbl { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; font-family: "Anton"; font-size: 64px; color: var(--y); opacity: 0; }
+      #broll .note { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-family: "P6"; font-size: 22px; color: #777; }
+      /* no ads topics */
+      .nt { display: flex; gap: 20px; margin-top: 18px; }
+      .nt div { flex: 1; text-align: center; font-family: "P8"; font-size: 40px; padding: 18px; border-radius: 24px; background: #fdeaea; color: #b3261e; opacity: 0; }
+      .nt em { display: block; font-style: normal; font-size: 64px; }
+      /* placement stack */
+      .st { display: flex; align-items: center; gap: 18px; margin-top: 14px; border-radius: 22px; padding: 18px 22px; font-family: "P8"; font-size: 36px; opacity: 0; }
+      .st i { font-style: normal; font-family: "Anton"; font-size: 46px; width: 64px; text-align: center; }
+      .st small { display: block; font-family: "P6"; font-size: 26px; opacity: .8; }
+      #s1 { background: #e3f6ea; color: #0b7a3a; } #s2 { background: #f1f3f4; color: #5f6368; }
+      #need { margin-top: 16px; text-align: center; font-family: "Anton"; font-size: 54px; color: var(--ink); background: var(--y); border-radius: 22px; padding: 6px 0 12px; opacity: 0; }
+      /* both */
+      .bc { display: flex; gap: 20px; margin-top: 18px; }
+      .bc div { flex: 1; border-radius: 26px; padding: 22px; font-family: "P8"; font-size: 34px; line-height: 1.2; opacity: 0; }
+      .bc em { display: block; font-style: normal; font-size: 60px; }
+      .bc small { display: block; font-family: "P6"; font-size: 26px; margin-top: 6px; }
+
+      /* karaoke captions */
+      #captions { position: absolute; left: 40px; right: 40px; top: 0; height: 100%; z-index: 60; }
+      .cap { position: absolute; left: 0; right: 0; top: 1650px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; opacity: 0;
+             font-family: "P8"; font-size: 56px; line-height: 1.12; text-align: center; color: #fff; text-transform: uppercase; }
+      .cap .w { display: inline-block; padding: 0 10px; border-radius: 14px;
+                text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .hl { color: var(--y); }
+      .cap .w.on { background: var(--y); color: var(--ink); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="54.057" data-width="1080" data-height="1920">
+      <section id="gfx" class="clip" data-start="0" data-duration="54.057" data-track-index="1">
+        <div id="prog"></div>
+        <div id="flash"></div>
+        <div class="top" id="hl"><div>ChatGPT <span>ADS</span> are here 🚨</div></div>
+
+        <div class="low card dark" id="hook">
+          <div class="lg2" id="old"><div class="chip2" id="m1">♾️ Meta Ads</div><div class="chip2" id="m2"><img src="assets/logos/google-ads.svg" />Google Ads</div></div>
+          <div id="new"><div class="ic"><img src="assets/logos/openai.svg" /></div><div class="t">ChatGPT <span>Ads</span><br />are LIVE</div></div>
+        </div>
+
+        <div class="low card" id="shot" style="top:990px">
+          <div class="cap0">ChatGPT <b>Ads Manager</b> (Beta)</div>
+          <img src="assets/shots/chatgpt_ads_manager.png" />
+          <div id="price">₹725/day<small>to start in India 🇮🇳</small></div>
+        </div>
+
+        <div class="low card dark" id="tline">
+          <div class="h">🗓️ The <b>rollout</b></div>
+          <div class="tlr" id="t1"><em>🇺🇸</em><div>US<small>OpenAI started testing</small></div><span class="dot"></span></div>
+          <div class="tlr" id="t2"><em>🇮🇳</em><div>India · 4 September<small>officially launched</small></div><span class="dot"></span></div>
+          <div class="tlr" id="t3"><em>🌍</em><div>Now<small>open for everyone</small></div><span class="dot"></span></div>
+        </div>
+
+        <div class="low card dark" id="who">
+          <div class="h">👀 Who sees <b>ChatGPT ads?</b></div>
+          <div class="lg2"><div class="chip2" id="w1">✅ Go users</div><div class="chip2" id="w2">✅ Free users</div></div>
+        </div>
+
+        <div id="broll">
+          <div class="tb"><img src="assets/logos/openai.svg" />ChatGPT</div>
+          <div class="note">illustration</div>
+          <div class="q" id="bq">Best CA firm in Indore for GST filing?</div>
+          <div class="a" id="ba">Here are some well-reviewed options in Indore:<br /><b>1. Sharma &amp; Associates</b>: GST, audits, 4.8★<br /><b>2. Verma Tax Consultants</b>: small business focus<br /><b>3. …</b><br /><span class="tag" id="btag">✓ Organic answer: unchanged by ads</span></div>
+          <div class="ad" id="bad"><div class="sp">SPONSORED</div>
+            <div class="row"><div class="lo">📊</div><div><div class="tt">QuickFile GST Experts</div><div class="ds">File your GST in 24 hours · Indore</div></div></div>
+            <div class="bt">Learn more</div></div>
+          <div class="lbl" id="blbl">Ads show BELOW the answer 👆</div>
+        </div>
+
+        <div class="low card dark" id="noads">
+          <div class="h">🚫 No ads allowed on</div>
+          <div class="nt"><div id="n1"><em>🩺</em>Health</div><div id="n2"><em>🏛️</em>Politics</div></div>
+        </div>
+
+        <div class="low card" id="place">
+          <div class="h">Where you show up in <b>ChatGPT</b></div>
+          <div class="st" id="s1"><i>1</i><div>Organic AI answer 🏆<small>earned with AEO + GEO</small></div></div>
+          <div class="st" id="s2"><i>2</i><div>Sponsored ad<small>visible, but below the answer</small></div></div>
+          <div id="need">You still need AEO + GEO</div>
+        </div>
+
+        <div class="low card dark" id="both">
+          <div class="h">Smart brands do <b>BOTH</b> 🧠</div>
+          <div class="bc">
+            <div id="b1" style="background:#fff3c4;color:var(--ink)"><em>💸</em>Ads<small>buy visibility, fast</small></div>
+            <div id="b2" style="background:#e3f6ea;color:#0b7a3a"><em>🏆</em>AI SEO<small>earn trust that can't be bought</small></div>
+          </div>
+        </div>
+      </section>
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      function T(x) { let acc = 0; for (const [a, b] of KEEP) { if (x < a) return acc; if (x <= b) return acc + x - a; acc += b - a; } return acc; }
+      window.T = T;
+      const at = (x) => T(x);
+      const CUES = window.CUES = [];
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 54.057;
+
+      function buildCaptions() {
+        const root = document.getElementById("captions");
+        CUES.forEach(([start, end, ws]) => {
+          const el = document.createElement("div");
+          el.className = "cap";
+          let on = false;
+          const words = ws.map(([t, w]) => {
+            const hl = on || w.startsWith("*");
+            if (w.startsWith("*")) on = true;
+            if (/\*[,?.!:]?$/.test(w)) on = false;
+            return { t, w: w.replace(/\*/g, ""), hl };
+          });
+          el.innerHTML = words.map((o) => `<span class="w${o.hl ? " hl" : ""}">${o.w}</span>`).join(" ");
+          root.appendChild(el);
+          tl.set(el, { opacity: 1 }, start);
+          tl.fromTo(el, { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2.4)", immediateRender: false }, start);
+          tl.set(el, { opacity: 0 }, end);
+          const spans = [...el.querySelectorAll(".w")];
+          spans.forEach((sp, k) => {
+            const t0 = words[k].t, t1 = k + 1 < words.length ? words[k + 1].t : Math.min(end, t0 + 0.45);
+            tl.set(sp, { className: "w on" + (words[k].hl ? " hl" : "") }, t0);
+            tl.set(sp, { className: "w" + (words[k].hl ? " hl" : "") }, t1);
+          });
+        });
+      }
+
+      const out = (el, t, d = 0.2) => tl.to(el, { opacity: 0, scale: 0.9, duration: d, ease: "power2.in" }, t - d);
+      const popIn = (el, t, from = {}) => tl.fromTo(el, { opacity: 0, scale: 0.5, y: 40, ...from }, { opacity: 1, scale: 1, y: 0, x: 0, rotation: 0, duration: 0.35, ease: "back.out(2.2)", immediateRender: false }, t);
+      const enter = (el, t) => tl.fromTo(el, { opacity: 0, y: -60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t);
+      const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+
+      function build() {
+        buildCaptions();
+        tl.fromTo("#prog", { width: "0%" }, { width: "100%", duration: DUR, ease: "none" }, 0);
+        const show = (id, t0, t1) => {
+          tl.fromTo(id, { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)", immediateRender: false }, at(t0));
+          if (t1) tl.to(id, { opacity: 0, y: 30, scale: 0.95, duration: 0.2, ease: "power2.in" }, at(t1) - 0.2);
+        };
+        const pop = (id, t, from = {}) => tl.fromTo(id, { opacity: 0, scale: 0.4, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, at(t));
+        const slide = (id, t) => tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, at(t));
+        const flash = (t) => tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+
+        // hook: Meta + Google Ads... and now ChatGPT ads
+        flash(0);
+        tl.fromTo("#hl", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, at(0.05));
+        tl.to("#hl", { opacity: 0, y: -30, duration: 0.2 }, at(4.6));
+        show("#hook", 0.2, 4.62);
+        pop("#m1", 0.32); pop("#m2", 0.78);
+        tl.to(["#m1", "#m2"], { opacity: 0.3, scale: 0.9, filter: "grayscale(1)", duration: 0.3 }, at(1.9));
+        tl.fromTo("#new", { opacity: 0, scale: 2, y: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(2.23));
+        tl.to("#hook", { x: 12, duration: 0.05, yoyo: true, repeat: 5 }, at(2.5));
+
+        // the user's Ads Manager screenshot (once) + price
+        show("#shot", 4.69, 9.3);
+        tl.fromTo("#shot img", { scale: 1.08 }, { scale: 1, duration: 4, ease: "none", immediateRender: false }, at(4.69));
+        tl.fromTo("#price", { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(6.95));
+
+        // rollout
+        flash(at(9.3) - 0.05);
+        show("#tline", 9.59, 17.3);
+        slide("#t1", 10.88); slide("#t2", 13.49); slide("#t3", 15.78);
+
+        // who sees them
+        show("#who", 17.35, 22.2);
+        pop("#w1", 18.57); pop("#w2", 19.24);
+
+        // full-screen B-roll: organic answer, then a sponsored card below
+        tl.fromTo("#broll", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, at(22.21));
+        tl.fromTo("#bq", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, at(22.3));
+        tl.fromTo("#ba", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: false }, at(22.9));
+        tl.fromTo("#btag", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(23.34));
+        tl.fromTo("#bad", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, at(26.87));
+        tl.fromTo("#blbl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, at(27.23));
+        tl.to("#broll", { opacity: 0, duration: 0.25 }, at(28.39) - 0.25);
+
+        // no ads on health / politics
+        show("#noads", 28.43, 31.7);
+        pop("#n1", 28.59); pop("#n2", 29.8);
+
+        // placement: organic first, ads below -> still need AEO + GEO
+        flash(at(32.13) - 0.05);
+        show("#place", 32.36, 45.7);
+        slide("#s1", 33.65); slide("#s2", 35.32);
+        tl.to("#s2", { y: 10, duration: 0.25, yoyo: true, repeat: 3 }, at(41.49));
+        tl.fromTo("#need", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(43.35));
+
+        // smart brands do both
+        show("#both", 45.74, null);
+        pop("#b1", 48.86); pop("#b2", 51.24);
+        tl.to("#b2", { scale: 1.06, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(52.59));
+        window.__timelines["main"] = tl;
+      }
+    </script>
+    <script src="captions.js"></script>
+    <script>document.fonts.ready.then(build);</script>
+  </body>
+</html>
