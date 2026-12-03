@@ -1,0 +1,17 @@
+{
+  "theme": "pink",
+  "logos": ["openai.svg", "google-color.svg", "shopify.svg", "gemini-color.svg"],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "Why AI Skips Your Online Store",
+  "title_size": "66px",
+  "title_top": "290px",
+  "subtitle": "AI SEO · DAY 14",
+  "sub_top": "400px",
+  "big_word": "SKIPPED",
+  "big_size": "210px",
+  "big_top": "475px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
