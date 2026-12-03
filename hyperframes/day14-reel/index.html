@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="edl.js"></script>
+    <style>
+      @font-face { font-family: "P5"; src: url("assets/fonts/poppins-latin-500-normal.woff2"); }
+      @font-face { font-family: "P6"; src: url("assets/fonts/poppins-latin-600-normal.woff2"); }
+      @font-face { font-family: "P7"; src: url("assets/fonts/poppins-latin-700-normal.woff2"); }
+      @font-face { font-family: "P8"; src: url("assets/fonts/poppins-latin-800-normal.woff2"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2"); }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/jetbrains-mono-latin-600-normal.woff2"); }
+      :root { --y: #ffd426; --ink: #14121a; --ok: #12a150; --bad: #e5383b; --blue: #1a73e8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      body { font-family: "P7", sans-serif; color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .el { position: absolute; opacity: 0; }
+      .center { left: 0; right: 0; display: flex; justify-content: center; }
+      .pill { font-family: "P8"; font-size: 44px; color: var(--ink); background: #fff; padding: 12px 34px; border-radius: 60px; box-shadow: 0 14px 36px rgba(0,0,0,.35); white-space: nowrap; }
+      .pill.dark { color: #fff; background: rgba(14,12,20,.9); }
+      .pill b { color: var(--blue); } .pill.dark b { color: var(--y); }
+      .glass { background: rgba(14,12,22,.88); border: 2px solid rgba(255,255,255,.12); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); color: #fff; }
+            .stamp { position: absolute; font-family: "Anton"; font-size: 84px; border: 9px solid; border-radius: 22px; padding: 2px 28px; background: rgba(255,255,255,.96); opacity: 0; white-space: nowrap; z-index: 5; }
+      #prog { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: linear-gradient(90deg, #ffd426, #ff7a00); z-index: 90; box-shadow: 0 0 18px rgba(255,170,0,.7); }
+
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 80; }
+      .card { background: #fff; color: var(--ink); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); padding: 26px 32px; opacity: 0; }
+      .dark { background: rgba(14,12,22,.92); color: #fff; border: 2px solid rgba(255,255,255,.12); }
+      .h { font-family: "P8"; font-size: 44px; line-height: 1.15; } .h b { color: var(--y); } .card:not(.dark) .h b { color: var(--blue); }
+      .top { position: absolute; left: 50px; right: 50px; top: 50px; }
+      /* hook */
+      #hook { padding: 24px 30px 26px; }
+      #hook .hd { font-family: "Anton"; font-size: 84px; line-height: 1; text-align: center; white-space: nowrap; }
+      #hook .hd span { color: #ff5a5f; }
+      #hook .shelf { position: relative; display: flex; justify-content: center; gap: 26px; margin-top: 22px; height: 190px; }
+      .pt { position: relative; width: 170px; height: 180px; border-radius: 26px; background: #fff; display: grid; place-items: center; font-size: 92px; opacity: 0; }
+      .pt i { position: absolute; left: -10px; right: -10px; bottom: 10px; text-align: center; font-style: normal; font-family: "P8"; font-size: 26px; color: #fff; background: var(--bad); border-radius: 12px; padding: 4px 0; opacity: 0; }
+      #bot { position: absolute; top: -18px; left: 40px; font-size: 76px; opacity: 0; filter: drop-shadow(0 8px 16px rgba(0,0,0,.5)); }
+      /* day + correction */
+      #day { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      #day .tile { display: flex; align-items: center; gap: 26px; background: #fff; padding: 22px 40px; border-radius: 34px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+      #day .num { position: relative; font-family: "Anton"; font-size: 150px; line-height: .95; color: #fff; background: linear-gradient(135deg, #ff7a00, #e5383b); padding: 6px 34px 14px; border-radius: 26px; white-space: nowrap; }
+      #day .num .old { position: relative; display: inline-block; opacity: .9; }
+      #day .num .old i { position: absolute; left: -6px; right: -6px; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px; background: #14121a; transform: scaleX(0); transform-origin: left center; }
+      #day .num .new { display: inline-block; width: 0; overflow: hidden; vertical-align: top; }
+      #day .txt { font-family: "P8"; font-size: 52px; line-height: 1.08; }
+      #day .txt small { display: block; font-family: "P6"; font-size: 32px; color: #6b6470; }
+      #fixnote { font-family: "P8"; font-size: 38px; color: var(--ink); background: var(--y); padding: 12px 28px; border-radius: 22px; box-shadow: 0 14px 34px rgba(0,0,0,.35); transform: rotate(-2deg); opacity: 0; }
+      /* thin product page */
+      #thin { display: flex; gap: 26px; padding: 26px; }
+      #thin .imgs { flex: none; width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+      #thin .imgs div { height: 140px; border-radius: 18px; background: #f1f3f4; display: grid; place-items: center; font-size: 64px; }
+      #thin .imgs div.gh { background: repeating-linear-gradient(45deg, #f6f6f6, #f6f6f6 10px, #ececec 10px, #ececec 20px); font-size: 30px; color: #b0b0b0; font-family: "P7"; }
+      #thin .info { flex: 1; min-width: 0; }
+      #thin .nm { font-family: "P8"; font-size: 44px; } #thin .pr { font-family: "P8"; font-size: 38px; color: var(--ok); margin-top: 4px; }
+      #thin .ds { margin-top: 14px; font-family: "P5"; font-size: 34px; color: #5f6368; border: 3px dashed transparent; border-radius: 14px; padding: 6px 10px; }
+      #thin .blank { margin-top: 10px; height: 18px; border-radius: 9px; background: #f1f3f4; }
+      .flag { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; margin-right: 8px; font-family: "P8"; font-size: 28px; color: #fff; background: var(--bad); border-radius: 14px; padding: 6px 16px; opacity: 0; }
+      #aibub { position: absolute; right: -6px; bottom: -34px; display: flex; align-items: center; gap: 12px; font-family: "P8"; font-size: 34px; color: #fff; background: #14121a; border-radius: 30px; padding: 12px 24px; box-shadow: 0 14px 30px rgba(0,0,0,.4); opacity: 0; }
+      /* nothing to show -> user clicks real info */
+      #flow { padding: 30px 34px; }
+      #flow .row { display: flex; align-items: center; gap: 22px; margin-top: 18px; font-family: "P8"; font-size: 40px; opacity: 0; }
+      #flow .row em { font-style: normal; font-size: 64px; }
+      #flow .row small { display: block; font-family: "P6"; font-size: 28px; color: #bdb8c9; }
+      /* rich page checklist */
+      #rich { padding: 26px 30px; }
+      #rich .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+      .ck6 { display: flex; align-items: center; gap: 14px; background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 18px; font-family: "P8"; font-size: 34px; opacity: 0; }
+      .ck6 em { font-style: normal; font-size: 44px; } .ck6 b { margin-left: auto; color: var(--ok); font-size: 34px; }
+      /* CRO */
+      #cro { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 30px; }
+      #cro .pre { font-family: "P8"; font-size: 40px; color: #cfcbe0; }
+      #cro .big { font-family: "Anton"; font-size: 150px; line-height: .95; color: var(--y); letter-spacing: 6px; }
+      #cro .full { display: flex; gap: 18px; font-family: "Anton"; font-size: 64px; line-height: 1; color: #fff; }
+      #cro .full span { opacity: 0; } #cro .full b { color: var(--y); font-weight: 400; }
+      #cro .where { font-family: "P8"; font-size: 34px; color: var(--ink); background: #fff; border-radius: 20px; padding: 10px 24px; opacity: 0; }
+      /* miss */
+      #miss { padding: 28px 30px; text-align: center; }
+      #miss .row { display: flex; justify-content: center; gap: 30px; margin-top: 20px; }
+      #miss .lg { position: relative; width: 130px; height: 130px; border-radius: 32px; background: #fff; display: grid; place-items: center; opacity: 0; }
+      #miss .lg img { width: 80px; height: 80px; }
+      #miss .lg em { position: absolute; right: -14px; top: -14px; width: 56px; height: 56px; border-radius: 50%; background: var(--bad); color: #fff; display: grid; place-items: center; font-style: normal; font-family: "P8"; font-size: 30px; opacity: 0; }
+      #miss .never { margin-top: 18px; font-family: "Anton"; font-size: 74px; color: #ff7b7f; opacity: 0; }
+      /* structured -> recommended */
+      #struct { padding: 24px 28px; }
+      #struct .tbl { margin-top: 12px; border-radius: 18px; overflow: hidden; }
+      #struct .tr { display: flex; font-family: "P7"; font-size: 29px; border-bottom: 2px solid rgba(255,255,255,.08); opacity: 0; }
+      #struct .tr span { width: 230px; flex: none; padding: 8px 16px; color: #cfcbe0; background: rgba(255,255,255,.06); }
+      #struct .tr b { padding: 8px 16px; font-weight: 400; font-family: "P7"; color: #fff; }
+      #struct .rec { display: flex; align-items: center; gap: 14px; margin-top: 14px; opacity: 0; }
+      #struct .rec div { width: 70px; height: 70px; border-radius: 20px; background: #fff; display: grid; place-items: center; }
+      #struct .rec img { width: 44px; height: 44px; }
+      #struct .rec span { margin-left: auto; font-family: "P8"; font-size: 32px; color: #fff; background: var(--ok); border-radius: 18px; padding: 10px 22px; }
+      /* CTA */
+      #cta { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      #cta .a { font-family: "Anton"; font-size: 78px; line-height: 1.02; text-align: center; color: var(--ink); background: var(--y); padding: 16px 40px 24px; border-radius: 34px; box-shadow: 0 24px 60px rgba(0,0,0,.45); opacity: 0; }
+      #cta .f { font-family: "P8"; font-size: 50px; color: #fff; background: linear-gradient(90deg, #e1306c, #f77737); padding: 16px 40px; border-radius: 60px; box-shadow: 0 20px 50px rgba(0,0,0,.4); opacity: 0; }
+      /* caption correction (said "Day 15th", it is Day 14) */
+      .cap .w.corr { position: relative; }
+      .cap .w .was { position: relative; display: inline-block; color: #ff8a8a; }
+      .cap .w .was i { position: absolute; left: -4px; right: -4px; top: 50%; height: 9px; margin-top: -4px; border-radius: 5px; background: var(--bad); transform: scaleX(0); transform-origin: left center; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+      .cap .w .fix { display: inline-block; margin-left: 12px; padding: 0 12px; border-radius: 12px; color: #fff; background: var(--ok); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); opacity: 0; }
+      .cap .w.corr.on { background: transparent; box-shadow: none; }
+      .cap .w.corr.on .was { color: #ff8a8a; text-shadow: 0 4px 0 rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .tagfix { position: absolute; left: 0; right: 0; top: -64px; display: flex; justify-content: center; }
+      .cap .tagfix span { font-family: "P8"; font-size: 34px; text-transform: none; color: var(--ink); background: var(--y); border-radius: 14px; padding: 4px 16px; text-shadow: none; opacity: 0; }
+
+      /* karaoke captions */
+      #captions { position: absolute; left: 40px; right: 40px; top: 0; height: 100%; z-index: 60; }
+      .cap { position: absolute; left: 0; right: 0; top: 1650px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; opacity: 0;
+             font-family: "P8"; font-size: 56px; line-height: 1.12; text-align: center; color: #fff; text-transform: uppercase; }
+      .cap .w { display: inline-block; padding: 0 10px; border-radius: 14px;
+                text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .hl { color: var(--y); }
+      .cap .w.on { background: var(--y); color: var(--ink); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.311" data-width="1080" data-height="1920">
+      <section id="gfx" class="clip" data-start="0" data-duration="53.311" data-track-index="1">
+        <div id="prog"></div>
+        <div id="flash"></div>
+
+        <div class="top card dark" id="hook">
+          <div class="hd">Why AI <span>SKIPS</span> your store 🛒</div>
+          <div class="shelf">
+            <div class="pt" id="p1">👕<i>SKIPPED</i></div><div class="pt" id="p2">👟<i>SKIPPED</i></div><div class="pt" id="p3">⌚<i>SKIPPED</i></div>
+            <div id="bot">🤖</div>
+          </div>
+        </div>
+
+        <div class="top" id="day" style="opacity:0">
+          <div class="tile"><div class="num">DAY <span class="old">15<i></i></span><span class="new">&nbsp;14</span></div><div class="txt">Decoding<br />AI SEO<small>100-day series</small></div></div>
+          <div id="fixnote">✏️ Correction: it's Day 14, not 15!</div>
+        </div>
+
+        <div class="top card" id="thin">
+          <div class="imgs"><div>👕</div><div>📷</div><div class="gh">no photo</div><div class="gh">no photo</div></div>
+          <div class="info">
+            <div class="nm">Cotton T-Shirt</div><div class="pr">₹799</div>
+            <div class="ds" id="ds">"Nice shirt."</div>
+            <div class="blank"></div><div class="blank" style="width:70%"></div>
+            <div><span class="flag" id="f1">❌ 1-line description</span><span class="flag" id="f2">❌ few photos</span></div>
+          </div>
+          <div id="aibub">🤖 …no idea what this is</div>
+        </div>
+
+        <div class="top card dark" id="flow">
+          <div class="h">AI needs <b>information</b> to show</div>
+          <div class="row" id="w1"><em>🤖</em><div>Thin page<small>nothing to show the user 🤷</small></div></div>
+          <div class="row" id="w2"><em>👆</em><div>Users click the page<small>that has the real details ✅</small></div></div>
+        </div>
+
+        <div class="top card dark" id="rich">
+          <div class="h">✅ What your product page <b>needs</b></div>
+          <div class="grid">
+            <div class="ck6" id="c1"><em>📝</em>Detailed description<b>✓</b></div>
+            <div class="ck6" id="c2"><em>🖼️</em>Images<b>✓</b></div>
+            <div class="ck6" id="c3"><em>📏</em>Sizes<b>✓</b></div>
+            <div class="ck6" id="c4"><em>🚚</em>Delivery method<b>✓</b></div>
+            <div class="ck6" id="c5"><em>📦</em>In stock or not<b>✓</b></div>
+            <div class="ck6" id="c6"><em>📋</em>Specifications<b>✓</b></div>
+          </div>
+        </div>
+
+        <div class="top card dark" id="cro">
+          <div class="pre">In SEO, this is called</div>
+          <div class="big">CRO</div>
+          <div class="full"><span><b>C</b>onversion</span><span><b>R</b>ate</span><span><b>O</b>ptimization</span></div>
+          <div class="where">🛒 mainly on e-commerce product pages</div>
+        </div>
+
+        <div class="top card dark" id="miss">
+          <div class="h">Skip CRO and your product…</div>
+          <div class="row">
+            <div class="lg"><img src="assets/logos/google-color.svg" /><em>✕</em></div>
+            <div class="lg"><img src="assets/logos/openai.svg" /><em>✕</em></div>
+            <div class="lg"><img src="assets/logos/gemini-color.svg" /><em>✕</em></div>
+            <div class="lg"><img src="assets/logos/perplexity-color.svg" /><em>✕</em></div>
+          </div>
+          <div class="never">…won't show up. Ever.</div>
+        </div>
+
+        <div class="top card dark" id="struct">
+          <div class="h">📐 <b>Structured</b> = AI recommends it</div>
+          <div class="tbl">
+            <div class="tr"><span>Product</span><b>Cotton T-Shirt, 180 GSM</b></div>
+            <div class="tr"><span>Sizes</span><b>S · M · L · XL</b></div>
+            <div class="tr"><span>Delivery</span><b>2–4 days · COD available</b></div>
+            <div class="tr"><span>Stock</span><b>In stock ✓</b></div>
+          </div>
+          <div class="rec"><div><img src="assets/logos/openai.svg" /></div><div><img src="assets/logos/gemini-color.svg" /></div><div><img src="assets/logos/google-color.svg" /></div><span>Recommended ✓</span></div>
+        </div>
+
+        <div class="top" id="cta" style="opacity:1">
+          <div class="a" id="ca">Do CRO on your<br />product pages TODAY ✅</div>
+          <div class="f" id="cf">➕ Follow @aiseovaibhav</div>
+        </div>
+      </section>
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      function T(x) { let acc = 0; for (const [a, b] of KEEP) { if (x < a) return acc; if (x <= b) return acc + x - a; acc += b - a; } return acc; }
+      window.T = T;
+      const at = (x) => T(x);
+      const CUES = window.CUES = [];
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 53.311;
+
+      function buildCaptions() {
+        const root = document.getElementById("captions");
+        CUES.forEach(([start, end, ws]) => {
+          const el = document.createElement("div");
+          el.className = "cap";
+          let on = false;
+          const words = ws.map(([t, w]) => {
+            const hl = on || w.startsWith("*");
+            if (w.startsWith("*")) on = true;
+            if (/\*[,?.!:]?$/.test(w)) on = false;
+            return { t, w: w.replace(/\*/g, ""), hl };
+          });
+          const fixes = [];
+          el.innerHTML = words.map((o, k) => {
+            if (o.w.startsWith("~")) {  // spoken ~said~ correct  ->  struck "said" + green "correct" + a tag
+              const [said, right] = o.w.slice(1).split("~");
+              o.corr = true; fixes.push(k);
+              return `<span class="w corr"><span class="was">${said}<i></i></span><span class="fix">${right} ✏️</span></span>`;
+            }
+            return `<span class="w${o.hl ? " hl" : ""}">${o.w}</span>`;
+          }).join(" ") + (words.some((o) => o.w.startsWith("~")) ? `<div class="tagfix"><span>✏️ correction: it's Day 14</span></div>` : "");
+          root.appendChild(el);
+          tl.set(el, { opacity: 1 }, start);
+          tl.fromTo(el, { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2.4)", immediateRender: false }, start);
+          tl.set(el, { opacity: 0 }, end);
+          const spans = [...el.querySelectorAll(".w")];
+          spans.forEach((sp, k) => {
+            const t0 = words[k].t, t1 = k + 1 < words.length ? words[k + 1].t : Math.min(end, t0 + 0.45);
+            const extra = (words[k].hl ? " hl" : "") + (words[k].corr ? " corr" : "");
+            tl.set(sp, { className: "w on" + extra }, t0);
+            tl.set(sp, { className: "w" + extra }, t1);
+            if (words[k].corr) {
+              tl.fromTo(sp.querySelector(".was i"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, t0 + 0.08);
+              tl.fromTo(sp.querySelector(".fix"), { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t0 + 0.24);
+              tl.fromTo(el.querySelector(".tagfix span"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, t0 + 0.26);
+            }
+          });
+        });
+      }
+
+      const out = (el, t, d = 0.2) => tl.to(el, { opacity: 0, scale: 0.9, duration: d, ease: "power2.in" }, t - d);
+      const popIn = (el, t, from = {}) => tl.fromTo(el, { opacity: 0, scale: 0.5, y: 40, ...from }, { opacity: 1, scale: 1, y: 0, x: 0, rotation: 0, duration: 0.35, ease: "back.out(2.2)", immediateRender: false }, t);
+      const enter = (el, t) => tl.fromTo(el, { opacity: 0, y: -60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t);
+      const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+
+      function build() {
+        buildCaptions();
+        tl.fromTo("#prog", { width: "0%" }, { width: "100%", duration: DUR, ease: "none" }, 0);
+        const show = (id, t0, t1) => {
+          tl.fromTo(id, { opacity: 0, y: -50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)", immediateRender: false }, at(t0));
+          if (t1) tl.to(id, { opacity: 0, y: -24, scale: 0.95, duration: 0.2, ease: "power2.in" }, at(t1) - 0.2);
+        };
+        const pop = (id, t, from = {}) => tl.fromTo(id, { opacity: 0, scale: 0.4, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, at(t));
+        const slide = (id, t) => tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, at(t));
+        const flash = (t) => tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+
+        // visual + verbal hook: flash, headline, the AI bot skipping every product
+        flash(0);
+        show("#hook", 0.02, 3.4);
+        ["#p1", "#p2", "#p3"].forEach((p, k) => pop(p, 0.3 + k * 0.12));
+        tl.fromTo("#bot", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, immediateRender: false }, at(1.1));
+        tl.to("#bot", { x: 640, duration: 1.3, ease: "power1.inOut" }, at(1.28));
+        [["#p1", 1.45], ["#p2", 1.85], ["#p3", 2.25]].forEach(([p, t]) => {
+          tl.to(p, { opacity: 0.35, scale: 0.92, filter: "grayscale(1)", duration: 0.2 }, at(t));
+          tl.fromTo(p + " i", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, at(t));
+        });
+
+        // day badge: he says "15th" -> strike it, it's Day 14
+        tl.fromTo("#day", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, at(3.52));
+        tl.fromTo("#day .old i", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out", immediateRender: false }, at(4.36) + 0.15);
+        tl.fromTo("#day .new", { width: 0 }, { width: 170, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, at(4.36) + 0.35);
+        tl.to("#day .old", { opacity: 0.45, duration: 0.2 }, at(4.36) + 0.35);
+        tl.fromTo("#fixnote", { opacity: 0, y: -20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(4.36) + 0.45);
+        tl.to("#day", { opacity: 0, y: -24, duration: 0.2 }, at(7.2) - 0.2);
+
+        // thin product page
+        flash(at(7.44) - 0.05);
+        show("#thin", 7.56, 15.7);
+        tl.to("#ds", { borderColor: "#e5383b", duration: 0.2 }, at(9.78));
+        pop("#f1", 9.78); pop("#f2", 10.94);
+        tl.fromTo("#aibub", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(12.64));
+
+        // AI needs information; users click the page with real details
+        show("#flow", 15.76, 19.62);
+        slide("#w1", 16.25); slide("#w2", 18.33);
+
+        // what the page needs
+        show("#rich", 19.66, 30.6);
+        [["#c1", 22.3], ["#c2", 23.82], ["#c3", 24.38], ["#c4", 26.14], ["#c5", 27.44], ["#c6", 29.02]].forEach(([c, t]) => pop(c, t));
+
+        // CRO
+        show("#cro", 30.64, 38.74);
+        tl.fromTo("#cro .big", { opacity: 0.25, scale: 0.8 }, { opacity: 1, scale: 1.15, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, at(34.24));
+        tl.to("#cro .big", { scale: 1, duration: 0.3 }, at(34.24) + 0.3);
+        [[0, 34.64], [1, 35.12], [2, 35.36]].forEach(([k, t]) => tl.fromTo(`#cro .full span:nth-child(${k + 1})`, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, at(t)));
+        pop("#cro .where", 37.28);
+
+        // skip CRO -> invisible on Google and AI
+        show("#miss", 38.78, 44.58);
+        tl.fromTo("#miss .lg", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.1, ease: "back.out(2)", immediateRender: false }, at(40.71));
+        tl.fromTo("#miss .lg:nth-child(1) em", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: false }, at(41.98));
+        tl.fromTo("#miss .lg:not(:nth-child(1)) em", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, stagger: 0.1, ease: "back.out(2)", immediateRender: false }, at(42.55));
+        tl.fromTo("#miss .never", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(43.46));
+        tl.to("#miss", { x: 12, duration: 0.05, yoyo: true, repeat: 5 }, at(43.6));
+
+        // structured format -> AI recommends
+        show("#struct", 44.62, 48.98);
+        tl.fromTo("#struct .tr", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.14, ease: "back.out(1.8)", immediateRender: false }, at(45.9));
+        tl.fromTo("#struct .rec", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(47.84));
+
+        // CTA
+        tl.fromTo("#ca", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, at(49.02));
+        tl.to("#ca", { scale: 1.05, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(51.71));
+        tl.fromTo("#cf", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(53.15));
+        window.__timelines["main"] = tl;
+      }
+    </script>
+    <script src="captions.js"></script>
+    <script>document.fonts.ready.then(build);</script>
+  </body>
+</html>
