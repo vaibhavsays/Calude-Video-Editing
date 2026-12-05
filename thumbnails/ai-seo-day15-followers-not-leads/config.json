@@ -1,0 +1,17 @@
+{
+  "theme": "lavender",
+  "logos": ["instagram-color.svg", "google-color.svg", "openai.svg", "gemini-color.svg"],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "Followers Are Not Your Leads",
+  "title_size": "66px",
+  "title_top": "290px",
+  "subtitle": "AI SEO · DAY 15",
+  "sub_top": "400px",
+  "big_word": "0 LEADS",
+  "big_size": "220px",
+  "big_top": "472px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
