@@ -1,0 +1,316 @@
+[
+{
+"w": "*10/10",
+"brk": true,
+"seg": 0,
+"s": 0.182,
+"e": 0.712
+},
+{
+"w": "marketing",
+"brk": false,
+"seg": 0,
+"s": 0.72,
+"e": 1.19
+},
+{
+"w": "concepts*",
+"brk": false,
+"seg": 0,
+"s": 1.2,
+"e": 1.75
+},
+{
+"w": "that",
+"brk": true,
+"seg": 0,
+"s": 1.76,
+"e": 1.91
+},
+{
+"w": "you",
+"brk": false,
+"seg": 0,
+"s": 1.92,
+"e": 2.15
+},
+{
+"w": "*should",
+"brk": false,
+"seg": 0,
+"s": 2.16,
+"e": 2.47
+},
+{
+"w": "know*",
+"brk": false,
+"seg": 0,
+"s": 2.48,
+"e": 2.79
+},
+{
+"w": "about.",
+"brk": false,
+"seg": 0,
+"seg_end": 2.961,
+"s": 2.8,
+"e": 2.95
+},
+{
+"w": "*Purple",
+"brk": true,
+"seg": 1,
+"s": 3.6,
+"e": 3.99
+},
+{
+"w": "Cow*,",
+"brk": false,
+"seg": 1,
+"seg_end": 4.42,
+"s": 4.0,
+"e": 4.41
+},
+{
+"w": "*Law",
+"brk": true,
+"seg": 2,
+"s": 4.44,
+"e": 4.65
+},
+{
+"w": "of",
+"brk": false,
+"seg": 2,
+"s": 4.65,
+"e": 4.87
+},
+{
+"w": "Category*,",
+"brk": false,
+"seg": 2,
+"seg_end": 5.4,
+"s": 4.88,
+"e": 5.38
+},
+{
+"w": "*AIDA",
+"brk": true,
+"seg": 3,
+"s": 5.42,
+"e": 5.83
+},
+{
+"w": "model*,",
+"brk": false,
+"seg": 3,
+"seg_end": 6.3,
+"s": 5.84,
+"e": 6.14
+},
+{
+"w": "*Halo",
+"brk": true,
+"seg": 4,
+"s": 6.38,
+"e": 6.87
+},
+{
+"w": "effect*,",
+"brk": false,
+"seg": 4,
+"seg_end": 7.15,
+"s": 6.88,
+"e": 7.08
+},
+{
+"w": "*Decoy",
+"brk": true,
+"seg": 5,
+"s": 7.7,
+"e": 8.31
+},
+{
+"w": "effect*,",
+"brk": false,
+"seg": 5,
+"seg_end": 8.6,
+"s": 8.32,
+"e": 8.59
+},
+{
+"w": "*Lindy",
+"brk": true,
+"seg": 6,
+"s": 8.62,
+"e": 9.11
+},
+{
+"w": "effect*,",
+"brk": false,
+"seg": 6,
+"seg_end": 9.42,
+"s": 9.12,
+"e": 9.41
+},
+{
+"w": "*Flywheel",
+"brk": true,
+"seg": 7,
+"s": 9.43,
+"e": 9.99
+},
+{
+"w": "effect*,",
+"brk": false,
+"seg": 7,
+"seg_end": 10.2,
+"s": 10.0,
+"e": 10.08
+},
+{
+"w": "*Product-market",
+"brk": true,
+"seg": 8,
+"s": 10.65,
+"e": 11.3
+},
+{
+"w": "fit*,",
+"brk": false,
+"seg": 8,
+"seg_end": 11.68,
+"s": 11.312,
+"e": 11.672
+},
+{
+"w": "*Unique",
+"brk": true,
+"seg": 9,
+"s": 11.69,
+"e": 12.02
+},
+{
+"w": "value",
+"brk": false,
+"seg": 9,
+"s": 12.032,
+"e": 12.342
+},
+{
+"w": "proposition*,",
+"brk": false,
+"seg": 9,
+"seg_end": 12.76,
+"s": 12.352,
+"e": 12.752
+},
+{
+"w": "*Red",
+"brk": true,
+"seg": 10,
+"s": 13.2,
+"e": 13.54
+},
+{
+"w": "ocean*,",
+"brk": false,
+"seg": 10,
+"seg_end": 13.77,
+"s": 13.552,
+"e": 13.762
+},
+{
+"w": "*blue",
+"brk": true,
+"seg": 11,
+"s": 13.78,
+"e": 14.02
+},
+{
+"w": "ocean*.",
+"brk": false,
+"seg": 11,
+"seg_end": 14.23,
+"s": 14.032,
+"e": 14.222
+},
+{
+"w": "And",
+"brk": true,
+"seg": 12,
+"s": 14.9,
+"e": 15.06
+},
+{
+"w": "if",
+"brk": false,
+"seg": 12,
+"s": 15.072,
+"e": 15.222
+},
+{
+"w": "you",
+"brk": false,
+"seg": 12,
+"s": 15.232,
+"e": 15.312
+},
+{
+"w": "want",
+"brk": false,
+"seg": 12,
+"s": 15.312,
+"e": 15.542
+},
+{
+"w": "more",
+"brk": true,
+"seg": 12,
+"s": 15.552,
+"e": 15.702
+},
+{
+"w": "of",
+"brk": false,
+"seg": 12,
+"s": 15.712,
+"e": 15.792
+},
+{
+"w": "such",
+"brk": false,
+"seg": 12,
+"s": 15.792,
+"e": 15.992
+},
+{
+"w": "content,",
+"brk": false,
+"seg": 12,
+"s": 16.032,
+"e": 16.422
+},
+{
+"w": "do",
+"brk": true,
+"seg": 12,
+"s": 16.432,
+"e": 16.662
+},
+{
+"w": "*follow",
+"brk": false,
+"seg": 12,
+"s": 16.672,
+"e": 16.902
+},
+{
+"w": "me*.",
+"brk": false,
+"seg": 12,
+"seg_end": 16.982,
+"s": 16.912,
+"e": 16.992
+}
+]

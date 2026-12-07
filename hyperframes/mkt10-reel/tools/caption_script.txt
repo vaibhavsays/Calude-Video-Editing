@@ -1,0 +1,13 @@
+0.182	2.961	*10/10 marketing concepts* | that you *should know* about.
+3.600	4.420	*Purple Cow*,
+4.440	5.400	*Law of Category*,
+5.420	6.300	*AIDA model*,
+6.380	7.150	*Halo effect*,
+7.700	8.600	*Decoy effect*,
+8.620	9.420	*Lindy effect*,
+9.430	10.200	*Flywheel effect*,
+10.650	11.680	*Product-market fit*,
+11.690	12.760	*Unique value proposition*,
+13.200	13.770	*Red ocean*,
+13.780	14.230	*blue ocean*.
+14.900	16.982	And if you want | more of such content, | do *follow me*.
