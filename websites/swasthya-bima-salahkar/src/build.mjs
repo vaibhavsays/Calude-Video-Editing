@@ -1,5 +1,5 @@
 // Generates the static site into the folder above src/. Run: node src/build.mjs
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BRAND, SERVICES, PLANS, CHECKLIST } from "./content.mjs";
@@ -45,36 +45,26 @@ const waBtn = (label, msg, cls = "btn btn-wa") => `<a class="${cls} js-wa" href=
 const callBtn = (label = "Call us", cls = "btn btn-ghost") => `<a class="${cls} js-call" href="#">${icon("phone", 18)}${label}</a>`;
 
 // ---------- Layout ----------
+const pages = [];
 function layout({ file, title, desc, active, body }) {
+  pages.push({ id: file === "index.html" ? "home" : file.replace(/\.html$/, ""), title, desc, active: active || "", body });
+}
+
+function chrome() {
   const navServices = SERVICES.map(s => `
       <div class="nav-item">
-        <a href="${s.slug}.html"${active === s.slug ? ' class="active"' : ""}>${s.short}</a>
+        <a href="${s.slug}.html" data-nav="${s.slug}">${s.short}</a>
         <div class="drop">${plansOf(s.slug).map(p => `<a href="${p.slug}.html">${p.name}</a>`).join("")}<a class="all" href="${s.slug}.html">All ${s.name} →</a></div>
       </div>`).join("");
   const mobileNav = SERVICES.map(s => `<h4>${s.name}</h4><a class="top" href="${s.slug}.html">Overview</a>${plansOf(s.slug).map(p => `<a href="${p.slug}.html">${p.name}</a>`).join("")}`).join("");
   const footCols = SERVICES.map(s => `<div><h5>${s.name}</h5><ul>${plansOf(s.slug).map(p => `<li><a href="${p.slug}.html">${p.name}</a></li>`).join("")}</ul></div>`).join("");
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<meta name="description" content="${desc}">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${desc}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
+  const header = `
 <header>
   <div class="wrap nav">
     <a href="index.html" class="brand" aria-label="${BRAND.name} home">${LOGO}<div class="brand-name">${BRAND.name}<small>${BRAND.tagline}</small></div></a>
     <nav class="nav-links" aria-label="Main">${navServices}
-      <div class="nav-item"><a href="claim-assistance.html"${active === "claims" ? ' class="active"' : ""}>Claims</a></div>
-      <div class="nav-item"><a href="contact.html"${active === "contact" ? ' class="active"' : ""}>Contact</a></div>
+      <div class="nav-item"><a href="claim-assistance.html" data-nav="claims">Claims</a></div>
+      <div class="nav-item"><a href="contact.html" data-nav="contact">Contact</a></div>
     </nav>
     <div class="nav-cta">
       ${waBtn("<span>WhatsApp us</span>", "Hello! I'd like some advice on insurance.")}
@@ -85,10 +75,8 @@ function layout({ file, title, desc, active, body }) {
 <nav class="mnav" aria-label="Mobile">
   <a class="top" href="index.html">Home</a>${mobileNav}
   <h4>More</h4><a href="claim-assistance.html">Claim Assistance</a><a href="contact.html">Contact</a>
-</nav>
-<main>
-${body}
-</main>
+</nav>`;
+  const footer = `
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -109,15 +97,9 @@ ${body}
   </div>
 </footer>
 <a class="fab js-wa" href="#" data-msg="Hello! I'd like some advice on insurance." aria-label="Chat on WhatsApp">${WA.replace(/20/g, "28")}</a>
-<div class="mbar">${callBtn("Call")}${waBtn("WhatsApp", "Hello! I'd like some advice on insurance.")}</div>
-<script src="assets/site.js"></script>
-</body>
-</html>
-`;
-  writeFileSync(join(OUT, file), html);
-  pages.push(file);
+<div class="mbar">${callBtn("Call")}${waBtn("WhatsApp", "Hello! I'd like some advice on insurance.")}</div>`;
+  return { header, footer };
 }
-const pages = [];
 
 // ---------- Reusable blocks ----------
 const crumbs = items => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([l, h], i) =>
@@ -548,4 +530,67 @@ layout({
   `,
 });
 
-console.log(`Built ${pages.length} pages:\n` + pages.join("\n"));
+
+// ---------- Assemble ONE self-contained file ----------
+const toRoute = html => html.replace(/href="([a-z0-9-]+)\.html"/g, (_, f) => `href="#/${f === "index" ? "" : f}"`);
+const { header, footer } = chrome();
+const pageHtml = pages.map(p => {
+  let body = p.body;
+  // ids repeat across pages (e.g. form fields); make them unique per page
+  if (p.id !== "home") body = body.replace(/\b(id|for)="([^"]+)"/g, `$1="${p.id}--$2"`);
+  return `<div class="page" data-page="${p.id}" data-nav="${p.active}" data-title="${p.title.replace(/"/g, "&quot;")}" data-desc="${p.desc.replace(/"/g, "&quot;")}"${p.id === "home" ? "" : " hidden"}>${body}</div>`;
+}).join("\n");
+const css = readFileSync(join(OUT, "assets/style.css"), "utf8");
+const js = readFileSync(join(OUT, "assets/site.js"), "utf8");
+const router = `
+// ---- Page router: every page lives in this one file ----
+(function () {
+  const pages = [...document.querySelectorAll(".page")];
+  const ids = new Set(pages.map(p => p.dataset.page));
+  const meta = document.querySelector('meta[name="description"]');
+  function show() {
+    let id = location.hash.replace(/^#\\/?/, "") || "home";
+    if (!ids.has(id)) id = "home";
+    let cur;
+    pages.forEach(p => { const on = p.dataset.page === id; p.hidden = !on; if (on) cur = p; });
+    document.title = cur.dataset.title;
+    if (meta) meta.content = cur.dataset.desc;
+    document.querySelectorAll("[data-nav]:not(.page)").forEach(a => a.classList.toggle("active", a.dataset.nav === cur.dataset.nav));
+    cur.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+    const m = document.querySelector(".mnav"); if (m && m.classList.contains("open")) document.querySelector(".burger").click();
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", show);
+  show();
+})();`;
+
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${pages[0].title}</title>
+<meta name="description" content="${pages[0].desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+${css}
+.page[hidden]{display:none}
+</style>
+</head>
+<body>
+${toRoute(header)}
+<main>
+${toRoute(pageHtml)}
+</main>
+${toRoute(footer)}
+<script>
+${js}
+${router}
+</script>
+</body>
+</html>
+`;
+writeFileSync(join(OUT, "index.html"), html);
+console.log(`Built index.html: ${pages.length} pages in one file (${(html.length / 1024).toFixed(0)} KB)`);
