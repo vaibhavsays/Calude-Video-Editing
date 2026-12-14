@@ -1,0 +1,6 @@
+5.800	8.300	Pehle toh *website live* hote se | ye *paanch cheezein* karo.
+8.300	14.306	Connect your *GSC*, *GA4* | and analytics with | *Microsoft Clarity*, | and in saari cheezon ko | pehle toh
+14.346	17.566	aapko *GTM* se connect karna hai. | Then GTM ka wo | ek *single code* | aapki website mein
+17.586	22.806	daalna hai, | so that aapki website | koi bhi bina *heavy load* ke | saari *tracking* kar
+22.846	26.906	sake, | and wo saari tracking | kuch *Clarity* mein | ya *GSC* ya phir | aap saari tracking
+26.945	28.486	*ek saath* | apne *GA4* mein bhi | dekh sakte hain.
