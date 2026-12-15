@@ -1,0 +1,17 @@
+{
+  "theme": "mint",
+  "logos": ["google-search-console.svg", "google-analytics.svg", "googletagmanager-color.svg", "googlemaps.svg"],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "Do This After Your Website Goes Live",
+  "title_size": "56px",
+  "title_top": "292px",
+  "subtitle": "AI SEO · DAY 16",
+  "sub_top": "400px",
+  "big_word": "10 THINGS",
+  "big_size": "196px",
+  "big_top": "478px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
