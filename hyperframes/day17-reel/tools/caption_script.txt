@@ -1,0 +1,22 @@
+0.014	4.734	Most of the time | people ask this, | that why is *business schema* | and other schemas
+4.814	9.074	are *important*, | and why, why even | do we need those | for *AI search*?
+9.334	13.494	Okay, so welcome to the *Day 17th* | of 100 Days of | *Decoding AI SEO* with Vaibhav.
+13.994	16.874	Okay, so dekho, | *schemas* bahut tarah ke hote hain. | *Business* ho gaya, *local*
+16.954	19.314	schema ho gaya, | *review and rating* schema ho gaya, | *product service* schema
+19.334	20.994	ho gaya. | But ek kaam kya karte hain?
+21.334	24.694	Dekho, aapko suppose | hum example lete hain | *local business schema* ki, | isse aapko samajh
+24.734	27.913	mein aa jayega. | Local business schema | isliye kaam aata hai, | suppose aapne koi cheez *order*
+27.994	33.054	kari hai. | Aapne koi cheez order kari hai, | jaise ki aapko *pizza* mangwana hai, | theek hai. | Aapne
+33.234	36.894	order kiya pizza, | but aapko wo as a show | aisa show hoga ki haan | *Pizza Hut* mein mil
+36.914	40.274	raha hai, | *Domino's* mein mil raha hai. | But wahan pe | *location* wagairah kaise show hongi, | local
+40.314	43.534	business ki, | ki wo hai kahan pe *exact*, | kya location kya hai. | Toh wahan pe location
+43.574	47.274	*business schema* aata hai, | ki uska local, | matlab uska *business kya hai*, | theek hai. | Wo kis
+47.314	51.434	*location* mein situated hai, | *kahan se jaana* hai aapko, | uski kya, uski-uski | *price* kya
+51.474	55.894	hai, | ye sab cheezein. | Same thing goes with | ki agar uske koi aapko | *reviews* dekhna hai, | toh
+55.954	57.494	kisi user ko | uske reviews dikhta kaise hai?
+57.514	60.594	Wo *schema* ke through dekhta hai. | Humein schema lagana padta hai, | *reviews and rating* wala
+60.694	65.734	schema, | kyunki *crawler* text nahi | show, dekh paate hain. | Wo, wo ek | *coding language*
+65.774	69.113	dekhte hain | jisko hum *schema* bhi bolte hain, | ya *structured data* bol sakte hain. | Toh humein
+69.173	72.934	us saari cheezon ko | as a schema unko | *show* karna padta hai | *crawlers* ko. | Then crawlers
+72.994	76.950	usko *read* karke | users ko as a, | usko as a *content* | show karte hain.
+77.700	79.950	If you like this video, | then *follow* for more such content.
