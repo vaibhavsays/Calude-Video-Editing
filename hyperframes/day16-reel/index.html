@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="edl.js"></script>
+    <style>
+      @font-face { font-family: "P5"; src: url("assets/fonts/poppins-latin-500-normal.woff2"); }
+      @font-face { font-family: "P6"; src: url("assets/fonts/poppins-latin-600-normal.woff2"); }
+      @font-face { font-family: "P7"; src: url("assets/fonts/poppins-latin-700-normal.woff2"); }
+      @font-face { font-family: "P8"; src: url("assets/fonts/poppins-latin-800-normal.woff2"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2"); }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/jetbrains-mono-latin-600-normal.woff2"); }
+      :root { --y: #ffd426; --ink: #14121a; --ok: #12a150; --bad: #e5383b; --blue: #1a73e8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      body { font-family: "P7", sans-serif; color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .el { position: absolute; opacity: 0; }
+      .center { left: 0; right: 0; display: flex; justify-content: center; }
+      .pill { font-family: "P8"; font-size: 44px; color: var(--ink); background: #fff; padding: 12px 34px; border-radius: 60px; box-shadow: 0 14px 36px rgba(0,0,0,.35); white-space: nowrap; }
+      .pill.dark { color: #fff; background: rgba(14,12,20,.9); }
+      .pill b { color: var(--blue); } .pill.dark b { color: var(--y); }
+      .glass { background: rgba(14,12,22,.88); border: 2px solid rgba(255,255,255,.12); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); color: #fff; }
+            .stamp { position: absolute; font-family: "Anton"; font-size: 84px; border: 9px solid; border-radius: 22px; padding: 2px 28px; background: rgba(255,255,255,.96); opacity: 0; white-space: nowrap; z-index: 5; }
+      #prog { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: linear-gradient(90deg, #ffd426, #ff7a00); z-index: 90; box-shadow: 0 0 18px rgba(255,170,0,.7); }
+
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 80; }
+      .card { background: #fff; color: var(--ink); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); padding: 26px 32px; opacity: 0; }
+      .dark { background: rgba(14,12,22,.92); color: #fff; border: 2px solid rgba(255,255,255,.12); }
+      .h { font-family: "P8"; font-size: 44px; line-height: 1.15; } .h b { color: var(--y); } .card:not(.dark) .h b { color: var(--blue); }
+      #day { position: absolute; left: 40px; top: 40px; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 22px; padding: 10px 20px 10px 10px; box-shadow: 0 14px 34px rgba(0,0,0,.35); opacity: 0; }
+      #day .n { font-family: "Anton"; font-size: 54px; line-height: .95; color: #fff; background: linear-gradient(135deg, #1a73e8, #12a150); padding: 4px 16px 8px; border-radius: 14px; }
+      #day .t { font-family: "P8"; font-size: 26px; line-height: 1.1; color: var(--ink); } #day .t small { display: block; font-family: "P6"; font-size: 20px; color: #6b6470; }
+      /* hook card (take 1, below the face) */
+      #hook { position: absolute; left: 50px; right: 50px; top: 900px; text-align: center; opacity: 0; }
+      #hook .a { display: inline-block; font-family: "Anton"; font-size: 96px; line-height: 1.02; color: #fff; background: rgba(14,12,22,.92); padding: 14px 40px 24px; border-radius: 34px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #hook .a span { color: var(--y); }
+      #hook .b { display: inline-block; margin-top: 18px; font-family: "P8"; font-size: 46px; color: var(--ink); background: var(--y); padding: 10px 30px; border-radius: 22px; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+      /* side checklist (take 2: he sits on the right) */
+      #side { position: absolute; left: 30px; top: 230px; width: 610px; padding: 20px 18px 18px; border-radius: 32px; background: rgba(14,12,22,.9);
+              border: 2px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.45); color: #fff; opacity: 0; }
+      #side .hd { font-family: "Anton"; font-size: 54px; line-height: 1.02; } #side .hd span { color: var(--y); }
+      #side .sub { font-family: "P7"; font-size: 24px; color: #bdb8c9; margin-top: 4px; min-height: 30px; } #side .sub b { color: #7dffb0; }
+      .sr { position: relative; display: flex; align-items: center; gap: 12px; height: 92px; margin-top: 9px; padding: 0 12px 0 8px; border-radius: 20px; background: rgba(255,255,255,.07); overflow: hidden; }
+      .sr .n { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--y); color: var(--ink); display: grid; place-items: center; font-family: "Anton"; font-size: 26px; }
+      .sr .ic { flex: none; width: 54px; height: 54px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 34px; opacity: 0; }
+      .sr .ic img { width: 38px; height: 38px; }
+      .sr .tx { min-width: 0; opacity: 0; } .sr .nm { font-family: "P8"; font-size: 29px; white-space: nowrap; } .sr .hi { font-family: "P6"; font-size: 21px; color: #bdb8c9; white-space: nowrap; }
+      .sr .dots { position: absolute; left: 66px; font-family: "P8"; font-size: 28px; letter-spacing: 6px; color: rgba(255,255,255,.25); }
+      .sr .ck { position: absolute; right: 12px; width: 40px; height: 40px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-family: "P8"; font-size: 24px; opacity: 0; }
+      .sr.cur { background: var(--y); } .sr.cur .tx { color: var(--ink); } .sr.cur .hi { color: #3a3445; } .sr.cur .n { background: var(--ink); color: var(--y); }
+      .sr .kw { position: absolute; right: 10px; top: 52px; font-family: "P8"; font-size: 18px; color: #fff; background: var(--bad); border-radius: 12px; padding: 4px 10px; opacity: 0; }
+      .sr .nm { position: relative; } .sr .nm2 { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; }
+      #s7 .hi { font-size: 19px; }
+      /* docked checklist (takes 3-4: he sits in the middle) */
+      #grid { position: absolute; left: 40px; right: 40px; top: 1100px; padding: 14px 16px 16px; border-radius: 30px; background: rgba(14,12,22,.9);
+              border: 2px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.45); color: #fff; opacity: 0; }
+      #grid .hd { font-family: "P8"; font-size: 32px; margin: 0 4px 10px; } #grid .hd span { color: var(--y); }
+      #grid .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .gc { display: flex; align-items: center; gap: 10px; height: 62px; padding: 0 10px; border-radius: 16px; background: rgba(255,255,255,.07); font-family: "P8"; font-size: 25px; white-space: nowrap; overflow: hidden; }
+      .gc .n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--y); color: var(--ink); display: grid; place-items: center; font-family: "Anton"; font-size: 22px; }
+      .gc .v { margin-left: auto; color: #7dffb0; font-size: 26px; }
+      .gc.todo .lab, .gc.todo .v { opacity: 0; }
+      .gc.cur { background: var(--y); color: var(--ink); } .gc.cur .n { background: var(--ink); color: var(--y); } .gc.cur .v { color: var(--ok); }
+      .gc.bonus { grid-column: 1 / span 2; }
+      .gc.bonus .n { background: #ff7a00; color: #fff; width: auto; padding: 0 10px; border-radius: 12px; font-family: "P8"; font-size: 20px; }
+      .gc img { width: 30px; height: 30px; }
+      #save { position: absolute; left: 0; right: 0; top: 40px; display: flex; justify-content: center; opacity: 0; }
+      #save div { font-family: "Anton"; font-size: 70px; line-height: 1; color: var(--ink); background: var(--y); padding: 10px 34px 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.45); transform: rotate(-3deg); }
+
+      /* caption correction (said "Day 15th", it is Day 14) */
+      .cap .w.corr { position: relative; }
+      .cap .w .was { position: relative; display: inline-block; color: #ff8a8a; }
+      .cap .w .was i { position: absolute; left: -4px; right: -4px; top: 50%; height: 9px; margin-top: -4px; border-radius: 5px; background: var(--bad); transform: scaleX(0); transform-origin: left center; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+      .cap .w .fix { display: inline-block; margin-left: 12px; padding: 0 12px; border-radius: 12px; color: #fff; background: var(--ok); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); opacity: 0; }
+      .cap .w.corr.on { background: transparent; box-shadow: none; }
+      .cap .w.corr.on .was { color: #ff8a8a; text-shadow: 0 4px 0 rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .tagfix { position: absolute; left: 0; right: 0; top: -64px; display: flex; justify-content: center; }
+      .cap .tagfix span { font-family: "P8"; font-size: 34px; text-transform: none; color: var(--ink); background: var(--y); border-radius: 14px; padding: 4px 16px; text-shadow: none; opacity: 0; }
+
+      /* karaoke captions */
+      #captions { position: absolute; left: 40px; right: 40px; top: 0; height: 100%; z-index: 60; }
+      .cap { position: absolute; left: 0; right: 0; top: 1680px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; opacity: 0;
+             font-family: "P8"; font-size: 56px; line-height: 1.12; text-align: center; color: #fff; text-transform: uppercase; }
+      .cap .w { display: inline-block; padding: 0 10px; border-radius: 14px;
+                text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .hl { color: var(--y); }
+      .cap .w.on { background: var(--y); color: var(--ink); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.335" data-width="1080" data-height="1920">
+      <section id="gfx" class="clip" data-start="0" data-duration="39.335" data-track-index="1">
+        <div id="prog"></div>
+        <div id="flash"></div>
+        <div id="day"><div class="n">DAY 16</div><div class="t">Decoding AI SEO<small>100-day series</small></div></div>
+        <div id="hook"><div class="a">Website just went <span>LIVE?</span> 🚀</div><br /><div class="b">10 things to do next 👇</div></div>
+        <div id="side">
+          <div class="hd">Website <span>LIVE?</span><br />Do these 10 things</div>
+          <div class="sub" id="sub"></div>
+          <div class="sr" id="s1"><div class="n">1</div><span class="dots">• • •</span><div class="ic"><img src="assets/logos/google-search-console.svg" /></div><div class="tx"><div class="nm">Search Console</div><div class="hi">how Google sees your site</div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s2"><div class="n">2</div><span class="dots">• • •</span><div class="ic"><img src="assets/logos/google-analytics.svg" /></div><div class="tx"><div class="nm">Google Analytics 4</div><div class="hi">who visits &amp; what they do</div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s3"><div class="n">3</div><span class="dots">• • •</span><div class="ic"><img src="assets/logos/googletagmanager-color.svg" /></div><div class="tx"><div class="nm">Google Tag Manager</div><div class="hi">one code for all your tags</div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s4"><div class="n">4</div><span class="dots">• • •</span><div class="ic">🔥</div><div class="tx"><div class="nm">Microsoft Clarity</div><div class="hi">heatmaps &amp; session recordings</div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s5"><div class="n">5</div><span class="dots">• • •</span><div class="ic">🤖</div><div class="tx"><div class="nm">robots.txt</div><div class="hi">don't block Google &amp; AI bots</div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s6"><div class="n">6</div><span class="dots">• • •</span><div class="ic">🗺️</div><div class="tx"><div class="nm">XML + HTML sitemaps</div><div class="hi">help bots find every page</div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s7"><div class="n">7</div><span class="dots">• • •</span><div class="ic">🏷️</div><div class="tx"><div class="nm">Main pages<span class="nm2" id="nm7b">Titles · Meta · H1s</span></div><div class="hi"><span id="p1">home</span> · <span id="p2">service</span> · <span id="p3">location</span></div></div><span class="ck">✓</span><span class="kw" id="kw7">🎯 exact keyword</span></div>
+          <div class="sr" id="s8"><div class="n">8</div><span class="dots">• • •</span><div class="ic">⚡</div><div class="tx"><div class="nm">Core Web Vitals</div><div class="hi"></div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s9"><div class="n">9</div><span class="dots">• • •</span><div class="ic">📍</div><div class="tx"><div class="nm">Google Business Profile</div><div class="hi"></div></div><span class="ck">✓</span></div>
+          <div class="sr" id="s10"><div class="n">10</div><span class="dots">• • •</span><div class="ic">🚫</div><div class="tx"><div class="nm">Remove noindex</div><div class="hi"></div></div><span class="ck">✓</span></div>
+        </div>
+        <div id="grid">
+          <div class="hd">✅ After your website goes <span>LIVE</span></div>
+          <div class="g">
+            <div class="gc" id="g1"><span class="n">1</span><span class="lab">Search Console</span><span class="v">✓</span></div>
+            <div class="gc" id="g2"><span class="n">2</span><span class="lab">Google Analytics 4</span><span class="v">✓</span></div>
+            <div class="gc" id="g3"><span class="n">3</span><span class="lab">Tag Manager</span><span class="v">✓</span></div>
+            <div class="gc" id="g4"><span class="n">4</span><span class="lab">Microsoft Clarity</span><span class="v">✓</span></div>
+            <div class="gc" id="g5"><span class="n">5</span><span class="lab">robots.txt</span><span class="v">✓</span></div>
+            <div class="gc" id="g6"><span class="n">6</span><span class="lab">XML + HTML sitemaps</span><span class="v">✓</span></div>
+            <div class="gc" id="g7"><span class="n">7</span><span class="lab">Titles · Meta · H1s</span><span class="v">✓</span></div>
+            <div class="gc todo" id="g8"><span class="n">8</span><span class="lab">⚡ Core Web Vitals</span><span class="v">✓</span></div>
+            <div class="gc todo" id="g9"><span class="n">9</span><span class="lab">📍 Google Business Profile</span><span class="v">✓</span></div>
+            <div class="gc todo" id="g10"><span class="n">10</span><span class="lab">🚫 Remove noindex</span><span class="v">✓</span></div>
+            <div class="gc bonus todo" id="g11"><span class="n">BONUS</span><span class="lab"><img src="assets/logos/g2.svg" /> List on G2, Capterra &amp; business directories</span><span class="v">✓</span></div>
+          </div>
+        </div>
+        <div id="save"><div>💾 SAVE THIS CHECKLIST</div></div>
+      </section>
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      function T(x) { let acc = 0; for (const [a, b] of KEEP) { if (x < a) return acc; if (x <= b) return acc + x - a; acc += b - a; } return acc; }
+      window.T = T;
+      const at = (x) => T(x);
+      const CUES = window.CUES = [];
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 39.335;
+
+      function buildCaptions() {
+        const root = document.getElementById("captions");
+        CUES.forEach(([start, end, ws]) => {
+          const el = document.createElement("div");
+          el.className = "cap";
+          let on = false;
+          const words = ws.map(([t, w]) => {
+            const hl = on || w.startsWith("*");
+            if (w.startsWith("*")) on = true;
+            if (/\*[,?.!:]?$/.test(w)) on = false;
+            return { t, w: w.replace(/\*/g, ""), hl };
+          });
+          const fixes = [];
+          el.innerHTML = words.map((o, k) => {
+            if (o.w.startsWith("~")) {  // spoken ~said~ correct  ->  struck "said" + green "correct" + a tag
+              const [said, right] = o.w.slice(1).split("~");
+              o.corr = true; fixes.push(k);
+              return `<span class="w corr"><span class="was">${said}<i></i></span><span class="fix">${right} ✏️</span></span>`;
+            }
+            return `<span class="w${o.hl ? " hl" : ""}">${o.w}</span>`;
+          }).join(" ") + (words.some((o) => o.w.startsWith("~")) ? `<div class="tagfix"><span>✏️ correction: it's Day 14</span></div>` : "");
+          root.appendChild(el);
+          tl.set(el, { opacity: 1 }, start);
+          tl.fromTo(el, { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2.4)", immediateRender: false }, start);
+          tl.set(el, { opacity: 0 }, end);
+          const spans = [...el.querySelectorAll(".w")];
+          spans.forEach((sp, k) => {
+            const t0 = words[k].t, t1 = k + 1 < words.length ? words[k + 1].t : Math.min(end, t0 + 0.45);
+            const extra = (words[k].hl ? " hl" : "") + (words[k].corr ? " corr" : "");
+            tl.set(sp, { className: "w on" + extra }, t0);
+            tl.set(sp, { className: "w" + extra }, t1);
+            if (words[k].corr) {
+              tl.fromTo(sp.querySelector(".was i"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, t0 + 0.08);
+              tl.fromTo(sp.querySelector(".fix"), { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t0 + 0.24);
+              tl.fromTo(el.querySelector(".tagfix span"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, t0 + 0.26);
+            }
+          });
+        });
+      }
+
+      const out = (el, t, d = 0.2) => tl.to(el, { opacity: 0, scale: 0.9, duration: d, ease: "power2.in" }, t - d);
+      const popIn = (el, t, from = {}) => tl.fromTo(el, { opacity: 0, scale: 0.5, y: 40, ...from }, { opacity: 1, scale: 1, y: 0, x: 0, rotation: 0, duration: 0.35, ease: "back.out(2.2)", immediateRender: false }, t);
+      const enter = (el, t) => tl.fromTo(el, { opacity: 0, y: -60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t);
+      const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+
+      function build() {
+        buildCaptions();
+        tl.fromTo("#prog", { width: "0%" }, { width: "100%", duration: DUR, ease: "none" }, 0);
+        const flash = (t) => tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+        const pop = (id, t) => tl.fromTo(id, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, at(t));
+
+        // take 1 (close-up): flash, hook card under the face, Day 16 badge
+        flash(0);
+        tl.fromTo("#hook", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, at(0.05));
+        tl.fromTo("#day", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, at(0.8));
+        tl.to(["#hook", "#day"], { opacity: 0, duration: 0.2 }, at(3.75) - 0.2);
+
+        // take 2 (he sits on the right): the 10-slot checklist on the left fills as he names each item
+        flash(at(3.7667) - 0.04);
+        tl.fromTo("#side", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, at(3.8));
+        tl.fromTo("#side .sr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.22, stagger: 0.05, ease: "power2.out", immediateRender: false }, at(3.99));
+        const T0 = [6.40, 6.96, 7.52, 9.28, 13.32, 14.36, 17.80];
+        T0.forEach((t, k) => {
+          const r = "#s" + (k + 1);
+          tl.set(r + " .dots", { opacity: 0 }, at(t));
+          tl.fromTo([r + " .ic", r + " .tx"], { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, at(t));
+          tl.set(r, { className: "sr cur" }, at(t));
+          tl.fromTo(r, { scale: 1.05 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, at(t));
+          const nxt = k + 1 < T0.length ? T0[k + 1] : 28.1;
+          tl.set(r, { className: "sr" }, at(nxt));
+        });
+        // "these are the tracking tools": rows 1-4 ticked
+        tl.set("#sub", { innerHTML: "<b>✓ 1–4 = your tracking tools</b>" }, at(10.73));
+        tl.fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, at(10.73));
+        tl.set("#sub", { innerHTML: "" }, 0);
+        ["#s1", "#s2", "#s3", "#s4"].forEach((r, k) => tl.fromTo(r + " .ck", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)", immediateRender: false }, at(10.73) + k * 0.08));
+        // sitemaps: the "+ HTML" lands on "HTML"; robots/sitemaps ticked when he moves on
+        tl.fromTo("#s6 .hi", { opacity: 0.25 }, { opacity: 1, duration: 0.2, immediateRender: false }, at(15.32));
+        ["#s5", "#s6"].forEach((r) => tl.fromTo(r + " .ck", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)", immediateRender: false }, at(16.73)));
+        // main pages: home / service / location, then titles, meta, H1 with the exact keyword
+        [["#p1", 19.23], ["#p2", 19.72], ["#p3", 20.71]].forEach(([p, t]) => tl.fromTo(p, { opacity: 0.25 }, { opacity: 1, color: "#14121a", duration: 0.2, immediateRender: false }, at(t)));
+        tl.set(["#p1", "#p2", "#p3"], { opacity: 0.25 }, at(17.79));
+        tl.to("#s7 .nm", { color: "rgba(0,0,0,0)", duration: 0.15 }, at(23.02));
+        tl.set("#nm7b", { color: "#14121a" }, at(23.02));
+        tl.fromTo("#nm7b", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, at(23.02));
+        tl.fromTo("#kw7", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, at(26.30));
+        tl.set("#s7", { className: "sr cur" }, at(23.02));
+
+        // takes 3-4 (he sits in the middle): the checklist docks under him; 8, 9, 10 + bonus fill in
+        flash(at(28.1) - 0.04);
+        tl.to("#side", { opacity: 0, x: -120, duration: 0.25, ease: "power2.in" }, at(28.1) - 0.25);
+        tl.fromTo("#grid", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, at(28.12));
+        const G = [["#g8", 28.54], ["#g9", 30.30], ["#g10", 33.10], ["#g11", 35.58]];
+        G.forEach(([g, t], k) => {
+          tl.set(g, { className: "gc cur" + (g === "#g11" ? " bonus" : "") }, at(t));
+          tl.fromTo([g + " .lab", g + " .v"], { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.22, immediateRender: false }, at(t));
+          tl.fromTo(g, { scale: 1.06 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, at(t));
+          const nxt = k + 1 < G.length ? G[k + 1][1] : 39.8;
+          tl.set(g, { className: "gc" + (g === "#g11" ? " bonus" : "") }, at(nxt));
+        });
+        tl.fromTo("#save", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(38.14));
+        window.__timelines["main"] = tl;
+      }
+    </script>
+    <script src="captions.js"></script>
+    <script>document.fonts.ready.then(build);</script>
+  </body>
+</html>
