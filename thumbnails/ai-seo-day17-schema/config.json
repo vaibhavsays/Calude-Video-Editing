@@ -1,0 +1,17 @@
+{
+  "theme": "pink",
+  "logos": ["google-color.svg", "openai.svg", "gemini-color.svg", "perplexity-color.svg"],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "Why Your Business Needs Schema",
+  "title_size": "62px",
+  "title_top": "290px",
+  "subtitle": "AI SEO · DAY 17",
+  "sub_top": "400px",
+  "big_word": "SCHEMA",
+  "big_size": "236px",
+  "big_top": "466px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
