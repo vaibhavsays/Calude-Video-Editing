@@ -1,0 +1,17 @@
+{
+  "theme": "lavender",
+  "logos": ["google-color.svg", "google-search-console.svg", "openai.svg", "gemini-color.svg"],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "9 On-Page Points To Rank Higher",
+  "title_size": "62px",
+  "title_top": "290px",
+  "subtitle": "FOR BUSINESS OWNERS",
+  "sub_top": "400px",
+  "big_word": "RANK",
+  "big_size": "262px",
+  "big_top": "474px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
