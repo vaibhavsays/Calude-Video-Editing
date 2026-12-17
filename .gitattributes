@@ -7,3 +7,4 @@ output/Marketing_Concepts_10.mp4 filter=lfs diff=lfs merge=lfs -text
 output/Website_Live_5_Tracking_Steps.mp4 filter=lfs diff=lfs merge=lfs -text
 output/Day16_10_Things_After_Website_Live.mp4 filter=lfs diff=lfs merge=lfs -text
 output/Day17_Schema_For_AI_Search.mp4 filter=lfs diff=lfs merge=lfs -text
+output/OnPage_SEO_Checklist.mp4 filter=lfs diff=lfs merge=lfs -text
