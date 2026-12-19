@@ -1,0 +1,17 @@
+{
+  "theme": "peach",
+  "logos": ["claude-color.svg"],
+  "logos_top": "136px",
+  "logo_size": "112px",
+  "title": "Backlinks In Claude",
+  "title_size": "92px",
+  "title_top": "282px",
+  "subtitle": "FOR BUSINESS OWNERS",
+  "sub_top": "400px",
+  "big_word": "1 PROMPT",
+  "big_size": "232px",
+  "big_top": "486px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
