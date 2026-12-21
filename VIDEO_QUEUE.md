@@ -7,7 +7,7 @@ Each link is a permanent GitHub Release download, so it keeps working.
 |---|-------|------|--------|--------|
 | 1 | For content writing | 117.0 MB | To edit | |
 | 2 | Backlinks in Claude | 185.4 MB | Done | `output/Backlinks_In_Claude.mp4` |
-| 3 | Top tier | 134.8 MB | To edit | |
+| 3 | Top tier | 134.8 MB | Done | `output/Top_Tier_SEO_2026.mp4` |
 | 4 | One Week After | 383.1 MB | To edit | |
 | 5 | AI Content (Day 18) | 444.1 MB | To edit | |
 | 6 | Query fan-out (Day 19) | 500.5 MB | To edit | |

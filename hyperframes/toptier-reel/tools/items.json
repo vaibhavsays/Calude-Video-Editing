@@ -1,0 +1,26 @@
+{
+ "_note": "Source-clock seconds (raw/top_tier.mp4). Words from the Descript transcript + Parakeet token times; tier letters located on the waveform (formants: E at 18.6 s has F1 ~250 Hz vs ~400 Hz for his A's). think = his 'umm'/'hmm' before the verdict.",
+ "items": [
+  {"id": "crawl", "label": "Crawl & Index", "icon": "crawl", "tier": "S",
+   "words": [["Crawlability", 0.03], ["and", 0.72], ["indexing", 0.88]], "name_end": 1.43,
+   "pre": null, "think": null, "letter": 1.76, "tier_word": 2.08, "end": 2.40},
+  {"id": "canon", "label": "Canonical tags", "icon": "canon", "tier": "S",
+   "words": [["Canonical", 3.10], ["tags", 3.86], ["and", 4.18], ["duplicate", 4.34], ["content", 4.98]], "name_end": 5.42,
+   "pre": ["Again,", 5.61], "think": null, "letter": 5.91, "tier_word": 6.17, "end": 6.75},
+  {"id": "schema", "label": "Structured data", "icon": "schema", "tier": "A",
+   "words": [["Structured", 7.10], ["data", 7.86]], "name_end": 8.23,
+   "pre": null, "think": [9.15, 10.55], "letter": 10.62, "tier_word": 10.90, "end": 11.17},
+  {"id": "metadesc", "label": "Meta description", "icon": "metadesc", "tier": "A",
+   "words": [["Meta", 11.28], ["description", 11.82]], "name_end": 12.32,
+   "pre": null, "think": [12.62, 13.20], "letter": 13.24, "tier_word": 13.48, "end": 13.74},
+  {"id": "density", "label": "Keyword density", "icon": "density", "tier": "E",
+   "words": [["Exact", 14.20], ["keyword", 14.62], ["density", 15.18], ["ratio", 15.66]], "name_end": 16.03,
+   "pre": null, "think": [16.48, 18.45], "letter": 18.55, "tier_word": 18.75, "end": 19.05},
+  {"id": "metakw", "label": "Meta keywords", "icon": "metakw", "tier": "F",
+   "words": [["Meta", 19.50], ["keywords", 20.03], ["tag", 20.59]], "name_end": 20.85,
+   "pre": ["Again,", 21.60], "think": null, "letter": 22.00, "tier_word": 22.30, "end": 22.60},
+  {"id": "doorway", "label": "Doorway pages", "icon": "doorway", "tier": "F",
+   "words": [["Doorway", 23.17], ["pages", 23.71]], "name_end": 24.13,
+   "pre": null, "think": null, "letter": 24.61, "tier_word": 24.82, "end": 25.03}
+ ]
+}
