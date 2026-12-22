@@ -1,0 +1,26 @@
+{
+ "_note": "Source clock. words: his own words from 'top' on (Parakeet word starts), shown as he says them; 'hl' marks the word the highlighter swipes. switch: when the card swipes in (just before its first word). items: the cheat sheet (he names each list but never reads it out, so the items are standard content-writing advice; counts follow his: 3 elements, 6 headline types, 6 triggers).",
+ "cards": [
+  {"id": "formats", "accent": "#ff8a80", "switch": 0.0,
+   "words": [["Top", 0.16], ["blog", 0.4], ["formats", 0.72, "hl"], ["that", 1.2], ["exist", 1.44]],
+   "items": [["🛠️", "How-to guide"], ["🔢", "Listicle"], ["📚", "Ultimate guide"], ["⚖️", "X vs Y comparison"], ["📊", "Case study"], ["📋", "FAQ post"]]},
+  {"id": "tones", "accent": "#ffb74d", "switch": 2.84,
+   "words": [["Top", 2.96], ["tones", 3.28, "hl"], ["that", 3.76], ["most", 3.92], ["bloggers", 4.16], ["follow", 4.64]],
+   "items": [["💬", "Conversational"], ["🧠", "Authoritative"], ["📘", "Informative"], ["🎯", "Persuasive"], ["🤗", "Empathetic"], ["😄", "Humorous"]]},
+  {"id": "elements", "accent": "#ffd54f", "switch": 5.56, "layout": "list",
+   "words": [["Top", 5.68], ["3", 5.92], ["blog", 6.16], ["elements", 6.48, "hl"], ["that", 6.88], ["a", 7.04], ["blog", 7.12], ["must", 7.44], ["have", 7.6]],
+   "items": [["🧲", "A headline that earns the click"], ["🎣", "An intro that hooks the reader"], ["👉", "A clear call to action (CTA)"]]},
+  {"id": "intros", "accent": "#81c784", "switch": 8.44,
+   "words": [["Top", 8.56], ["intros", 8.8, "hl"], ["that", 9.28], ["make", 9.44], ["readers", 9.68], ["stop", 10.08]],
+   "items": [["🙋", "Ask a question"], ["📈", "Surprising stat"], ["💥", "Bold claim"], ["📖", "Mini story"], ["😩", "Hit a pain point"], ["🎁", "Promise the result"]]},
+  {"id": "headlines", "accent": "#4fc3f7", "switch": 11.4,
+   "words": [["6", 11.52], ["types", 11.92], ["of", 12.24], ["headlines", 12.4, "hl"], ["that", 12.88], ["bring", 13.12], ["most", 13.52], ["of", 13.68], ["the", 13.84], ["clicks", 14.0]],
+   "items": [["📝", "How-to"], ["🔟", "Numbered list"], ["❓", "Question"], ["👀", "Curiosity gap"], ["⚠️", "Mistakes to avoid"], ["💎", "Direct benefit"]]},
+  {"id": "pillars", "accent": "#9fa8da", "switch": 15.08,
+   "words": [["Top", 15.2], ["content", 15.44], ["pillars", 15.84, "hl"], ["that", 16.32], ["work", 16.56], ["with", 16.88], ["every", 17.2], ["and", 17.6], ["each", 17.76], ["niche", 18.0]],
+   "items": [["🎓", "Educational"], ["✨", "Inspirational"], ["😂", "Entertaining"], ["🎬", "Behind the scenes"], ["👥", "Community"], ["💰", "Promotional"]]},
+  {"id": "triggers", "accent": "#ce93d8", "switch": 18.92,
+   "words": [["The", 19.04], ["final", 19.12], ["6", 19.44], ["triggers", 19.68, "hl"], ["that", 20.16], ["keep", 20.4], ["each", 20.72], ["reader", 20.96], ["on", 21.36], ["the", 21.52], ["page", 21.68]],
+   "items": [["🤔", "Curiosity"], ["📜", "Storytelling"], ["😮", "Surprise"], ["🤝", "Relatability"], ["⏳", "FOMO"], ["🏆", "Social proof"]]}
+ ]
+}

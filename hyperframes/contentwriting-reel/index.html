@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="edl.js"></script>
+    <script src="items.js"></script>
+    <style>
+      @font-face { font-family: "P5"; src: url("assets/fonts/poppins-latin-500-normal.woff2"); }
+      @font-face { font-family: "P6"; src: url("assets/fonts/poppins-latin-600-normal.woff2"); }
+      @font-face { font-family: "P7"; src: url("assets/fonts/poppins-latin-700-normal.woff2"); }
+      @font-face { font-family: "P8"; src: url("assets/fonts/poppins-latin-800-normal.woff2"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2"); }
+      :root { --ink: #121216; --red: #e53935; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      body { font-family: "P7", sans-serif; color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .stroke { text-shadow: 0 3px 0 rgba(0,0,0,.5), 0 4px 18px rgba(0,0,0,.65), 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000; }
+
+      /* end-card dim (under every graphic) */
+      #dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+
+      /* title + "save this" sticker, on the wall above his head (hair top ~y 300 at the widest zoom) */
+      .title { position: absolute; top: 96px; left: 0; right: 0; display: flex; justify-content: center; }
+      #ttl { font-family: "P8"; font-size: 46px; color: var(--ink); background: #fff; padding: 12px 32px 10px; border-radius: 20px;
+             box-shadow: 0 12px 40px rgba(0,0,0,.25); letter-spacing: -0.5px; white-space: nowrap; opacity: 0; }
+      #ttl .hl { position: relative; display: inline-block; z-index: 0; isolation: isolate; }
+      #ttl .hl i { position: absolute; left: -6px; right: -6px; bottom: 6px; height: 42%; border-radius: 8px; background: #ff8a80; z-index: -1;
+                   transform-origin: 0 50%; }
+      .save { position: absolute; top: 186px; left: 0; right: 0; display: flex; justify-content: center; }
+      #save { font-family: "P8"; font-size: 28px; letter-spacing: 1.5px; color: #fff; background: var(--red); padding: 7px 18px 5px; border-radius: 12px;
+              box-shadow: 0 8px 24px rgba(0,0,0,.3); opacity: 0; }
+
+      /* cheat-sheet cards, over his shirt (his chin is never below ~y 975) */
+      .card { position: absolute; left: 44px; top: 1028px; width: 992px; height: 560px; border-radius: 30px; background: #fff;
+              box-shadow: 0 26px 70px rgba(0,0,0,.42); padding: 26px 32px 0; opacity: 0; }
+      .hd { display: flex; align-items: center; height: 44px; gap: 14px; }
+      .badge { font-family: "P8"; font-size: 26px; line-height: 44px; height: 44px; padding: 0 18px; border-radius: 22px; color: var(--ink); }
+      .lab { font-family: "P7"; font-size: 22px; letter-spacing: 3px; color: #8a8f9c; }
+      .prog { margin-left: auto; display: flex; gap: 8px; }
+      .seg { position: relative; width: 50px; height: 8px; border-radius: 4px; background: #e7e8ee; overflow: hidden; }
+      .seg i { position: absolute; inset: 0; border-radius: 4px; transform-origin: 0 50%; }
+      .head { height: 128px; margin-top: 12px; display: flex; align-items: center; }
+      .hw { font-family: "P8"; font-size: 48px; line-height: 1.18; letter-spacing: -0.6px; color: var(--ink); }
+      .hw .w { display: inline-block; opacity: 0; }
+      .hw .hl { position: relative; z-index: 0; isolation: isolate; }
+      .hw .hl i { position: absolute; left: -6px; right: -6px; bottom: 5px; height: 46%; border-radius: 8px; z-index: -1; transform-origin: 0 50%; }
+      .grid { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+      .list { margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+      .pill { height: 92px; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-radius: 22px; background: #f4f5f9;
+              border: 2px solid #e8e9f0; opacity: 0; white-space: nowrap; }
+      .pill .e { font-size: 40px; line-height: 1; width: 48px; text-align: center; flex: none; }
+      .pill .t { font-family: "P7"; font-size: 34px; letter-spacing: -0.3px; color: #18181f; }
+      .list .pill .t { font-size: 36px; }
+      .pill .num { width: 52px; height: 52px; border-radius: 26px; flex: none; display: grid; place-items: center; font-family: "P8"; font-size: 28px;
+                   line-height: 52px; color: var(--ink); }
+
+      /* end card */
+      #cta { position: absolute; left: 0; right: 0; top: 1110px; display: flex; flex-direction: column; align-items: center; gap: 20px; z-index: 60; }
+      #cta1 { font-family: "P8"; font-size: 50px; color: #fff; opacity: 0; white-space: nowrap; }
+      #cta2 { font-family: "Anton"; font-size: 76px; line-height: 1.05; color: #fff; background: linear-gradient(90deg, #e1306c, #f77737);
+              padding: 12px 42px 16px; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.5); white-space: nowrap; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.467" data-width="1080" data-height="1920">
+      <section id="gfx" class="clip" data-start="0" data-duration="23.467" data-track-index="1">
+        <div id="dim"></div>
+        <div class="title"><div id="ttl">Content writing <span class="hl"><i id="ttlhl"></i>cheat sheet</span> ✍️</div></div>
+        <div class="save"><div id="save">📌 SAVE THIS</div></div>
+        <div id="cards"></div>
+        <div id="cta"><div id="cta1" class="stroke">📌 Save this for your next blog</div><div id="cta2">FOLLOW FOR MORE 🔔</div></div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const N = window.CARDS.length;
+
+      function buildCard(c) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const segs = window.CARDS.map((_, i) => '<div class="seg"><i style="background:' + (i + 1 < c.n ? "#121216" : c.accent) +
+          ";transform:scaleX(" + (i + 1 < c.n ? 1 : 0) + ')"></i></div>').join("");
+        const words = c.o_words.map(([w, , hl]) => hl
+          ? '<span class="w hl"><i style="background:' + c.accent + '"></i>' + w + "</span>"
+          : '<span class="w">' + w + "</span>").join(" ");
+        const pills = c.items.map(([e, t], k) => '<div class="pill">' +
+          (c.layout === "list" ? '<div class="num" style="background:' + c.accent + '">' + (k + 1) + "</div>" : "") +
+          '<span class="e">' + e + '</span><span class="t">' + t + "</span></div>").join("");
+        card.innerHTML = '<div class="hd"><div class="badge" style="background:' + c.accent + '">' + c.n + "/" + N +
+          '</div><div class="lab">CHEAT SHEET</div><div class="prog">' + segs + "</div></div>" +
+          '<div class="head"><div class="hw">' + words + "</div></div>" +
+          '<div class="' + (c.layout === "list" ? "list" : "grid") + '">' + pills + "</div>";
+        document.getElementById("cards").appendChild(card);
+
+        // in: the first card rises from below, the others swipe in from the right like a carousel
+        if (c.n === 1) tl.fromTo(card, { opacity: 0, y: 140, x: 0 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, c.o_switch);
+        else tl.fromTo(card, { opacity: 1, x: 1100, rotation: 3 }, { x: 0, rotation: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, c.o_switch);
+        if (c.n > 1) tl.set(card, { opacity: 0, x: 1100 }, 0);
+        // progress: this card's segment fills while it is on screen
+        tl.fromTo(card.querySelectorAll(".seg i")[c.n - 1], { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.3, c.o_end - c.o_switch), ease: "none" }, c.o_switch);
+        // heading: his words as he says them; the highlighter swipes under the key word
+        const ws = card.querySelectorAll(".hw .w");
+        c.o_words.forEach(([, t, hl], k) => {
+          const at = Math.max(c.o_switch + 0.02, t - 0.04);
+          tl.fromTo(ws[k], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, at);
+          if (hl) tl.fromTo(ws[k].querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power2.out" }, at + 0.1);
+        });
+        // the list pops in, one item after another
+        card.querySelectorAll(".pill").forEach((p, k) =>
+          tl.fromTo(p, { opacity: 0, scale: 0.7, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.2)" }, c.o_pills[k]));
+        // out: swipe away left as the next card comes in; the last one drops away for the end card
+        if (c.n < N) tl.to(card, { x: -1150, rotation: -3, duration: 0.34, ease: "power3.in" }, c.o_end - 0.02);
+        else tl.to(card, { y: 160, opacity: 0, duration: 0.22, ease: "power2.in" }, c.o_end - 0.08);   // gone before the CTA arrives
+      }
+
+      function build() {
+        tl.fromTo("#ttl", { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.8)" }, 0);
+        tl.fromTo("#ttlhl", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 0.3);
+        tl.fromTo("#save", { opacity: 0, scale: 0.2, rotation: -16 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.34, ease: "back.out(2.4)" }, 0.5);
+        [8.44, 18.92].forEach((t) => tl.fromTo("#save", { rotation: -4 }, { rotation: 4, duration: 0.08, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, t + 0.4));
+        window.CARDS.forEach(buildCard);
+
+        // end card: dim, CTA
+        const E = window.END_CARD;
+        tl.to("#dim", { opacity: 0.42, duration: 0.35, ease: "power2.out" }, E);
+        tl.fromTo("#cta1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, E + 0.16);
+        tl.fromTo("#cta2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2)" }, E + 0.34);
+        tl.to("#cta2", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, E + 0.8);
+        tl.set({}, {}, window.EDL_DURATION);
+        window.__timelines["main"] = tl;
+      }
+      Promise.all(["34px P7", "36px P7", "22px P7", "48px P8", "46px P8", "26px P8", "76px Anton"].map((f) => document.fonts.load(f)))
+        .then(() => document.fonts.ready).then(build);
+    </script>
+  </body>
+</html>

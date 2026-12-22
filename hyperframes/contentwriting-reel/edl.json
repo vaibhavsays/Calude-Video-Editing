@@ -1,0 +1,19 @@
+{
+ "fps": 30,
+ "keep_frames": [
+  [
+   0,
+   665
+  ]
+ ],
+ "keep": [
+  [
+   0.0,
+   22.166667
+  ]
+ ],
+ "hold_frames": 39,
+ "video_duration": 22.166667,
+ "duration": 23.466667,
+ "frames": 704
+}
