@@ -1,0 +1,14 @@
+{
+  "theme": "butter",
+  "title": "Content Writing",
+  "title_size": "116px",
+  "title_top": "262px",
+  "subtitle": "7 LISTS TO SAVE",
+  "sub_top": "404px",
+  "big_word": "CHEAT SHEET",
+  "big_size": "184px",
+  "big_top": "506px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}

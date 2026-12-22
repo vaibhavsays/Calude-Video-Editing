@@ -16,6 +16,7 @@ THEMES = {
     "mint":  ("#e3f5f0", "#b9e3d8", "#1f4a44", "#a6d8cb"),
     "pink":  ("#fbe6ec", "#f1c3d0", "#6b1f36", "#e8a9bb"),
     "lavender": ("#efeafd", "#cfc4f1", "#35246a", "#c2b5ec"),
+    "butter": ("#fdf6dc", "#f2dea0", "#4a3a10", "#e3c463"),
 }
 
 def browser():
