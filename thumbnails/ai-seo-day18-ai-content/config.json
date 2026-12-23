@@ -1,0 +1,21 @@
+{
+  "theme": "lavender",
+  "logos": [
+    "openai.svg",
+    "claude-color.svg",
+    "google-color.svg"
+  ],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "Copy-Paste AI Content",
+  "title_size": "84px",
+  "title_top": "286px",
+  "subtitle": "AI SEO · DAY 18",
+  "sub_top": "400px",
+  "big_word": "OKAY?",
+  "big_size": "300px",
+  "big_top": "452px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
