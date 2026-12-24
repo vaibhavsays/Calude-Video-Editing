@@ -1,0 +1,20 @@
+{
+  "theme": "pink",
+  "logos": [
+    "google-search-console.svg",
+    "claude-color.svg"
+  ],
+  "logos_top": "140px",
+  "logo_size": "104px",
+  "title": "Launched Your Website?",
+  "title_size": "84px",
+  "title_top": "286px",
+  "subtitle": "3 THINGS TO CHECK",
+  "sub_top": "400px",
+  "big_word": "1 WEEK",
+  "big_size": "300px",
+  "big_top": "452px",
+  "person_width": "1080px",
+  "photo": "assets/vaibhav_suit_cutout.png",
+  "output": "cover.png"
+}
