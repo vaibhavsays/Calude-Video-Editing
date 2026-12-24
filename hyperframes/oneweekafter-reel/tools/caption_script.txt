@@ -1,0 +1,27 @@
+0.534	2.714	Things to check | *after a week* | your website | *goes live.*
+3.453	5.734	*First thing* to do | is to check your | *tracking setup.*
+5.834	9.834	Kayi baar | aisa hota hai | ki hum jab | *tracking setup* | kar dete hain | *initial basis* pe, | kisi *button*
+9.874	13.654	ki tracking | setup kari, | kisi *text* | ya *URL* ki | tracking setup | kari us par. | Jahan humein
+13.693	17.954	dekhte hain ki | theek hai chalo, | *page load* | hone ke baad | ye page ya phir | ye page *trigger* hona
+18.014	23.054	chahiye. Page humein | as a *lead* | count karna hai. | Ye lead humein | ^as ^a, ^uh, as a *engagement*
+23.134	26.514	ya phir jo bhi | *count* karna hai | wo humein *check* | karna padta hai | *after a week* | kyunki kayi
+26.554	28.655	baar hota hai ki | humein *results* | *late* show hota hai.
+29.250	31.994	And the | *most important* thing | is to check | your *Google* | *Search Console.*
+32.034	35.030	Dekho, kayi baar | kya hota hai ki | hum *initial basis* pe | *pages* jab | banate hain,
+35.485	38.145	*Search Console* mein | setup karte hain, | toh ye hota hai ki
+38.585	40.235	hum hamare jo | *keywords* hote hain, | hum *target* | kar lete hain.
+40.605	44.874	But *GSC* | *exact intent* | samajhta hai | hamare pages ka | and wo unhi *keywords*
+44.914	48.974	ko show karta hai | un pages par | jo actual mein | *relatable* hain. | Toh agar humne | jo keywords
+48.994	52.314	suppose | *paanch keyword* | target karein, | bas paanch keyword | ke alawa | humein GSC mein | *chhe keyword,*
+52.394	55.794	*saat keyword,* | *aath* dikh rahe hain | toh humein *again* | wo keywords lene hain | and un ^pages ^ko ^us
+55.834	59.100	^keyword-- ^un keywords ko | us page pe humein, ^uh, | *optimize* karna hai.
+59.100	63.114	And *third* and most | *important* thing | is to check the | *technical side* | kyunki agar | technical side aapki
+63.134	68.234	website ki *speed* | wagairah, *UI/UX* | kharab hai, | toh bahut saari | *problem* hai. | Toh kuch nahi | karna hai.
+68.294	71.374	Ismein humein | technical side mein | bahut saari cheez | hoti hai waise toh, | but agar | humein dekhni hai
+71.414	74.994	kitni saari cheezein | hamare ismein | *missing* hain, | kya humein | *optimize* karna hai, | kya humein *fix*
+75.034	79.354	karna hai. | *Simple,* humein | us page ka proper, ^uh, | poora *content* | *copy* karke | *Claude* ko dena
+79.374	82.994	hai. Us page ka | ^source ^code, *source code* | jo hai wo bhi | *Claude* ko dena hai. | First *primary*
+83.054	87.074	*keyword* and, ^uh, | *teen se chaar* | *secondary keywords* | Claude ko dena hai | and humein batana
+87.094	90.654	hai ki page hai | kis cheez ke | baare mein. | Uske baad *Claude* | aapko saari | *technical issues*
+90.694	94.300	bata dega | ki is page mein | kya technical issues | hain jo aap | *fix* kar sakte hain.
+94.300	95.934	Thank you and | *follow* | for more | such content.

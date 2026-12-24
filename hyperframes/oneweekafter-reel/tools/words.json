@@ -1,0 +1,3213 @@
+[
+{
+"w": "Things",
+"brk": true,
+"seg": 0,
+"drop": false,
+"s": 0.534,
+"e": 0.714
+},
+{
+"w": "to",
+"brk": false,
+"seg": 0,
+"drop": false,
+"s": 0.72,
+"e": 0.87
+},
+{
+"w": "check",
+"brk": false,
+"seg": 0,
+"drop": false,
+"s": 0.88,
+"e": 1.19
+},
+{
+"w": "*after",
+"brk": true,
+"seg": 0,
+"drop": false,
+"s": 1.2,
+"e": 1.35
+},
+{
+"w": "a",
+"brk": false,
+"seg": 0,
+"drop": false,
+"s": 1.35,
+"e": 1.43
+},
+{
+"w": "week*",
+"brk": false,
+"seg": 0,
+"drop": false,
+"s": 1.44,
+"e": 1.75
+},
+{
+"w": "your",
+"brk": true,
+"seg": 0,
+"drop": false,
+"s": 1.76,
+"e": 1.91
+},
+{
+"w": "website",
+"brk": false,
+"seg": 0,
+"drop": false,
+"s": 1.92,
+"e": 2.23
+},
+{
+"w": "*goes",
+"brk": true,
+"seg": 0,
+"drop": false,
+"s": 2.24,
+"e": 2.55
+},
+{
+"w": "live.*",
+"brk": false,
+"seg": 0,
+"drop": false,
+"seg_end": 2.714,
+"s": 2.56,
+"e": 2.7
+},
+{
+"w": "*First",
+"brk": true,
+"seg": 1,
+"drop": false,
+"s": 3.453,
+"e": 3.673
+},
+{
+"w": "thing*",
+"brk": false,
+"seg": 1,
+"drop": false,
+"s": 3.68,
+"e": 3.83
+},
+{
+"w": "to",
+"brk": false,
+"seg": 1,
+"drop": false,
+"s": 3.84,
+"e": 3.99
+},
+{
+"w": "do",
+"brk": false,
+"seg": 1,
+"drop": false,
+"s": 4.0,
+"e": 4.15
+},
+{
+"w": "is",
+"brk": true,
+"seg": 1,
+"drop": false,
+"s": 4.16,
+"e": 4.39
+},
+{
+"w": "to",
+"brk": false,
+"seg": 1,
+"drop": false,
+"s": 4.4,
+"e": 4.54
+},
+{
+"w": "check",
+"brk": false,
+"seg": 1,
+"drop": false,
+"s": 4.56,
+"e": 4.8
+},
+{
+"w": "your",
+"brk": false,
+"seg": 1,
+"drop": false,
+"s": 4.8,
+"e": 4.95
+},
+{
+"w": "*tracking",
+"brk": true,
+"seg": 1,
+"drop": false,
+"s": 4.96,
+"e": 5.43
+},
+{
+"w": "setup.*",
+"brk": false,
+"seg": 1,
+"drop": false,
+"seg_end": 5.734,
+"s": 5.44,
+"e": 5.72
+},
+{
+"w": "Kayi",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 5.834,
+"e": 5.944
+},
+{
+"w": "baar",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 5.944,
+"e": 6.054
+},
+{
+"w": "aisa",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 6.054,
+"e": 6.274
+},
+{
+"w": "hota",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 6.274,
+"e": 6.494
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 6.494,
+"e": 6.604
+},
+{
+"w": "ki",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 6.604,
+"e": 6.714
+},
+{
+"w": "hum",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 6.714,
+"e": 6.824
+},
+{
+"w": "jab",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 6.824,
+"e": 6.954
+},
+{
+"w": "*tracking",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 6.96,
+"e": 7.19
+},
+{
+"w": "setup*",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 7.2,
+"e": 7.4
+},
+{
+"w": "kar",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 7.4,
+"e": 7.52
+},
+{
+"w": "dete",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 7.52,
+"e": 7.72
+},
+{
+"w": "hain",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 7.72,
+"e": 7.83
+},
+{
+"w": "*initial",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 7.84,
+"e": 8.07
+},
+{
+"w": "basis*",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 8.08,
+"e": 8.5
+},
+{
+"w": "pe,",
+"brk": false,
+"seg": 2,
+"drop": false,
+"s": 8.5,
+"e": 9.13
+},
+{
+"w": "kisi",
+"brk": true,
+"seg": 2,
+"drop": false,
+"s": 9.13,
+"e": 9.48
+},
+{
+"w": "*button*",
+"brk": false,
+"seg": 2,
+"drop": false,
+"seg_end": 9.834,
+"s": 9.48,
+"e": 9.82
+},
+{
+"w": "ki",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 9.874,
+"e": 10.004
+},
+{
+"w": "tracking",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 10.004,
+"e": 10.284
+},
+{
+"w": "setup",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 10.284,
+"e": 10.564
+},
+{
+"w": "kari,",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 10.564,
+"e": 10.844
+},
+{
+"w": "kisi",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 10.844,
+"e": 11.114
+},
+{
+"w": "*text*",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 11.114,
+"e": 11.254
+},
+{
+"w": "ya",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 11.254,
+"e": 11.414
+},
+{
+"w": "*URL*",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 11.414,
+"e": 11.554
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 11.554,
+"e": 11.694
+},
+{
+"w": "tracking",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 11.694,
+"e": 11.974
+},
+{
+"w": "setup",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 11.974,
+"e": 12.244
+},
+{
+"w": "kari",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 12.244,
+"e": 12.524
+},
+{
+"w": "us",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 12.524,
+"e": 12.664
+},
+{
+"w": "par.",
+"brk": false,
+"seg": 3,
+"drop": false,
+"s": 12.664,
+"e": 12.804
+},
+{
+"w": "Jahan",
+"brk": true,
+"seg": 3,
+"drop": false,
+"s": 12.804,
+"e": 13.374
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 3,
+"drop": false,
+"seg_end": 13.654,
+"s": 13.374,
+"e": 13.644
+},
+{
+"w": "dekhte",
+"brk": true,
+"seg": 4,
+"drop": false,
+"s": 13.693,
+"e": 13.963
+},
+{
+"w": "hain",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 13.963,
+"e": 14.093
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 14.093,
+"e": 14.233
+},
+{
+"w": "theek",
+"brk": true,
+"seg": 4,
+"drop": false,
+"s": 14.233,
+"e": 14.373
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 14.373,
+"e": 14.503
+},
+{
+"w": "chalo,",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 14.503,
+"e": 14.913
+},
+{
+"w": "*page",
+"brk": true,
+"seg": 4,
+"drop": false,
+"s": 14.913,
+"e": 15.213
+},
+{
+"w": "load*",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 15.213,
+"e": 15.353
+},
+{
+"w": "hone",
+"brk": true,
+"seg": 4,
+"drop": false,
+"s": 15.353,
+"e": 15.623
+},
+{
+"w": "ke",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 15.623,
+"e": 15.763
+},
+{
+"w": "baad",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 15.763,
+"e": 15.893
+},
+{
+"w": "ye",
+"brk": true,
+"seg": 4,
+"drop": false,
+"s": 15.893,
+"e": 16.033
+},
+{
+"w": "page",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 16.033,
+"e": 16.653
+},
+{
+"w": "ya",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 16.653,
+"e": 16.793
+},
+{
+"w": "phir",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 16.793,
+"e": 16.933
+},
+{
+"w": "ye",
+"brk": true,
+"seg": 4,
+"drop": false,
+"s": 16.933,
+"e": 17.063
+},
+{
+"w": "page",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 17.063,
+"e": 17.343
+},
+{
+"w": "*trigger*",
+"brk": false,
+"seg": 4,
+"drop": false,
+"s": 17.343,
+"e": 17.673
+},
+{
+"w": "hona",
+"brk": false,
+"seg": 4,
+"drop": false,
+"seg_end": 17.954,
+"s": 17.673,
+"e": 17.943
+},
+{
+"w": "chahiye.",
+"brk": true,
+"seg": 5,
+"drop": false,
+"s": 18.014,
+"e": 18.614
+},
+{
+"w": "Page",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 18.614,
+"e": 19.214
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 19.214,
+"e": 19.814
+},
+{
+"w": "as",
+"brk": true,
+"seg": 5,
+"drop": false,
+"s": 19.814,
+"e": 20.114
+},
+{
+"w": "a",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 20.114,
+"e": 20.844
+},
+{
+"w": "*lead*",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 20.853,
+"e": 20.973
+},
+{
+"w": "count",
+"brk": true,
+"seg": 5,
+"drop": false,
+"s": 20.973,
+"e": 21.093
+},
+{
+"w": "karna",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 21.093,
+"e": 21.333
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 21.333,
+"e": 21.463
+},
+{
+"w": "Ye",
+"brk": true,
+"seg": 5,
+"drop": false,
+"s": 21.463,
+"e": 21.583
+},
+{
+"w": "lead",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 21.583,
+"e": 21.703
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 21.703,
+"e": 21.943
+},
+{
+"w": "as",
+"brk": true,
+"seg": 5,
+"drop": true,
+"s": 21.943,
+"e": 22.073
+},
+{
+"w": "a,",
+"brk": false,
+"seg": 5,
+"drop": true,
+"s": 22.073,
+"e": 22.193
+},
+{
+"w": "uh,",
+"brk": false,
+"seg": 5,
+"drop": true,
+"s": 22.193,
+"e": 22.313
+},
+{
+"w": "as",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 22.313,
+"e": 22.433
+},
+{
+"w": "a",
+"brk": false,
+"seg": 5,
+"drop": false,
+"s": 22.433,
+"e": 22.563
+},
+{
+"w": "*engagement*",
+"brk": false,
+"seg": 5,
+"drop": false,
+"seg_end": 23.054,
+"s": 22.563,
+"e": 23.043
+},
+{
+"w": "ya",
+"brk": true,
+"seg": 6,
+"drop": false,
+"s": 23.134,
+"e": 23.254
+},
+{
+"w": "phir",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 23.254,
+"e": 23.374
+},
+{
+"w": "jo",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 23.374,
+"e": 23.494
+},
+{
+"w": "bhi",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 23.494,
+"e": 23.614
+},
+{
+"w": "*count*",
+"brk": true,
+"seg": 6,
+"drop": false,
+"s": 23.614,
+"e": 23.734
+},
+{
+"w": "karna",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 23.734,
+"e": 23.994
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 23.994,
+"e": 24.144
+},
+{
+"w": "wo",
+"brk": true,
+"seg": 6,
+"drop": false,
+"s": 24.144,
+"e": 24.264
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 24.264,
+"e": 24.504
+},
+{
+"w": "*check*",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 24.504,
+"e": 24.624
+},
+{
+"w": "karna",
+"brk": true,
+"seg": 6,
+"drop": false,
+"s": 24.624,
+"e": 25.294
+},
+{
+"w": "padta",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 25.294,
+"e": 25.534
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 25.534,
+"e": 25.654
+},
+{
+"w": "*after",
+"brk": true,
+"seg": 6,
+"drop": false,
+"s": 25.654,
+"e": 25.904
+},
+{
+"w": "a",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 25.904,
+"e": 26.024
+},
+{
+"w": "week*",
+"brk": false,
+"seg": 6,
+"drop": false,
+"s": 26.024,
+"e": 26.144
+},
+{
+"w": "kyunki",
+"brk": true,
+"seg": 6,
+"drop": false,
+"s": 26.144,
+"e": 26.384
+},
+{
+"w": "kayi",
+"brk": false,
+"seg": 6,
+"drop": false,
+"seg_end": 26.514,
+"s": 26.384,
+"e": 26.504
+},
+{
+"w": "baar",
+"brk": true,
+"seg": 7,
+"drop": false,
+"s": 26.554,
+"e": 26.684
+},
+{
+"w": "hota",
+"brk": false,
+"seg": 7,
+"drop": false,
+"s": 26.684,
+"e": 26.954
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 7,
+"drop": false,
+"s": 26.954,
+"e": 27.124
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 7,
+"drop": false,
+"s": 27.124,
+"e": 27.344
+},
+{
+"w": "humein",
+"brk": true,
+"seg": 7,
+"drop": false,
+"s": 27.344,
+"e": 27.614
+},
+{
+"w": "*results*",
+"brk": false,
+"seg": 7,
+"drop": false,
+"s": 27.614,
+"e": 28.014
+},
+{
+"w": "*late*",
+"brk": true,
+"seg": 7,
+"drop": false,
+"s": 28.014,
+"e": 28.284
+},
+{
+"w": "show",
+"brk": false,
+"seg": 7,
+"drop": false,
+"s": 28.293,
+"e": 28.373
+},
+{
+"w": "hota",
+"brk": false,
+"seg": 7,
+"drop": false,
+"s": 28.373,
+"e": 28.563
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 7,
+"drop": false,
+"seg_end": 28.655,
+"s": 28.563,
+"e": 28.643
+},
+{
+"w": "And",
+"brk": true,
+"seg": 8,
+"drop": false,
+"s": 29.25,
+"e": 29.42
+},
+{
+"w": "the",
+"brk": false,
+"seg": 8,
+"drop": false,
+"s": 29.43,
+"e": 29.58
+},
+{
+"w": "*most",
+"brk": true,
+"seg": 8,
+"drop": false,
+"s": 29.59,
+"e": 29.82
+},
+{
+"w": "important*",
+"brk": false,
+"seg": 8,
+"drop": false,
+"s": 29.83,
+"e": 30.06
+},
+{
+"w": "thing",
+"brk": false,
+"seg": 8,
+"drop": false,
+"s": 30.07,
+"e": 30.3
+},
+{
+"w": "is",
+"brk": true,
+"seg": 8,
+"drop": false,
+"s": 30.31,
+"e": 30.46
+},
+{
+"w": "to",
+"brk": false,
+"seg": 8,
+"drop": false,
+"s": 30.47,
+"e": 30.55
+},
+{
+"w": "check",
+"brk": false,
+"seg": 8,
+"drop": false,
+"s": 30.55,
+"e": 30.86
+},
+{
+"w": "your",
+"brk": true,
+"seg": 8,
+"drop": false,
+"s": 30.87,
+"e": 31.07
+},
+{
+"w": "*Google*",
+"brk": false,
+"seg": 8,
+"drop": false,
+"s": 31.11,
+"e": 31.42
+},
+{
+"w": "*Search",
+"brk": true,
+"seg": 8,
+"drop": false,
+"s": 31.43,
+"e": 31.66
+},
+{
+"w": "Console.*",
+"brk": false,
+"seg": 8,
+"drop": false,
+"seg_end": 31.994,
+"s": 31.67,
+"e": 31.98
+},
+{
+"w": "Dekho,",
+"brk": true,
+"seg": 9,
+"drop": false,
+"s": 32.034,
+"e": 32.254
+},
+{
+"w": "kayi",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 32.254,
+"e": 32.374
+},
+{
+"w": "baar",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 32.374,
+"e": 32.484
+},
+{
+"w": "kya",
+"brk": true,
+"seg": 9,
+"drop": false,
+"s": 32.484,
+"e": 32.594
+},
+{
+"w": "hota",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 32.594,
+"e": 32.824
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 32.824,
+"e": 32.934
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 32.934,
+"e": 33.054
+},
+{
+"w": "hum",
+"brk": true,
+"seg": 9,
+"drop": false,
+"s": 33.054,
+"e": 33.164
+},
+{
+"w": "*initial",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 33.164,
+"e": 33.594
+},
+{
+"w": "basis*",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 33.594,
+"e": 34.124
+},
+{
+"w": "pe",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 34.124,
+"e": 34.234
+},
+{
+"w": "*pages*",
+"brk": true,
+"seg": 9,
+"drop": false,
+"s": 34.234,
+"e": 34.464
+},
+{
+"w": "jab",
+"brk": false,
+"seg": 9,
+"drop": false,
+"s": 34.464,
+"e": 34.574
+},
+{
+"w": "banate",
+"brk": true,
+"seg": 9,
+"drop": false,
+"s": 34.574,
+"e": 34.914
+},
+{
+"w": "hain,",
+"brk": false,
+"seg": 9,
+"drop": false,
+"seg_end": 35.03,
+"s": 34.914,
+"e": 35.024
+},
+{
+"w": "*Search",
+"brk": true,
+"seg": 10,
+"drop": false,
+"s": 35.485,
+"e": 35.775
+},
+{
+"w": "Console*",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 35.775,
+"e": 36.185
+},
+{
+"w": "mein",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 36.185,
+"e": 36.325
+},
+{
+"w": "setup",
+"brk": true,
+"seg": 10,
+"drop": false,
+"s": 36.325,
+"e": 36.605
+},
+{
+"w": "karte",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 36.605,
+"e": 36.875
+},
+{
+"w": "hain,",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 36.875,
+"e": 37.015
+},
+{
+"w": "toh",
+"brk": true,
+"seg": 10,
+"drop": false,
+"s": 37.015,
+"e": 37.455
+},
+{
+"w": "ye",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 37.455,
+"e": 37.585
+},
+{
+"w": "hota",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 37.585,
+"e": 37.865
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 10,
+"drop": false,
+"s": 37.865,
+"e": 38.005
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 10,
+"drop": false,
+"seg_end": 38.145,
+"s": 38.005,
+"e": 38.135
+},
+{
+"w": "hum",
+"brk": true,
+"seg": 11,
+"drop": false,
+"s": 38.585,
+"e": 38.675
+},
+{
+"w": "hamare",
+"brk": false,
+"seg": 11,
+"drop": false,
+"s": 38.675,
+"e": 38.965
+},
+{
+"w": "jo",
+"brk": false,
+"seg": 11,
+"drop": false,
+"s": 38.965,
+"e": 39.055
+},
+{
+"w": "*keywords*",
+"brk": true,
+"seg": 11,
+"drop": false,
+"s": 39.055,
+"e": 39.245
+},
+{
+"w": "hote",
+"brk": false,
+"seg": 11,
+"drop": false,
+"s": 39.245,
+"e": 39.435
+},
+{
+"w": "hain,",
+"brk": false,
+"seg": 11,
+"drop": false,
+"s": 39.435,
+"e": 39.535
+},
+{
+"w": "hum",
+"brk": true,
+"seg": 11,
+"drop": false,
+"s": 39.535,
+"e": 39.625
+},
+{
+"w": "*target*",
+"brk": false,
+"seg": 11,
+"drop": false,
+"s": 39.625,
+"e": 39.815
+},
+{
+"w": "kar",
+"brk": true,
+"seg": 11,
+"drop": false,
+"s": 39.815,
+"e": 39.915
+},
+{
+"w": "lete",
+"brk": false,
+"seg": 11,
+"drop": false,
+"s": 39.915,
+"e": 40.105
+},
+{
+"w": "hain.",
+"brk": false,
+"seg": 11,
+"drop": false,
+"seg_end": 40.235,
+"s": 40.105,
+"e": 40.225
+},
+{
+"w": "But",
+"brk": true,
+"seg": 12,
+"drop": false,
+"s": 40.605,
+"e": 41.035
+},
+{
+"w": "*GSC*",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 41.043,
+"e": 41.753
+},
+{
+"w": "*exact",
+"brk": true,
+"seg": 12,
+"drop": false,
+"s": 41.763,
+"e": 42.233
+},
+{
+"w": "intent*",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 42.243,
+"e": 42.483
+},
+{
+"w": "samajhta",
+"brk": true,
+"seg": 12,
+"drop": false,
+"s": 42.483,
+"e": 42.863
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 42.863,
+"e": 42.983
+},
+{
+"w": "hamare",
+"brk": true,
+"seg": 12,
+"drop": false,
+"s": 42.983,
+"e": 43.353
+},
+{
+"w": "pages",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 43.363,
+"e": 43.753
+},
+{
+"w": "ka",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 43.753,
+"e": 43.913
+},
+{
+"w": "and",
+"brk": true,
+"seg": 12,
+"drop": false,
+"s": 43.923,
+"e": 44.093
+},
+{
+"w": "wo",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 44.093,
+"e": 44.273
+},
+{
+"w": "unhi",
+"brk": false,
+"seg": 12,
+"drop": false,
+"s": 44.273,
+"e": 44.633
+},
+{
+"w": "*keywords*",
+"brk": false,
+"seg": 12,
+"drop": false,
+"seg_end": 44.874,
+"s": 44.643,
+"e": 44.863
+},
+{
+"w": "ko",
+"brk": true,
+"seg": 13,
+"drop": false,
+"s": 44.914,
+"e": 45.114
+},
+{
+"w": "show",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 45.123,
+"e": 45.233
+},
+{
+"w": "karta",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 45.233,
+"e": 45.493
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 45.493,
+"e": 45.613
+},
+{
+"w": "un",
+"brk": true,
+"seg": 13,
+"drop": false,
+"s": 45.613,
+"e": 45.763
+},
+{
+"w": "pages",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 45.763,
+"e": 46.103
+},
+{
+"w": "par",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 46.103,
+"e": 46.223
+},
+{
+"w": "jo",
+"brk": true,
+"seg": 13,
+"drop": false,
+"s": 46.223,
+"e": 46.333
+},
+{
+"w": "actual",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 46.333,
+"e": 46.613
+},
+{
+"w": "mein",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 46.613,
+"e": 46.733
+},
+{
+"w": "*relatable*",
+"brk": true,
+"seg": 13,
+"drop": false,
+"s": 46.733,
+"e": 47.203
+},
+{
+"w": "hain.",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 47.203,
+"e": 48.023
+},
+{
+"w": "Toh",
+"brk": true,
+"seg": 13,
+"drop": false,
+"s": 48.023,
+"e": 48.143
+},
+{
+"w": "agar",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 48.143,
+"e": 48.383
+},
+{
+"w": "humne",
+"brk": false,
+"seg": 13,
+"drop": false,
+"s": 48.383,
+"e": 48.613
+},
+{
+"w": "jo",
+"brk": true,
+"seg": 13,
+"drop": false,
+"s": 48.613,
+"e": 48.733
+},
+{
+"w": "keywords",
+"brk": false,
+"seg": 13,
+"drop": false,
+"seg_end": 48.974,
+"s": 48.733,
+"e": 48.963
+},
+{
+"w": "suppose",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 48.994,
+"e": 49.374
+},
+{
+"w": "*paanch",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 49.374,
+"e": 49.504
+},
+{
+"w": "keyword*",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 49.504,
+"e": 49.744
+},
+{
+"w": "target",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 49.744,
+"e": 49.984
+},
+{
+"w": "karein,",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 49.984,
+"e": 50.224
+},
+{
+"w": "bas",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 50.224,
+"e": 50.414
+},
+{
+"w": "paanch",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 50.414,
+"e": 50.534
+},
+{
+"w": "keyword",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 50.534,
+"e": 50.894
+},
+{
+"w": "ke",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 50.894,
+"e": 51.014
+},
+{
+"w": "alawa",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 51.014,
+"e": 51.374
+},
+{
+"w": "humein",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 51.374,
+"e": 51.614
+},
+{
+"w": "GSC",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 51.614,
+"e": 51.764
+},
+{
+"w": "mein",
+"brk": false,
+"seg": 14,
+"drop": false,
+"s": 51.764,
+"e": 51.924
+},
+{
+"w": "*chhe",
+"brk": true,
+"seg": 14,
+"drop": false,
+"s": 51.924,
+"e": 52.064
+},
+{
+"w": "keyword,*",
+"brk": false,
+"seg": 14,
+"drop": false,
+"seg_end": 52.314,
+"s": 52.064,
+"e": 52.304
+},
+{
+"w": "*saat",
+"brk": true,
+"seg": 15,
+"drop": false,
+"s": 52.394,
+"e": 52.504
+},
+{
+"w": "keyword,*",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 52.504,
+"e": 52.784
+},
+{
+"w": "*aath*",
+"brk": true,
+"seg": 15,
+"drop": false,
+"s": 52.784,
+"e": 52.894
+},
+{
+"w": "dikh",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 52.894,
+"e": 53.004
+},
+{
+"w": "rahe",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 53.004,
+"e": 53.284
+},
+{
+"w": "hain",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 53.284,
+"e": 53.764
+},
+{
+"w": "toh",
+"brk": true,
+"seg": 15,
+"drop": false,
+"s": 53.764,
+"e": 53.874
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 53.874,
+"e": 54.104
+},
+{
+"w": "*again*",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 54.104,
+"e": 54.324
+},
+{
+"w": "wo",
+"brk": true,
+"seg": 15,
+"drop": false,
+"s": 54.324,
+"e": 54.434
+},
+{
+"w": "keywords",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 54.434,
+"e": 54.694
+},
+{
+"w": "lene",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 54.694,
+"e": 54.914
+},
+{
+"w": "hain",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 54.914,
+"e": 55.024
+},
+{
+"w": "and",
+"brk": true,
+"seg": 15,
+"drop": false,
+"s": 55.024,
+"e": 55.134
+},
+{
+"w": "un",
+"brk": false,
+"seg": 15,
+"drop": false,
+"s": 55.134,
+"e": 55.254
+},
+{
+"w": "pages",
+"brk": false,
+"seg": 15,
+"drop": true,
+"s": 55.254,
+"e": 55.504
+},
+{
+"w": "ko",
+"brk": false,
+"seg": 15,
+"drop": true,
+"s": 55.504,
+"e": 55.674
+},
+{
+"w": "us",
+"brk": false,
+"seg": 15,
+"drop": true,
+"seg_end": 55.794,
+"s": 55.674,
+"e": 55.784
+},
+{
+"w": "keyword--",
+"brk": true,
+"seg": 16,
+"drop": true,
+"s": 55.834,
+"e": 56.214
+},
+{
+"w": "un",
+"brk": false,
+"seg": 16,
+"drop": true,
+"s": 56.214,
+"e": 56.354
+},
+{
+"w": "keywords",
+"brk": false,
+"seg": 16,
+"drop": false,
+"s": 56.354,
+"e": 56.714
+},
+{
+"w": "ko",
+"brk": false,
+"seg": 16,
+"drop": false,
+"s": 56.714,
+"e": 56.854
+},
+{
+"w": "us",
+"brk": true,
+"seg": 16,
+"drop": false,
+"s": 56.854,
+"e": 56.984
+},
+{
+"w": "page",
+"brk": false,
+"seg": 16,
+"drop": false,
+"s": 56.984,
+"e": 57.354
+},
+{
+"w": "pe",
+"brk": false,
+"seg": 16,
+"drop": false,
+"s": 57.354,
+"e": 57.494
+},
+{
+"w": "humein,",
+"brk": false,
+"seg": 16,
+"drop": false,
+"s": 57.494,
+"e": 57.894
+},
+{
+"w": "uh,",
+"brk": false,
+"seg": 16,
+"drop": true,
+"s": 57.894,
+"e": 58.034
+},
+{
+"w": "*optimize*",
+"brk": true,
+"seg": 16,
+"drop": false,
+"s": 58.034,
+"e": 58.674
+},
+{
+"w": "karna",
+"brk": false,
+"seg": 16,
+"drop": false,
+"s": 58.674,
+"e": 58.964
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 16,
+"drop": false,
+"seg_end": 59.1,
+"s": 58.964,
+"e": 59.094
+},
+{
+"w": "And",
+"brk": true,
+"seg": 17,
+"drop": false,
+"s": 59.1,
+"e": 59.4
+},
+{
+"w": "*third*",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 59.411,
+"e": 59.641
+},
+{
+"w": "and",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 59.651,
+"e": 59.801
+},
+{
+"w": "most",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 59.811,
+"e": 60.041
+},
+{
+"w": "*important*",
+"brk": true,
+"seg": 17,
+"drop": false,
+"s": 60.051,
+"e": 60.361
+},
+{
+"w": "thing",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 60.371,
+"e": 60.601
+},
+{
+"w": "is",
+"brk": true,
+"seg": 17,
+"drop": false,
+"s": 60.611,
+"e": 60.761
+},
+{
+"w": "to",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 60.771,
+"e": 60.851
+},
+{
+"w": "check",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 60.851,
+"e": 61.081
+},
+{
+"w": "the",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 61.091,
+"e": 61.231
+},
+{
+"w": "*technical",
+"brk": true,
+"seg": 17,
+"drop": false,
+"s": 61.251,
+"e": 61.561
+},
+{
+"w": "side*",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 61.571,
+"e": 61.821
+},
+{
+"w": "kyunki",
+"brk": true,
+"seg": 17,
+"drop": false,
+"s": 61.821,
+"e": 62.111
+},
+{
+"w": "agar",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 62.111,
+"e": 62.361
+},
+{
+"w": "technical",
+"brk": true,
+"seg": 17,
+"drop": false,
+"s": 62.371,
+"e": 62.601
+},
+{
+"w": "side",
+"brk": false,
+"seg": 17,
+"drop": false,
+"s": 62.611,
+"e": 62.841
+},
+{
+"w": "aapki",
+"brk": false,
+"seg": 17,
+"drop": false,
+"seg_end": 63.114,
+"s": 62.841,
+"e": 63.101
+},
+{
+"w": "website",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 63.134,
+"e": 63.494
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 63.494,
+"e": 63.574
+},
+{
+"w": "*speed*",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 63.571,
+"e": 63.791
+},
+{
+"w": "wagairah,",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 63.791,
+"e": 64.211
+},
+{
+"w": "*UI/UX*",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 64.211,
+"e": 64.351
+},
+{
+"w": "kharab",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 64.351,
+"e": 64.631
+},
+{
+"w": "hai,",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 64.631,
+"e": 64.841
+},
+{
+"w": "toh",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 64.841,
+"e": 64.981
+},
+{
+"w": "bahut",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 64.981,
+"e": 65.801
+},
+{
+"w": "saari",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 65.801,
+"e": 66.431
+},
+{
+"w": "*problem*",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 66.431,
+"e": 66.711
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 66.711,
+"e": 66.841
+},
+{
+"w": "Toh",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 66.841,
+"e": 66.981
+},
+{
+"w": "kuch",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 66.981,
+"e": 67.531
+},
+{
+"w": "nahi",
+"brk": false,
+"seg": 18,
+"drop": false,
+"s": 67.531,
+"e": 67.811
+},
+{
+"w": "karna",
+"brk": true,
+"seg": 18,
+"drop": false,
+"s": 67.811,
+"e": 68.091
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 18,
+"drop": false,
+"seg_end": 68.234,
+"s": 68.091,
+"e": 68.221
+},
+{
+"w": "Ismein",
+"brk": true,
+"seg": 19,
+"drop": false,
+"s": 68.294,
+"e": 68.494
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 68.494,
+"e": 68.704
+},
+{
+"w": "technical",
+"brk": true,
+"seg": 19,
+"drop": false,
+"s": 68.704,
+"e": 69.014
+},
+{
+"w": "side",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 69.014,
+"e": 69.224
+},
+{
+"w": "mein",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 69.224,
+"e": 69.324
+},
+{
+"w": "bahut",
+"brk": true,
+"seg": 19,
+"drop": false,
+"s": 69.324,
+"e": 69.534
+},
+{
+"w": "saari",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 69.534,
+"e": 69.734
+},
+{
+"w": "cheez",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 69.734,
+"e": 69.844
+},
+{
+"w": "hoti",
+"brk": true,
+"seg": 19,
+"drop": false,
+"s": 69.844,
+"e": 70.044
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 70.044,
+"e": 70.154
+},
+{
+"w": "waise",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 70.154,
+"e": 70.354
+},
+{
+"w": "toh,",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 70.354,
+"e": 70.464
+},
+{
+"w": "but",
+"brk": true,
+"seg": 19,
+"drop": false,
+"s": 70.464,
+"e": 70.564
+},
+{
+"w": "agar",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 70.564,
+"e": 70.774
+},
+{
+"w": "humein",
+"brk": true,
+"seg": 19,
+"drop": false,
+"s": 70.774,
+"e": 70.974
+},
+{
+"w": "dekhni",
+"brk": false,
+"seg": 19,
+"drop": false,
+"s": 70.974,
+"e": 71.184
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 19,
+"drop": false,
+"seg_end": 71.374,
+"s": 71.184,
+"e": 71.364
+},
+{
+"w": "kitni",
+"brk": true,
+"seg": 20,
+"drop": false,
+"s": 71.414,
+"e": 71.744
+},
+{
+"w": "saari",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 71.744,
+"e": 72.034
+},
+{
+"w": "cheezein",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 72.034,
+"e": 72.224
+},
+{
+"w": "hamare",
+"brk": true,
+"seg": 20,
+"drop": false,
+"s": 72.224,
+"e": 72.584
+},
+{
+"w": "ismein",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 72.584,
+"e": 72.784
+},
+{
+"w": "*missing*",
+"brk": true,
+"seg": 20,
+"drop": false,
+"s": 72.784,
+"e": 72.974
+},
+{
+"w": "hain,",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 72.974,
+"e": 73.154
+},
+{
+"w": "kya",
+"brk": true,
+"seg": 20,
+"drop": false,
+"s": 73.154,
+"e": 73.254
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 73.254,
+"e": 73.514
+},
+{
+"w": "*optimize*",
+"brk": true,
+"seg": 20,
+"drop": false,
+"s": 73.514,
+"e": 73.944
+},
+{
+"w": "karna",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 73.944,
+"e": 74.164
+},
+{
+"w": "hai,",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 74.164,
+"e": 74.254
+},
+{
+"w": "kya",
+"brk": true,
+"seg": 20,
+"drop": false,
+"s": 74.254,
+"e": 74.704
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 20,
+"drop": false,
+"s": 74.704,
+"e": 74.894
+},
+{
+"w": "*fix*",
+"brk": false,
+"seg": 20,
+"drop": false,
+"seg_end": 74.994,
+"s": 74.894,
+"e": 74.984
+},
+{
+"w": "karna",
+"brk": true,
+"seg": 21,
+"drop": false,
+"s": 75.034,
+"e": 75.254
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 75.254,
+"e": 75.474
+},
+{
+"w": "*Simple,*",
+"brk": true,
+"seg": 21,
+"drop": false,
+"s": 75.556,
+"e": 75.876
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 75.876,
+"e": 76.176
+},
+{
+"w": "us",
+"brk": true,
+"seg": 21,
+"drop": false,
+"s": 76.176,
+"e": 76.426
+},
+{
+"w": "page",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 76.426,
+"e": 76.766
+},
+{
+"w": "ka",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 76.766,
+"e": 77.216
+},
+{
+"w": "proper,",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 77.223,
+"e": 77.533
+},
+{
+"w": "uh,",
+"brk": false,
+"seg": 21,
+"drop": true,
+"s": 77.533,
+"e": 77.693
+},
+{
+"w": "poora",
+"brk": true,
+"seg": 21,
+"drop": false,
+"s": 77.693,
+"e": 78.013
+},
+{
+"w": "*content*",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 78.023,
+"e": 78.333
+},
+{
+"w": "*copy*",
+"brk": true,
+"seg": 21,
+"drop": false,
+"s": 78.343,
+"e": 78.553
+},
+{
+"w": "karke",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 78.553,
+"e": 78.763
+},
+{
+"w": "*Claude*",
+"brk": true,
+"seg": 21,
+"drop": false,
+"s": 78.763,
+"e": 79.013
+},
+{
+"w": "ko",
+"brk": false,
+"seg": 21,
+"drop": false,
+"s": 79.013,
+"e": 79.143
+},
+{
+"w": "dena",
+"brk": false,
+"seg": 21,
+"drop": false,
+"seg_end": 79.354,
+"s": 79.143,
+"e": 79.343
+},
+{
+"w": "hai.",
+"brk": true,
+"seg": 22,
+"drop": false,
+"s": 79.374,
+"e": 79.964
+},
+{
+"w": "Us",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 79.964,
+"e": 80.184
+},
+{
+"w": "page",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 80.184,
+"e": 80.664
+},
+{
+"w": "ka",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 80.664,
+"e": 80.974
+},
+{
+"w": "source",
+"brk": true,
+"seg": 22,
+"drop": true,
+"s": 80.983,
+"e": 81.213
+},
+{
+"w": "code,",
+"brk": false,
+"seg": 22,
+"drop": true,
+"s": 81.223,
+"e": 81.393
+},
+{
+"w": "*source",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 81.393,
+"e": 81.533
+},
+{
+"w": "code*",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 81.533,
+"e": 81.683
+},
+{
+"w": "jo",
+"brk": true,
+"seg": 22,
+"drop": false,
+"s": 81.683,
+"e": 81.763
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 81.753,
+"e": 81.833
+},
+{
+"w": "wo",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 81.823,
+"e": 81.903
+},
+{
+"w": "bhi",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 81.903,
+"e": 81.983
+},
+{
+"w": "*Claude*",
+"brk": true,
+"seg": 22,
+"drop": false,
+"s": 81.973,
+"e": 82.113
+},
+{
+"w": "ko",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 82.113,
+"e": 82.193
+},
+{
+"w": "dena",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 82.193,
+"e": 82.333
+},
+{
+"w": "hai.",
+"brk": false,
+"seg": 22,
+"drop": false,
+"s": 82.333,
+"e": 82.493
+},
+{
+"w": "First",
+"brk": true,
+"seg": 22,
+"drop": false,
+"s": 82.503,
+"e": 82.733
+},
+{
+"w": "*primary*",
+"brk": false,
+"seg": 22,
+"drop": false,
+"seg_end": 82.994,
+"s": 82.743,
+"e": 82.983
+},
+{
+"w": "*keyword*",
+"brk": true,
+"seg": 23,
+"drop": false,
+"s": 83.054,
+"e": 83.454
+},
+{
+"w": "and,",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 83.463,
+"e": 83.863
+},
+{
+"w": "uh,",
+"brk": false,
+"seg": 23,
+"drop": true,
+"s": 83.863,
+"e": 84.103
+},
+{
+"w": "*teen",
+"brk": true,
+"seg": 23,
+"drop": false,
+"s": 84.103,
+"e": 84.493
+},
+{
+"w": "se",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 84.493,
+"e": 84.733
+},
+{
+"w": "chaar*",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 84.733,
+"e": 84.973
+},
+{
+"w": "*secondary",
+"brk": true,
+"seg": 23,
+"drop": false,
+"s": 84.983,
+"e": 85.373
+},
+{
+"w": "keywords*",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 85.373,
+"e": 85.553
+},
+{
+"w": "Claude",
+"brk": true,
+"seg": 23,
+"drop": false,
+"s": 85.553,
+"e": 85.793
+},
+{
+"w": "ko",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 85.793,
+"e": 85.883
+},
+{
+"w": "dena",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 85.883,
+"e": 86.063
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 86.063,
+"e": 86.493
+},
+{
+"w": "and",
+"brk": true,
+"seg": 23,
+"drop": false,
+"s": 86.503,
+"e": 86.593
+},
+{
+"w": "humein",
+"brk": false,
+"seg": 23,
+"drop": false,
+"s": 86.593,
+"e": 86.783
+},
+{
+"w": "batana",
+"brk": false,
+"seg": 23,
+"drop": false,
+"seg_end": 87.074,
+"s": 86.783,
+"e": 87.063
+},
+{
+"w": "hai",
+"brk": true,
+"seg": 24,
+"drop": false,
+"s": 87.094,
+"e": 87.194
+},
+{
+"w": "ki",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 87.194,
+"e": 87.304
+},
+{
+"w": "page",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 87.383,
+"e": 87.623
+},
+{
+"w": "hai",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 87.623,
+"e": 87.743
+},
+{
+"w": "kis",
+"brk": true,
+"seg": 24,
+"drop": false,
+"s": 87.743,
+"e": 87.873
+},
+{
+"w": "cheez",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 87.873,
+"e": 88.013
+},
+{
+"w": "ke",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 88.013,
+"e": 88.133
+},
+{
+"w": "baare",
+"brk": true,
+"seg": 24,
+"drop": false,
+"s": 88.133,
+"e": 88.413
+},
+{
+"w": "mein.",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 88.413,
+"e": 88.923
+},
+{
+"w": "Uske",
+"brk": true,
+"seg": 24,
+"drop": false,
+"s": 88.923,
+"e": 89.163
+},
+{
+"w": "baad",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 89.163,
+"e": 89.293
+},
+{
+"w": "*Claude*",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 89.293,
+"e": 89.533
+},
+{
+"w": "aapko",
+"brk": true,
+"seg": 24,
+"drop": false,
+"s": 89.533,
+"e": 89.783
+},
+{
+"w": "saari",
+"brk": false,
+"seg": 24,
+"drop": false,
+"s": 89.783,
+"e": 90.023
+},
+{
+"w": "*technical",
+"brk": true,
+"seg": 24,
+"drop": false,
+"s": 90.023,
+"e": 90.393
+},
+{
+"w": "issues*",
+"brk": false,
+"seg": 24,
+"drop": false,
+"seg_end": 90.654,
+"s": 90.393,
+"e": 90.643
+},
+{
+"w": "bata",
+"brk": true,
+"seg": 25,
+"drop": false,
+"s": 90.694,
+"e": 90.924
+},
+{
+"w": "dega",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 90.924,
+"e": 91.164
+},
+{
+"w": "ki",
+"brk": true,
+"seg": 25,
+"drop": false,
+"s": 91.164,
+"e": 91.284
+},
+{
+"w": "is",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 91.284,
+"e": 91.774
+},
+{
+"w": "page",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 91.774,
+"e": 92.044
+},
+{
+"w": "mein",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 92.044,
+"e": 92.164
+},
+{
+"w": "kya",
+"brk": true,
+"seg": 25,
+"drop": false,
+"s": 92.164,
+"e": 92.284
+},
+{
+"w": "technical",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 92.284,
+"e": 92.764
+},
+{
+"w": "issues",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 92.764,
+"e": 93.004
+},
+{
+"w": "hain",
+"brk": true,
+"seg": 25,
+"drop": false,
+"s": 93.004,
+"e": 93.124
+},
+{
+"w": "jo",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 93.124,
+"e": 93.244
+},
+{
+"w": "aap",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 93.244,
+"e": 93.364
+},
+{
+"w": "*fix*",
+"brk": true,
+"seg": 25,
+"drop": false,
+"s": 93.364,
+"e": 93.484
+},
+{
+"w": "kar",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 93.484,
+"e": 93.664
+},
+{
+"w": "sakte",
+"brk": false,
+"seg": 25,
+"drop": false,
+"s": 93.664,
+"e": 93.944
+},
+{
+"w": "hain.",
+"brk": false,
+"seg": 25,
+"drop": false,
+"seg_end": 94.3,
+"s": 93.944,
+"e": 94.164
+},
+{
+"w": "Thank",
+"brk": true,
+"seg": 26,
+"drop": false,
+"s": 94.3,
+"e": 94.51
+},
+{
+"w": "you",
+"brk": false,
+"seg": 26,
+"drop": false,
+"s": 94.526,
+"e": 94.676
+},
+{
+"w": "and",
+"brk": false,
+"seg": 26,
+"drop": false,
+"s": 94.686,
+"e": 94.766
+},
+{
+"w": "*follow*",
+"brk": true,
+"seg": 26,
+"drop": false,
+"s": 94.766,
+"e": 95.076
+},
+{
+"w": "for",
+"brk": true,
+"seg": 26,
+"drop": false,
+"s": 95.086,
+"e": 95.236
+},
+{
+"w": "more",
+"brk": false,
+"seg": 26,
+"drop": false,
+"s": 95.246,
+"e": 95.396
+},
+{
+"w": "such",
+"brk": true,
+"seg": 26,
+"drop": false,
+"s": 95.406,
+"e": 95.546
+},
+{
+"w": "content.",
+"brk": false,
+"seg": 26,
+"drop": false,
+"seg_end": 95.934,
+"s": 95.566,
+"e": 95.876
+}
+]

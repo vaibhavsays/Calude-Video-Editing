@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="edl.js"></script>
+    <style>
+      @font-face { font-family: "P5"; src: url("assets/fonts/poppins-latin-500-normal.woff2"); }
+      @font-face { font-family: "P6"; src: url("assets/fonts/poppins-latin-600-normal.woff2"); }
+      @font-face { font-family: "P7"; src: url("assets/fonts/poppins-latin-700-normal.woff2"); }
+      @font-face { font-family: "P8"; src: url("assets/fonts/poppins-latin-800-normal.woff2"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2"); }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/jetbrains-mono-latin-600-normal.woff2"); }
+      :root { --y: #ffd426; --ink: #14121a; --ok: #12a150; --okl: #5fe08f; --bad: #e5383b; --badl: #ff7b7d; --blue: #1a73e8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      body { font-family: "P7", sans-serif; color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      #prog { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: linear-gradient(90deg, #ffd426, #ff7a00); z-index: 90; box-shadow: 0 0 18px rgba(255,170,0,.7); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 80; }
+
+      /* graphics live in the wall space above his head (y 76-500; his hair starts near y 540 in the main shot) */
+      .zone { position: absolute; left: 40px; right: 40px; top: 76px; }
+      .card { background: rgba(14,12,22,.92); color: #fff; border: 2px solid rgba(255,255,255,.12); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); padding: 24px 28px; opacity: 0; }
+      .hd { font-family: "P8"; font-size: 46px; line-height: 1.15; display: flex; align-items: center; gap: 14px; white-space: nowrap; } .hd b { color: var(--y); }
+      .hd img.lg { width: 58px; height: 58px; background: #fff; border-radius: 14px; padding: 6px; }
+      .num { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--y); color: var(--ink); font-family: "Anton"; font-size: 42px; display: flex; align-items: center; justify-content: center; }
+      .pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 18px; padding: 8px 20px; font-family: "P8"; font-size: 34px; white-space: nowrap; opacity: 0; background: #fff; color: var(--ink); }
+      .pill.y { background: var(--y); } .pill.g { background: var(--okl); } .pill.r { background: var(--badl); }
+      .row { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+
+      /* hook (close shot: his hair starts near y 440, so this card ends by ~400) */
+      #hook { text-align: center; padding: 20px 28px 22px; }
+      #hook .q { font-family: "Anton"; font-size: 104px; line-height: 1.0; letter-spacing: .5px; }
+      #hook .q span { color: var(--y); }
+      #hook .s { margin-top: 12px; display: inline-flex; align-items: center; gap: 12px; font-family: "P8"; font-size: 42px; color: var(--ink); background: var(--y); padding: 6px 28px; border-radius: 22px; opacity: 0; }
+      #wk { position: absolute; right: 26px; top: 50px; font-family: "Anton"; font-size: 58px; line-height: 1.1; color: var(--bad); background: #fff; border: 6px solid var(--bad);
+            border-radius: 20px; padding: 0 18px 2px; opacity: 0; white-space: nowrap; box-shadow: 0 14px 34px rgba(0,0,0,.45); z-index: 5; }
+
+      /* 1: tracking */
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .tt { position: relative; display: flex; align-items: center; gap: 14px; height: 96px; background: #fff; color: var(--ink); border-radius: 20px; padding: 0 18px; font-family: "P8"; font-size: 34px; line-height: 1.08; opacity: 0; }
+      .tt em { font-style: normal; font-size: 48px; }
+      .tt i { position: absolute; right: -8px; top: -12px; width: 48px; height: 48px; border-radius: 50%; background: var(--ok); color: #fff; font-style: normal; font-family: "P8"; font-size: 30px;
+              display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.35); opacity: 0; }
+
+      /* 2: search console keywords */
+      .kws { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+      .kws .lab { font-size: 46px; width: 64px; text-align: center; }
+      .kw { width: 98px; height: 84px; border-radius: 18px; background: #fff; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; position: relative; }
+      .kw b { font-family: "Anton"; font-size: 54px; line-height: 1; }
+      .kw.new { background: var(--y); }
+      .kw .add { position: absolute; right: -8px; top: -12px; width: 40px; height: 40px; border-radius: 50%; background: var(--ok); color: #fff; font-family: "P8"; font-size: 30px; line-height: 40px; text-align: center; opacity: 0; }
+      .brk { display: flex; gap: 10px; margin-top: 8px; padding-left: 74px; }
+      .brk div { font-family: "P7"; font-size: 30px; text-align: center; border-top: 4px solid; padding-top: 4px; opacity: 0; white-space: nowrap; }
+      #bk1 { width: 530px; color: #d9d5e3; border-color: rgba(255,255,255,.6); } #bk2 { width: 314px; color: var(--y); border-color: var(--y); }
+      .swap { position: relative; height: 60px; margin-top: 14px; } .swap .pill { position: absolute; left: 0; top: 0; }
+
+      /* 3: technical side */
+      .bt { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; height: 100px; background: #fff; color: var(--ink); border-radius: 22px; font-family: "Anton"; font-size: 60px; opacity: 0; }
+      .bt em { font-style: normal; font-size: 54px; }
+      .bt .xx { position: absolute; right: 16px; top: 50%; margin-top: -30px; width: 60px; height: 60px; border-radius: 50%; background: var(--bad); color: #fff; font-family: "P8"; font-size: 34px;
+                display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .lbl { font-family: "P8"; font-size: 34px; color: #d9d5e3; opacity: 0; white-space: nowrap; }
+
+      /* 4: give Claude these 4 */
+      .ct { position: relative; display: flex; align-items: center; gap: 12px; height: 104px; background: #fff; color: var(--ink); border-radius: 20px; padding: 0 16px 0 18px; font-family: "P8"; font-size: 31px; line-height: 1.08; opacity: 0; }
+      .ct .n { position: absolute; left: -10px; top: -12px; width: 44px; height: 44px; border-radius: 50%; background: #d97757; color: #fff; font-family: "Anton"; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+      .ct em { font-style: normal; font-size: 44px; }
+      #res { display: flex; align-items: center; gap: 14px; margin-top: 14px; background: var(--okl); color: var(--ink); border-radius: 20px; padding: 8px 20px; font-family: "P8"; font-size: 35px; opacity: 0; white-space: nowrap; }
+      #res img { width: 46px; height: 46px; background: #fff; border-radius: 12px; padding: 5px; }
+
+      /* end card */
+      #end { position: absolute; left: 0; right: 0; top: 760px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      #end .f { font-family: "P8"; font-size: 62px; color: #fff; background: linear-gradient(90deg, #e1306c, #f77737); padding: 18px 46px; border-radius: 70px; box-shadow: 0 20px 50px rgba(0,0,0,.45); opacity: 0; }
+      #end .sv { font-family: "P8"; font-size: 44px; color: var(--ink); background: #fff; padding: 12px 36px; border-radius: 60px; box-shadow: 0 16px 40px rgba(0,0,0,.4); opacity: 0; }
+      #end .h { font-family: "P7"; font-size: 36px; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.7); opacity: 0; }
+
+      /* karaoke captions */
+      #captions { position: absolute; left: 40px; right: 40px; top: 0; height: 100%; z-index: 60; }
+      .cap { position: absolute; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; opacity: 0;
+             font-family: "P8"; font-size: 58px; line-height: 1.12; text-align: center; color: #fff; text-transform: uppercase; }
+      .cap .w { display: inline-block; padding: 0 10px; border-radius: 14px;
+                text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .hl { color: var(--y); }
+      .cap .w.on { background: var(--y); color: var(--ink); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="94.033" data-width="1080" data-height="1920">
+      <section id="gfx" class="clip" data-start="0" data-duration="94.033" data-track-index="1">
+        <div id="prog"></div>
+        <div id="flash"></div>
+
+        <!-- hook (close shot): your website is live, +1 week, 3 things to check -->
+        <div class="zone card" id="hook">
+          <div class="q">YOUR WEBSITE<br /><span>IS LIVE</span> 🚀</div>
+          <div class="s" id="hs">✅ 3 things to check 👇</div>
+        </div>
+        <div id="wk">📅 +1 WEEK</div>
+
+        <!-- 1: tracking setup -->
+        <div class="zone card" id="trk">
+          <div class="hd"><span class="num">1</span>Check your <b>tracking setup</b> 📊</div>
+          <div class="grid2">
+            <div class="tt" id="t1"><em>🔘</em>Button clicks<i>✓</i></div>
+            <div class="tt" id="t2"><em>🔗</em>Text / URL clicks<i>✓</i></div>
+            <div class="tt" id="t3"><em>📄</em>Page-load triggers<i>✓</i></div>
+            <div class="tt" id="t4"><em>🎯</em>Lead / engagement<i>✓</i></div>
+          </div>
+          <div class="row"><div class="pill y" id="aw">📅 Check after 1 week</div><div class="pill" id="late">⏳ Results show up late</div></div>
+        </div>
+
+        <!-- 2: Google Search Console: you target 5 keywords, GSC shows 6, 7, 8 -->
+        <div class="zone card" id="gsc">
+          <div class="hd"><span class="num">2</span>Check <img class="lg" src="assets/logos/google-search-console.svg" /><b>Search Console</b></div>
+          <div class="row"><div class="pill" id="pg">📄 Your new pages</div><div class="pill g" id="gs">✅ set up in GSC</div></div>
+          <div class="kws">
+            <div class="lab">🎯</div>
+            <div class="kw" id="k1"><b>1</b></div><div class="kw" id="k2"><b>2</b></div>
+            <div class="kw" id="k3"><b>3</b></div><div class="kw" id="k4"><b>4</b></div>
+            <div class="kw" id="k5"><b>5</b></div>
+            <div class="kw new" id="k6"><b>6</b><span class="add">+</span></div>
+            <div class="kw new" id="k7"><b>7</b><span class="add">+</span></div>
+            <div class="kw new" id="k8"><b>8</b><span class="add">+</span></div>
+          </div>
+          <div class="brk"><div id="bk1">you target 5 keywords</div><div id="bk2">GSC shows 6, 7, 8 ✨</div></div>
+          <div class="swap"><div class="pill" id="in">🧠 GSC reads your page's real intent</div><div class="pill y" id="opt">⚙️ Optimize the page for them too ✅</div></div>
+        </div>
+
+        <!-- 3: technical side -->
+        <div class="zone card" id="tech">
+          <div class="hd"><span class="num">3</span>Check the <b>technical side</b> 🛠️</div>
+          <div class="grid2">
+            <div class="bt" id="sp"><em>⚡</em>SPEED<div class="xx">✖</div></div>
+            <div class="bt" id="ux"><em>🎨</em>UI / UX<div class="xx">✖</div></div>
+          </div>
+          <div class="row"><div class="pill r" id="prob">⚠️ Bad = lots of problems</div></div>
+          <div class="row"><span class="lbl" id="tf">🔍 Find:</span><div class="pill" id="m1">❓ What's missing</div><div class="pill" id="m2">⚙️ Optimize</div><div class="pill" id="m3">🔧 Fix</div></div>
+        </div>
+
+        <!-- 4: give Claude these 4, it lists the technical issues -->
+        <div class="zone card" id="cl">
+          <div class="hd"><img class="lg" src="assets/logos/claude-color.svg" />Simple: give <b>Claude</b> these 4 👇</div>
+          <div class="grid2">
+            <div class="ct" id="c1"><span class="n">1</span><em>📄</em>Full page content</div>
+            <div class="ct" id="c2"><span class="n">2</span><em>💻</em>Page source code</div>
+            <div class="ct" id="c3"><span class="n">3</span><em>🎯</em>1 primary + 3–4<br />secondary keywords</div>
+            <div class="ct" id="c4"><span class="n">4</span><em>💬</em>What the page<br />is about</div>
+          </div>
+          <div id="res"><img src="assets/logos/claude-color.svg" />Lists every technical issue to fix 🛠️</div>
+        </div>
+
+        <div id="end"><div class="f">➕ Follow for more</div><div class="sv">📌 Save this for your launch week</div><div class="h">@aiseovaibhav</div></div>
+      </section>
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      const at = (x) => T(x);
+      const CUES = window.CUES = [];
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 94.033;
+      const END_T = T(2881 / 30);   // held frame: the end card
+      const HOOK_END = at(3.34);     // the cut from the close hook shot to the main shot
+
+      function buildCaptions() {
+        const root = document.getElementById("captions");
+        CUES.forEach(([start, end, ws]) => {
+          const el = document.createElement("div");
+          el.className = "cap";
+          el.style.top = (start < HOOK_END - 0.05 ? 1420 : 1310) + "px";     // under his chin: close hook shot / main shot
+          let on = false;
+          const words = ws.map(([t, w]) => {
+            const hl = on || w.startsWith("*");
+            if (w.startsWith("*")) on = true;
+            if (/\*[,?.!:]?$/.test(w)) on = false;
+            return { t, w: w.replace(/\*/g, ""), hl };
+          });
+          el.innerHTML = words.map((o) => `<span class="w${o.hl ? " hl" : ""}">${o.w}</span>`).join(" ");
+          root.appendChild(el);
+          tl.set(el, { opacity: 1 }, start);
+          tl.fromTo(el, { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2.4)", immediateRender: false }, start);
+          tl.set(el, { opacity: 0 }, Math.min(end, END_T));
+          const spans = [...el.querySelectorAll(".w")];
+          spans.forEach((sp, k) => {
+            const t0 = words[k].t, t1 = k + 1 < words.length ? words[k + 1].t : Math.min(end, t0 + 0.45);
+            const extra = words[k].hl ? " hl" : "";
+            tl.set(sp, { className: "w on" + extra }, t0);
+            tl.set(sp, { className: "w" + extra }, t1);
+          });
+        });
+      }
+
+      function build() {
+        buildCaptions();
+        tl.fromTo("#prog", { width: "0%" }, { width: "100%", duration: DUR, ease: "none" }, 0);
+        const flash = (t) => tl.fromTo("#flash", { opacity: 0.8 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+        const show = (id, t0, t1) => {
+          tl.fromTo(id, { opacity: 0, y: -40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)", immediateRender: false }, at(t0));
+          if (t1) tl.to(id, { opacity: 0, y: -20, scale: 0.96, duration: 0.2, ease: "power2.in" }, at(t1) - 0.2);
+        };
+        const pop = (id, t, from = {}) => tl.fromTo(id, { opacity: 0, scale: 0.5, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, at(t));
+        const slide = (id, t) => tl.fromTo(id, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, at(t));
+        const stamp = (id, t, rot) => tl.fromTo(id, { opacity: 0, scale: 2.6, rotation: rot }, { opacity: 1, scale: 1, rotation: rot, duration: 0.25, ease: "back.out(2)", immediateRender: false }, at(t));
+        const bump = (id, t) => tl.fromTo(id, { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, at(t));
+
+        // hook: your website is live, +1 week, 3 things to check
+        tl.fromTo("#hook", { opacity: 0, scale: 0.85, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 0);
+        pop("#hs", 0.53);                 // "Things to check"
+        stamp("#wk", 1.20, 7);            // "after a week"
+        bump("#hook .q span", 2.24);      // "goes live"
+        tl.to(["#hook", "#wk"], { opacity: 0, duration: 0.15 }, HOOK_END - 0.15);
+        flash(HOOK_END - 0.02);
+
+        // 1: tracking setup: buttons, text / URL, page-load triggers, lead / engagement; check after a week
+        show("#trk", 3.34, 29.14);
+        slide("#t1", 9.48); slide("#t2", 11.11); slide("#t3", 14.91); slide("#t4", 20.85);
+        bump("#t3", 17.34);               // "trigger"
+        ["#t1", "#t2", "#t3", "#t4"].forEach((id, k) => tl.fromTo(id + " i", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)", immediateRender: false }, at(24.50) + k * 0.12));
+        pop("#aw", 25.65); pop("#late", 27.61);
+
+        // 2: Search Console: you target 5 keywords, GSC reads the intent and shows 6, 7, 8 -> optimize for them too
+        show("#gsc", 29.25, 59.10);
+        pop("#pg", 34.23); pop("#gs", 35.48);
+        tl.fromTo(["#k1", "#k2", "#k3", "#k4", "#k5"], { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, stagger: 0.08, ease: "back.out(2.2)", immediateRender: false }, at(39.05));
+        pop("#in", 40.60, { x: -30 });
+        bump("#in", 46.73);               // "relatable"
+        tl.fromTo("#bk1", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, at(49.37));
+        tl.fromTo(["#k1", "#k2", "#k3", "#k4", "#k5"], { y: 0 }, { y: -10, duration: 0.1, yoyo: true, repeat: 1, stagger: 0.05, ease: "sine.inOut", immediateRender: false }, at(49.37));
+        tl.fromTo("#bk2", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, at(51.61));
+        pop("#k6", 51.92, { y: -30 }); pop("#k7", 52.39, { y: -30 }); pop("#k8", 52.78, { y: -30 });
+        tl.fromTo(["#k6 .add", "#k7 .add", "#k8 .add"], { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.1, ease: "back.out(2.4)", immediateRender: false }, at(54.10));
+        tl.to("#in", { opacity: 0, duration: 0.15 }, at(58.03) - 0.15);
+        pop("#opt", 58.03, { x: -30 });
+
+        // 3: technical side: bad speed / UI-UX = lots of problems; find what's missing, to optimize, to fix
+        show("#tech", 59.10, 75.50);
+        pop("#sp", 63.57); pop("#ux", 64.21);
+        tl.fromTo(["#sp .xx", "#ux .xx"], { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, stagger: 0.1, ease: "back.out(2.4)", immediateRender: false }, at(64.35));
+        pop("#prob", 66.43);
+        tl.fromTo("#tf", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, at(70.46));
+        pop("#m1", 72.78); pop("#m2", 73.51); pop("#m3", 74.89);
+
+        // 4: Claude: page content, source code, keywords, what the page is about -> every technical issue
+        show("#cl", 75.50, 94.30);
+        slide("#c1", 78.02); slide("#c2", 81.39); slide("#c3", 82.74); slide("#c4", 87.38);
+        bump("#c3", 84.98);               // "secondary keywords"
+        pop("#res", 89.29, { y: 20 });
+        bump("#res", 93.36);              // "fix"
+
+        // end card on the held, blurred last frame
+        tl.fromTo("#end .f", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, END_T + 0.12);
+        tl.fromTo("#end .sv", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, END_T + 0.34);
+        tl.fromTo("#end .h", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, END_T + 0.5);
+        tl.to("#end .f", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, END_T + 0.8);
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      }
+    </script>
+    <script src="captions.js"></script>
+    <script>document.fonts.ready.then(build);</script>
+  </body>
+</html>
