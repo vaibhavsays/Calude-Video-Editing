@@ -1,0 +1,26 @@
+0.094	6.424	If you really want | your *website* | to be *visible* | on *AI search engines,* | then this video | is for you | and you *must know* | about this | *query fan-out* thing.
+6.964	10.636	Okay, so welcome to *Day 19th* | of 100 Days of | *Decoding AI SEO* | with Vaibhav.
+11.012	15.590	Dekho *query fan-out* | technique kya hoti hai | ki aapne suna hoga | ki jab bhi koi *keyword,*
+16.060	20.708	query ya koi *keyword* | user search karta hai | toh aapka *business* | *rank* hota hai, | aapke business ke | *pages* rank hota hai.
+21.280	28.844	But *AI search engines* mein | kya hota hai | ki koi bhi user | ek *keyword* search | nahi karta. | Woh poori ek *query* | search karta hai, | ek *long tail keywords* | kind of thing | search karta hai woh.
+29.376	30.840	Jaise ki mujhe | search karna hai
+31.180	34.036	ki what are the | *best family restaurants* | nearby in,
+34.400	35.120	^uh, *Indore.*
+35.456	38.192	Toh abhi kya hua, | yeh ek poori | *long term query* | ho gayi hai.
+38.492	42.148	Ab isko | *query fan-out* | technique kya hoti hai | ki jo *AI search engines* | hote hain,
+42.528	44.032	woh is *query* ko
+44.532	46.772	*parts* mein | *divide* kar dete hain. | Jaise ki | best restaurants,
+47.760	48.296	for family,
+48.596	52.420	*best restaurants* | *for family in Indore* | ya phir | *best restaurants* | *in Indore.*
+52.768	54.944	Abhi *teen-chaar* | *parts* mein isko | *divide* karke
+55.280	55.792	then aapko
+56.590	60.480	*pages* show karta hai, | aapko *content* | show karta hai. | Toh abhi kya karega | *AI Overviews* mein | *Gemini,* woh kya karega
+61.940	62.316	poori ek
+62.572	63.668	*query* ko | *chaar tukdon* mein
+63.956	67.488	*divide* kar dega. | Uske baad | in *chaar phases* mein, | in *chaar keywords* | ke upar kisne,
+67.820	71.732	kin-kin *websites* ne | *content* likha hai, | kin websites ne | kitna achha, | *sabse zyada content* | likha hai,
+72.116	78.348	usko woh *show* karega. | Uska ek *sum-up answer* | aapko dega. | Then uske neeche | jinhone yeh answer | likha hai, | unki *websites* ko bhi | *recommend* karta hai.
+78.820	81.240	Toh aapko yeh | *query fan-out technique* | pata honi chahiye.
+81.620	87.172	And iske baad | *doosri video* mein | dekhenge ki | *query fan-out techniques* | ke kaunse *tool* hain, | jinse aap | pata kar sakte hain | ki haan, | aapki website mein
+87.656	90.340	*query fan-out* ke related | aapne kitna *content* | likha hua hai.
+90.850	94.494	And if you | like this video, | then *follow* | for more | such content | and I will see you | in the *next one.*

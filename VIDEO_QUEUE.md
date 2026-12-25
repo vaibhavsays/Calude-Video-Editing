@@ -10,7 +10,7 @@ Each link is a permanent GitHub Release download, so it keeps working.
 | 3 | Top tier | 134.8 MB | Done | `output/Top_Tier_SEO_2026.mp4` |
 | 4 | One Week After | 383.1 MB | Done | `output/One_Week_After_Website_Live.mp4` |
 | 5 | AI Content (Day 18) | 444.1 MB | Done | `output/Day18_Copy_Paste_AI_Content.mp4` |
-| 6 | Query fan-out (Day 19) | 500.5 MB | To edit | |
+| 6 | Query fan-out (Day 19) | 500.5 MB | Done | `output/Day19_Query_Fan_Out.mp4` |
 | 7 | Query fan-out practical (Day 20) | 537.3 MB | To edit | |
 
 ## Links and checksums
