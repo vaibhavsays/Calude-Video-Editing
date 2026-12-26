@@ -1,0 +1,30 @@
+0.240	3.724	Okay, so welcome to | *Day 20* of | 100 Days of | *Decoding AI SEO* | with Vaibhav.
+4.160	5.200	Dekho jaise ki | last
+5.880	8.620	video mein | humne baat kari thi | ki ek *query fan-out* | technique hoti hai, | theek hai.
+8.992	9.800	Usmein hum *keywords,*
+10.210	16.328	*phrase* jo hote hain, | *long tail keywords* | hote hain usko | *parts* mein *divide* karke | *AI search engines* | usko kya karte hain, | *recommend* karte hain,
+16.652	17.576	ek *compile content* | dete hain.
+17.972	19.333	But uske liye | humein *search,*
+19.760	25.104	kya karna padta hai | ki humein kaisa | pata chalega | ki humne kaun si *query,* | kaun se *keyword* | humne search kiye hue hain, | kya humein *cover* karna hai, | kya *reh gaya* hai.
+25.496	28.532	Ye saare | *topical cluster* mein | bhi aa sakta hai. | *Website* mein | *topical cluster* | cover karte hain.
+28.928	30.664	*Different-different topics* | cover karte hain
+31.116	32.396	so proper | *topic cluster* | ban sake
+32.768	36.064	and woh humein | *SEO* mein | *recommend* kar sake. | But kya hota hai, | *AI SEO* | thoda *different* hai,
+36.480	39.768	toh ismein humein | usi tarike se | *query fan-out technique* | ka use karna padta hai
+40.216	42.468	and woh | *query fan-out technique* | ye hai
+42.780	44.933	*Simple,* humein ek | is *website* par | jaana hai. | Waise toh ek
+45.967	48.552	*Wellows* | karke ek website hai. | Iske alawa | aur bhi bahut saari | *websites* hoti hain.
+49.168	53.728	Toh humein simple | normally ek apna | *keyword* daalna hai | jo hamari | *primary keyword* hai | kisi page ka | ya hamara koi bhi ek | *secondary keyword* hai
+54.104	54.824	ya *seed keyword* hai.
+55.120	56.500	Humein apni | *website* ka naam | daalna hai.
+56.804	61.196	Then humein ek apna | ek poora *Gmail* | daalna hai | aur *location* | humein select karni hai, | then *generate queries.*
+61.648	65.452	Abhi kya karega? | Abhi toh isne | *jaldi* kar liya | but kyunki maine isko | *already use* | kiya hua hai.
+66.160	68.244	Toh aapko proper | *saari queries* | batayega
+68.668	76.808	ki aapki | kaun si-kaun si *queries* pe | agar abhi aap | *cover* kar sakte hain, | karte hain toh | aapka *content compile* ho. | Phir usmein dekhiyega | *AI search engines* mein, | *Gemini* mein, | *AI Overviews* mein, | theek hai.
+77.220	78.980	Toh ye woh | *saari queries* hain jo
+79.304	81.256	*equivalent* hain, | *informational* hain,
+81.512	85.852	*transactional,* | *commercial* hai, | kaun si hai, | unki *popularity* | kitni hai, | unka *relevance* | kitna hai, | unki *prominence* | kitna hai,
+86.232	89.676	kaun si *tier* mein | aati hain. | Ye saari cheezein aap, | agar aap ye *saari queries* | *cover* karte hain
+90.076	94.467	toh *101%* | aapka *content* | jo hai woh | *AI Overviews* mein, | *Gemini* mein | *show* hua | with your
+95.267	97.432	*website.* | Aapki *website* bhi | aapke *reference* mein | di jayegi.
+97.980	101.740	If you | like this video, | then *follow* | for more | such content | and I will see you | in the *next one.*

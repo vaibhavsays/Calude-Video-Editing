@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="edl.js"></script>
+    <script src="cam.js"></script>
+    <style>
+      @font-face { font-family: "P6"; src: url("assets/fonts/poppins-latin-600-normal.woff2"); }
+      @font-face { font-family: "P7"; src: url("assets/fonts/poppins-latin-700-normal.woff2"); }
+      @font-face { font-family: "P8"; src: url("assets/fonts/poppins-latin-800-normal.woff2"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2"); }
+      :root { --y: #ffd426; --ink: #14121a; --ok: #12a150; --okl: #5fe08f; --bad: #e5383b; --badl: #ff7b7d; --g: #1a73e8; --vio: #8b5cf6; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      body { font-family: "P7", sans-serif; color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      #prog { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: linear-gradient(90deg, #ffd426, #ff7a00); z-index: 90; box-shadow: 0 0 18px rgba(255,170,0,.7); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 80; }
+      #dim { position: absolute; inset: 0; background: rgba(8,6,16,.5); opacity: 0; }
+
+      /* talking head: graphics live in the wall space above his head (y 60-630; his hair starts near y 640) */
+      .zone { position: absolute; left: 40px; right: 40px; top: 64px; }
+      .card { background: rgba(14,12,22,.92); color: #fff; border: 2px solid rgba(255,255,255,.12); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); padding: 24px 28px; opacity: 0; }
+      .hd { font-family: "P8"; font-size: 46px; line-height: 1.15; display: flex; align-items: center; gap: 14px; white-space: nowrap; } .hd b { color: var(--y); }
+      .lg { width: 60px; height: 60px; background: #fff; border-radius: 14px; padding: 7px; flex: none; }
+      .pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 18px; padding: 8px 20px; font-family: "P8"; font-size: 34px; white-space: nowrap; opacity: 0; background: #fff; color: var(--ink); }
+      .pill.y { background: var(--y); } .pill.g { background: var(--okl); } .pill.r { background: var(--badl); }
+      .row { display: flex; align-items: center; gap: 14px; margin-top: 16px; } .row.c { justify-content: center; }
+      .lbl { font-family: "P7"; font-size: 32px; color: #c9c3d6; white-space: nowrap; }
+      .ar { display: inline-block; width: 46px; height: 30px; flex: none; overflow: visible; }
+      .ar path { fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      .chip { display: inline-flex; align-items: center; gap: 8px; height: 66px; padding: 0 22px; border-radius: 18px; background: #fff; color: var(--ink); font-family: "P8"; font-size: 32px; white-space: nowrap; opacity: 0; }
+      .chip.y { background: var(--y); }
+      .gw { display: flow-root; height: 0; clip-path: inset(0 -150px); }     /* a card grows a slot as each item arrives (clipped top/bottom only) */
+
+      /* hook */
+      #hook { text-align: center; padding: 22px 26px 24px; top: 58px; }
+      #hook .q { font-family: "Anton"; font-size: 90px; line-height: 1.0; letter-spacing: .5px; }
+      #hook .q .ar { width: 78px; height: 52px; margin-left: 14px; vertical-align: 2px; }
+      #hook .q span { color: var(--y); }
+      #hday { position: absolute; right: -16px; top: -22px; font-family: "Anton"; font-size: 50px; color: #fff; background: linear-gradient(135deg, #7b5cff, #12a150); border-radius: 20px; padding: 2px 20px 6px; box-shadow: 0 12px 28px rgba(0,0,0,.45); opacity: 0; transform: rotate(6deg); }
+      #shotw { position: relative; display: flex; justify-content: center; padding-top: 14px; }
+      #shot { position: relative; width: 680px; border-radius: 22px; overflow: visible; opacity: 0; }
+      #shot img { display: block; width: 680px; border-radius: 22px; border: 4px solid rgba(255,255,255,.9); box-shadow: 0 18px 44px rgba(0,0,0,.5); }
+      #shot .tag { position: absolute; left: -18px; bottom: -18px; font-family: "P8"; font-size: 36px; background: var(--y); color: var(--ink); border-radius: 16px; padding: 6px 20px; box-shadow: 0 10px 24px rgba(0,0,0,.4); opacity: 0; transform: rotate(-4deg); }
+      #shot .ring { position: absolute; left: 10px; top: 70px; width: 210px; height: 77px; border: 5px solid var(--y); border-radius: 18px; box-shadow: 0 0 24px rgba(255,212,38,.8); opacity: 0; }
+
+      /* recap: query fan-out (last video) */
+      .logos { display: flex; gap: 14px; }
+      .logos img { width: 68px; height: 68px; background: #fff; border-radius: 18px; padding: 10px; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+      .mini { display: flex; align-items: center; justify-content: center; width: 78px; height: 66px; border-radius: 18px; background: var(--y); font-size: 34px; opacity: 0; }
+
+      /* but how do you know */
+      .res { display: flex; align-items: center; gap: 16px; height: 82px; margin-top: 12px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.16); border-radius: 20px; padding: 0 22px; font-family: "P8"; font-size: 38px; opacity: 0; white-space: nowrap; }
+      .res .ic { flex: none; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+      .res .ic.ok { background: var(--ok); } .res .ic.bad { background: var(--bad); }
+      .res em { font-style: normal; color: var(--y); }
+
+      /* topical cluster */
+      .hub { position: relative; height: 270px; margin-top: 14px; }
+      .hub svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .hub line { stroke: var(--y); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; }
+      .node { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; height: 70px; padding: 0 20px; border-radius: 20px; background: #fff; color: var(--ink); font-family: "P8"; font-size: 30px; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%); }
+      .node.c { height: 96px; font-size: 38px; background: var(--y); padding: 0 28px; box-shadow: 0 0 0 6px rgba(255,212,38,.25); }
+      #diff { text-align: center; padding: 26px 28px; }
+      #diff .k1 { font-family: "P8"; font-size: 46px; color: #e8e4f0; }
+      #diff .k2 { font-family: "Anton"; font-size: 132px; line-height: 1.02; color: var(--y); margin-top: 4px; }
+
+      /* use the query fan-out technique */
+      #qf { text-align: center; padding: 24px 28px 26px; }
+      #qf .k1 { font-family: "P8"; font-size: 44px; color: #e8e4f0; }
+      #qf .k2 { font-family: "Anton"; font-size: 104px; line-height: 1.02; color: var(--y); margin-top: 6px; }
+
+      /* the tool card (over the blurred page) */
+      #tool { position: absolute; left: 70px; right: 70px; top: 470px; opacity: 0; }
+      #tool .win { background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.55); }
+      #tool .bar { display: flex; align-items: center; gap: 12px; height: 88px; padding: 0 24px; background: #eceef3; }
+      #tool .bar i { width: 20px; height: 20px; border-radius: 50%; background: #ff5f57; } #tool .bar i:nth-child(2) { background: #febc2e; } #tool .bar i:nth-child(3) { background: #28c840; }
+      #tool .url { flex: 1; display: flex; align-items: center; gap: 4px; height: 58px; margin-left: 14px; padding: 0 22px; border-radius: 29px; background: #fff; font-family: "P6"; font-size: 32px; color: #3c3a44; }
+      #tool .url span { display: none; } #tool .url .lk { display: inline; margin-right: 8px; font-size: 26px; }
+      #tool .url .caret { display: inline-block; width: 3px; height: 34px; background: var(--g); margin-left: 2px; }
+      #tool .body { position: relative; padding: 34px 40px 40px; text-align: center; background: linear-gradient(180deg, #0f1a3a, #13235a); color: #fff; }
+      #tool .brand { display: inline-flex; align-items: center; gap: 10px; font-family: "P8"; font-size: 44px; opacity: 0; }
+      #tool .brand i { width: 34px; height: 40px; border-radius: 10px 10px 18px 18px; background: linear-gradient(160deg, #4f8bff, #1d4ed8); }
+      #tool .ttl { font-family: "P8"; font-size: 64px; line-height: 1.1; margin-top: 18px; color: #bfe3ff; text-shadow: 0 0 24px rgba(120,190,255,.6); opacity: 0; }
+      #tool .sub { font-family: "P6"; font-size: 32px; line-height: 1.3; color: #d6dcf0; margin-top: 14px; opacity: 0; }
+      #tool .chips { display: flex; justify-content: center; gap: 14px; margin-top: 24px; }
+      #tool .go { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: "P8"; font-size: 52px; color: #fff; }
+      #tool .go small { font-family: "P6"; font-size: 32px; color: #bfe3ff; }
+      #tool .tag { position: absolute; left: 26px; top: -70px; font-family: "P8"; font-size: 40px; background: var(--y); color: var(--ink); border-radius: 18px; padding: 6px 22px; box-shadow: 0 12px 28px rgba(0,0,0,.45); transform: rotate(-4deg); opacity: 0; }
+
+      /* screen part: cards at the top, boxes that follow the page */
+      .top { position: absolute; left: 40px; right: 40px; top: 60px; }
+      #more { position: absolute; left: 0; right: 0; top: 90px; display: flex; justify-content: center; }
+      #more .pill { font-size: 38px; padding: 12px 26px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+      #step { display: flex; align-items: center; gap: 22px; padding: 20px 26px; }
+      #step .sn { flex: none; width: 116px; height: 116px; border-radius: 28px; background: var(--y); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: "Anton"; font-size: 76px; position: relative; overflow: hidden; }
+      #step .sn span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      #step .st { position: relative; flex: 1; height: 116px; }
+      #step .stt { position: absolute; left: 0; top: 0; font-family: "P8"; font-size: 44px; line-height: 1.12; white-space: nowrap; opacity: 0; }
+      #step .stt small { display: block; font-family: "P6"; font-size: 30px; color: #c9c3d6; margin-top: 4px; }
+      #step .stt b { color: var(--y); }
+      #kc { position: absolute; left: 0; top: 60px; display: flex; gap: 12px; }
+      #kc .chip { height: 54px; font-size: 28px; padding: 0 18px; }
+      #step .dots { position: absolute; right: 26px; top: 22px; display: flex; gap: 8px; }
+      #step .dots i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.25); }
+      .fb { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border: 6px solid var(--y); border-radius: 16px; opacity: 0; z-index: 20;
+            box-shadow: 0 0 0 4px rgba(0,0,0,.28), 0 0 30px rgba(255,212,38,.85), inset 0 0 16px rgba(255,212,38,.35); }
+      .fb .bd { position: absolute; right: -6px; top: -66px; font-family: "P8"; font-size: 32px; background: var(--y); color: var(--ink); border-radius: 14px; padding: 4px 16px; white-space: nowrap; opacity: 0; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+      #rip { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 21; }
+      #rip i { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 8px solid #fff; opacity: 0; box-shadow: 0 0 24px rgba(255,255,255,.8); }
+      #rip b { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,212,38,.9); opacity: 0; }
+      .cb { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border: 6px solid var(--y); border-radius: 18px; opacity: 0; z-index: 20; background: rgba(255,212,38,.10);
+            box-shadow: 0 0 0 4px rgba(0,0,0,.25), 0 0 30px rgba(255,212,38,.75); }
+
+      #res { padding: 22px 26px; }
+      #res .big { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+      #res .big .n { font-family: "Anton"; font-size: 118px; line-height: .95; color: var(--y); }
+      #res .big .t { font-family: "P8"; font-size: 48px; line-height: 1.1; }
+      #res .big .t small { display: block; font-family: "P6"; font-size: 30px; color: #c9c3d6; }
+      #all { padding: 22px 26px; }
+      #all .logos img { width: 62px; height: 62px; padding: 9px; }
+      #cols { padding: 22px 24px 24px; }
+      #cols .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+      .cc { height: 96px; border-radius: 20px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.16); padding: 10px 16px; opacity: 0; }
+      .cc .a { font-family: "P8"; font-size: 32px; color: #fff; white-space: nowrap; }
+      .cc .b { font-family: "P6"; font-size: 22px; line-height: 1.25; color: #c9c3d6; margin-top: 4px; white-space: nowrap; }
+      .cc.on { background: var(--y); border-color: var(--y); } .cc.on .a, .cc.on .b { color: var(--ink); }
+      #tiers { position: absolute; left: 70px; right: 70px; top: 520px; padding: 26px 28px; }
+      .tr { display: flex; align-items: center; gap: 18px; height: 96px; margin-top: 14px; border-radius: 22px; padding: 0 24px; font-family: "P8"; font-size: 38px; opacity: 0; white-space: nowrap; }
+      .tr .k { font-family: "Anton"; font-size: 44px; border-radius: 14px; padding: 0 14px; background: rgba(0,0,0,.18); }
+      .tr.t1 { background: var(--okl); color: var(--ink); } .tr.t2 { background: var(--y); color: var(--ink); } .tr.t3 { background: rgba(255,255,255,.14); color: #fff; }
+      #cvall { text-align: center; padding: 26px 28px; }
+      #cvall .k2 { font-family: "Anton"; font-size: 120px; line-height: 1.0; color: var(--y); }
+      #cvall .k1 { font-family: "P8"; font-size: 42px; color: #e8e4f0; margin-top: 6px; }
+
+      /* payoff: 101% -> shown in AI Overviews / Gemini, with your website as the source */
+      #pay { position: absolute; left: 60px; right: 60px; top: 230px; }
+      #p101 { text-align: center; font-family: "Anton"; font-size: 250px; line-height: .95; color: var(--y); text-shadow: 0 10px 0 rgba(0,0,0,.35), 0 0 60px rgba(255,212,38,.55); opacity: 0; }
+      #p101 small { display: block; font-family: "P8"; font-size: 46px; color: #fff; text-shadow: 0 4px 16px rgba(0,0,0,.7); margin-top: 6px; }
+      .aio { margin-top: 30px; background: #fff; color: var(--ink); border-radius: 30px; padding: 24px 28px 26px; border: 5px solid transparent; opacity: 0;
+             background-image: linear-gradient(#fff, #fff), linear-gradient(135deg, #4285f4, #8b5cf6, #ea4335, #fbbc05); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      .aio .al { font-family: "P8"; font-size: 40px; display: flex; align-items: center; gap: 12px; color: #3c3a44; white-space: nowrap; }
+      .aio .al img { width: 46px; height: 46px; }
+      .aio .gm { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 32px; background: #f0ebff; color: #5b3fd6; border-radius: 16px; padding: 6px 16px; opacity: 0; }
+      .aio .gm img { width: 36px; height: 36px; }
+      .ln { height: 22px; border-radius: 11px; background: linear-gradient(90deg, #c7d7fb, #e3d6fd); margin-top: 16px; transform-origin: left; transform: scaleX(0); }
+      .ln.s { width: 64%; }
+      .ln.me { height: 48px; border-radius: 14px; background: var(--y); display: flex; align-items: center; padding: 0 16px; font-family: "P8"; font-size: 30px; color: var(--ink); white-space: nowrap; }
+      .srcs { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+      .srcs .lb { font-family: "P8"; font-size: 32px; color: #3c3a44; white-space: nowrap; opacity: 0; }
+      .sc { font-family: "P7"; font-size: 30px; background: #eef2fb; color: #2c3e66; border-radius: 16px; padding: 8px 18px; white-space: nowrap; opacity: 0; }
+      .sc.me { font-family: "P8"; background: var(--okl); color: var(--ink); box-shadow: 0 0 0 4px rgba(18,161,80,.25); }
+
+      /* sign-off: follow pill above his head (his hair starts near y 530 in this shot) */
+      #ctaf { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; }
+      #ctap { font-size: 46px; padding: 14px 34px; border-radius: 60px; color: #fff; background: linear-gradient(90deg, #e1306c, #f77737); box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+      #ctap b { font-family: "P7"; font-weight: normal; opacity: .95; }
+
+      /* end card */
+      #end { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      #end .f { font-family: "P8"; font-size: 62px; color: #fff; background: linear-gradient(90deg, #e1306c, #f77737); padding: 18px 46px; border-radius: 70px; box-shadow: 0 20px 50px rgba(0,0,0,.45); opacity: 0; }
+      #end .sv { font-family: "P8"; font-size: 42px; color: var(--ink); background: #fff; padding: 12px 34px; border-radius: 60px; box-shadow: 0 16px 40px rgba(0,0,0,.4); opacity: 0; }
+      #end .h { font-family: "P7"; font-size: 36px; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.7); opacity: 0; }
+
+      /* karaoke captions */
+      #captions { position: absolute; left: 40px; right: 40px; top: 0; height: 100%; z-index: 60; }
+      .cap { position: absolute; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; opacity: 0;
+             font-family: "P8"; font-size: 58px; line-height: 1.12; text-align: center; color: #fff; text-transform: uppercase; }
+      .cap .w { display: inline-block; padding: 0 10px; border-radius: 14px;
+                text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+      .cap .hl { color: var(--y); }
+      .cap .w.on { background: var(--y); color: var(--ink); text-shadow: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="98.933" data-width="1080" data-height="1920">
+      <section id="gfx" class="clip" data-start="0" data-duration="98.933" data-track-index="1">
+        <div id="dim"></div>
+        <div id="prog"></div>
+        <div id="flash"></div>
+
+        <!-- hook: 1 keyword -> 35 AI searches (the tool's own result), Day 20 -->
+        <div class="zone card" id="hook">
+          <div id="hday">DAY 20</div>
+          <div class="q">1 KEYWORD<svg class="ar" viewBox="0 0 64 40"><path d="M4 20h46M34 5l17 15-17 15" /></svg><br /><span>35 AI SEARCHES</span> 🤯</div>
+          <div class="gw" id="g_shot"><div id="shotw"><div id="shot"><img src="assets/shot_results.png" /><div class="ring"></div><div class="tag">🛠️ Free tool inside 👇</div></div></div></div>
+        </div>
+
+        <!-- recap: last video, query fan-out -->
+        <div class="zone card" id="rc">
+          <div class="hd">⏮️ Last video: <b>Query fan-out</b></div>
+          <div class="gw" id="g_rc1"><div class="row" id="rc1"><div class="chip">🔤 keyword</div><div class="chip">💬 phrase</div><div class="chip y">🧵 long-tail keyword</div></div></div>
+          <div class="gw" id="g_rc2"><div class="row" id="rc2"><span class="lbl" id="rcl">✂️ divided into parts</span><div class="mini">🔎</div><div class="mini">🔎</div><div class="mini">🔎</div></div></div>
+          <div class="gw" id="g_rc3"><div class="row" id="rc3"><div class="logos"><img src="assets/logos/openai.svg" /><img src="assets/logos/gemini-color.svg" /><img src="assets/logos/perplexity-color.svg" /><img src="assets/logos/google-color.svg" /></div><span class="lbl" id="rca"><svg class="ar" viewBox="0 0 64 40"><path d="M4 20h46M34 5l17 15-17 15" /></svg></span><div class="pill g" id="rcp">📦 1 compiled answer</div></div></div>
+        </div>
+
+        <!-- but how do you know which queries you have covered -->
+        <div class="zone card" id="how">
+          <div class="hd">🤔 But how do you <b>know…</b></div>
+          <div class="gw" id="g_h1"><div class="res" id="h1"><span class="ic ok">✔</span>which <em>queries</em> you've covered</div></div>
+          <div class="gw" id="g_h2"><div class="res" id="h2"><span class="ic">🎯</span>what you still need to <em>cover</em></div></div>
+          <div class="gw" id="g_h3"><div class="res" id="h3"><span class="ic bad">✖</span>what's <em>missing</em></div></div>
+        </div>
+
+        <!-- topical cluster -->
+        <div class="zone card" id="tc">
+          <div class="hd">🧩 <b>Topical cluster</b> on your website</div>
+          <div class="hub" id="hub">
+            <svg viewBox="0 0 944 270"><line x1="472" y1="135" x2="140" y2="48" /><line x1="472" y1="135" x2="140" y2="222" /><line x1="472" y1="135" x2="804" y2="48" /><line x1="472" y1="135" x2="804" y2="222" /></svg>
+            <div class="node" id="t1" style="left:140px;top:48px">📄 Topic A</div>
+            <div class="node" id="t2" style="left:140px;top:222px">📄 Topic B</div>
+            <div class="node" id="t3" style="left:804px;top:48px">📄 Topic C</div>
+            <div class="node" id="t4" style="left:804px;top:222px">📄 Topic D</div>
+            <div class="node c" id="nc" style="left:472px;top:135px">🌐 Your website</div>
+          </div>
+          <div class="gw" id="g_tcp"><div class="row c"><div class="pill g" id="tcp">✅ SEO recommends you</div></div></div>
+        </div>
+        <div class="zone card" id="diff"><div class="k1">But AI SEO is</div><div class="k2">DIFFERENT ⚡</div></div>
+
+        <!-- use the query fan-out technique -->
+        <div class="zone card" id="qf">
+          <div class="k1">So in AI SEO, use the</div>
+          <div class="k2">QUERY FAN-OUT<br />TECHNIQUE</div>
+          <div class="gw" id="g_qfs"><div class="row c"><div class="pill y" id="qfs">✅ It's simple. Here's how 👇</div></div></div>
+        </div>
+
+        <!-- the tool (over the blurred page) -->
+        <div id="tool">
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><div class="url"><b class="lk">🔒</b><span>w</span><span>e</span><span>l</span><span>l</span><span>o</span><span>w</span><span>s</span><span>.</span><span>c</span><span>o</span><span>m</span><b class="caret" id="ucar"></b></div></div>
+            <div class="body">
+              <div class="go" id="go">🌐 Open this website<small>👆 the link is up here</small></div>
+              <div class="brand" id="brand"><i></i>wellows</div>
+              <div class="ttl" id="ttl">Query Fan-Out Generator</div>
+              <div class="sub" id="sub">1 keyword → the searches people &amp; AI engines run</div>
+              <div class="chips"><span class="chip y" id="tc1">✅ Free</span><span class="chip" id="tc2">🚫 No account needed</span></div>
+            </div>
+          </div>
+          <div class="tag" id="ttag">🛠️ FREE TOOL</div>
+        </div>
+
+        <!-- screen part -->
+        <div id="more"><div class="pill y" id="morep">➕ Many other tools like this too</div></div>
+        <div class="top card" id="step">
+          <div class="sn"><span id="sn1">1</span><span id="sn2">2</span><span id="sn3">3</span><span id="sn4">4</span><span id="sn5">5</span></div>
+          <div class="st">
+            <div class="stt" id="st1">🔑 Enter your <b>keyword</b></div>
+            <div id="kc"><div class="chip" id="kc1">⭐ Primary</div><div class="chip" id="kc2">➕ Secondary</div><div class="chip" id="kc3">🌱 Seed</div></div>
+            <div class="stt" id="st2">🌐 Your <b>website</b><small>the site you want shown in AI search</small></div>
+            <div class="stt" id="st3">📧 Your <b>email</b><small>🔒 hidden here for privacy</small></div>
+            <div class="stt" id="st4">📍 Pick your <b>location</b><small>your target country</small></div>
+            <div class="stt" id="st5">⚡ Click <b>Generate queries</b><small>takes a few seconds</small></div>
+          </div>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="fb" id="fbox"><span class="bd" id="bd1">STEP 1</span><span class="bd" id="bd2">STEP 2</span><span class="bd" id="bd3">STEP 3</span><span class="bd" id="bd4">STEP 4</span><span class="bd" id="bd5">STEP 5</span></div>
+        <div id="rip"><i></i><b></b></div>
+
+        <div class="top card" id="res">
+          <div class="big"><span class="n" id="n35">35</span><span class="t">queries from<br />1 keyword 🤯<small>"ai seo agency" · India</small></span></div>
+          <div class="gw" id="g_rs"><div class="row"><div class="pill y" id="rs1">⏱️ Done in seconds</div><div class="pill" id="rs2">♻️ used before = instant</div></div></div>
+        </div>
+        <div class="cb" id="tbox"></div>
+
+        <div class="top card" id="all">
+          <div class="hd">📋 It lists <b>all the queries</b></div>
+          <div class="gw" id="g_a1"><div class="row"><div class="pill g" id="a1">✅ Cover them</div><span class="lbl" id="a1b"><svg class="ar" viewBox="0 0 64 40"><path d="M4 20h46M34 5l17 15-17 15" /></svg></span><div class="pill" id="a2">📦 your content gets picked</div></div></div>
+          <div class="gw" id="g_a3"><div class="row"><span class="lbl" id="a3">👀 Then see it in</span><div class="logos"><img src="assets/logos/openai.svg" /><img src="assets/logos/perplexity-color.svg" /><img src="assets/logos/gemini-color.svg" id="lgm" /><img src="assets/logos/google-color.svg" id="lgo" /></div><div class="pill y" id="a4">AI Overviews</div></div></div>
+        </div>
+
+        <div class="top card" id="cols">
+          <div class="hd">🔍 For every query you see</div>
+          <div class="grid">
+            <div class="cc" id="c1"><div class="a">Type</div><div class="b">equivalent · follow-up · broader</div></div>
+            <div class="cc" id="c2"><div class="a">Intent</div><div class="b">info · transactional · commercial</div></div>
+            <div class="cc" id="c3"><div class="a">Popularity</div><div class="b">score out of 100</div></div>
+            <div class="cc" id="c4"><div class="a">Relevance</div><div class="b">score out of 100</div></div>
+            <div class="cc" id="c5"><div class="a">Prominence</div><div class="b">score out of 100</div></div>
+            <div class="cc" id="c6"><div class="a">Tier</div><div class="b">1 · 2 · 3 = what to cover first</div></div>
+          </div>
+        </div>
+        <div class="card" id="tiers">
+          <div class="hd">🏷️ <b>Tier</b> = what to cover first</div>
+          <div class="tr t1" id="tr1"><span class="k">TIER 1</span>7 queries · cover these first</div>
+          <div class="tr t2" id="tr2"><span class="k">TIER 2</span>1 query · cover next</div>
+          <div class="tr t3" id="tr3"><span class="k">TIER 3</span>27 queries · lower priority</div>
+        </div>
+        <div class="top card" id="cvall"><div class="k2">COVER THEM ALL ✅</div><div class="k1">every query = one more way in</div></div>
+
+        <div id="pay">
+          <div id="p101">101%<small>your content shows up in</small></div>
+          <div class="aio" id="aio">
+            <div class="al"><img src="assets/logos/google-color.svg" />✨ AI Overview<span class="gm" id="gm"><img src="assets/logos/gemini-color.svg" />Gemini</span></div>
+            <div class="ln"></div><div class="ln me" id="me">⭐ your content</div><div class="ln s"></div>
+            <div class="srcs"><span class="lb">🔗 Sources:</span><div class="sc me" id="myw">🌐 your website ✓</div><div class="sc">site-2.com</div></div>
+          </div>
+        </div>
+
+        <div id="ctaf"><div class="pill" id="ctap">➕ Follow <b>@aiseovaibhav</b></div></div>
+        <div id="end"><div class="f">➕ Follow for Day 21</div><div class="sv">🛠️ 100 Days of Decoding AI SEO</div><div class="h">@aiseovaibhav</div></div>
+      </section>
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      const at = (x) => T(x);
+      const CUES = window.CUES = [];
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 98.933;
+      const SCREEN_T = T(1286 / 30);     // the pan to the monitor (tool card)
+      const CTA_T = T(2929 / 30);        // his own cut back to camera for the sign-off
+      const END_T = T(3052 / 30);        // held frame: the end card
+
+      // ---- the virtual camera on the straightened page (cam.js, written by tools/render_base.py) ----
+      const CAMF = window.CAM.f, F0 = window.CAM.F0;
+      const camAt = (t) => CAMF[Math.max(0, Math.min(CAMF.length - 1, Math.round(t * 30) - F0))];
+      const p2o = (c, x, y) => [(x - c[0]) * c[2] + 540, (y - c[1]) * c[2] + 960];
+      const lerpR = (a, b, e) => a.map((v, i) => v + (b[i] - v) * e);
+      const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+      // a box glued to the page: every output frame from t0 to t1 gets its rectangle (page coords from rectAt(t)) through the camera
+      function track(sel, t0, t1, rectAt, pad) {
+        const el = document.querySelector(sel);
+        for (let k = Math.round(t0 * 30); k <= Math.round(t1 * 30); k++) {
+          const t = k / 30, c = camAt(t), r = rectAt(t);
+          const [x0, y0] = p2o(c, r[0], r[1]), [x1, y1] = p2o(c, r[2], r[3]);
+          tl.set(el, { left: x0 - pad, top: y0 - pad, width: x1 - x0 + 2 * pad, height: y1 - y0 + 2 * pad }, t);
+        }
+      }
+      // rectangle that steps between targets: [[t, rect], ...], moving over d seconds after each t
+      const stepper = (keys, d) => (t) => {
+        let r = keys[0][1];
+        for (let i = 1; i < keys.length; i++) if (t >= keys[i][0]) r = lerpR(keys[i - 1][1], keys[i][1], smooth((t - keys[i][0]) / d));
+        return r;
+      };
+
+      function buildCaptions() {
+        const root = document.getElementById("captions");
+        CUES.forEach(([start, end, ws]) => {
+          const el = document.createElement("div");
+          el.className = "cap";
+          el.style.top = (start < SCREEN_T - 0.05 ? 1270 : start < CTA_T - 0.05 ? 1500 : 1230) + "px";   // under his chin / on the screen / sign-off shot
+          let on = false;
+          const words = ws.map(([t, w]) => {
+            const hl = on || w.startsWith("*");
+            if (w.startsWith("*")) on = true;
+            if (/\*[,?.!:]?$/.test(w)) on = false;
+            return { t, w: w.replace(/\*/g, ""), hl };
+          });
+          el.innerHTML = words.map((o) => `<span class="w${o.hl ? " hl" : ""}">${o.w}</span>`).join(" ");
+          root.appendChild(el);
+          tl.set(el, { opacity: 1 }, start);
+          tl.fromTo(el, { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2.4)", immediateRender: false }, start);
+          tl.set(el, { opacity: 0 }, Math.min(end, END_T));
+          const spans = [...el.querySelectorAll(".w")];
+          spans.forEach((sp, k) => {
+            const t0 = words[k].t, t1 = k + 1 < words.length ? words[k + 1].t : Math.min(end, t0 + 0.45);
+            const extra = words[k].hl ? " hl" : "";
+            tl.set(sp, { className: "w on" + extra }, t0);
+            tl.set(sp, { className: "w" + extra }, t1);
+          });
+        });
+      }
+
+      function build() {
+        buildCaptions();
+        tl.fromTo("#prog", { width: "0%" }, { width: "100%", duration: DUR, ease: "none" }, 0);
+        const flash = (t, o = 0.8) => tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+        const show = (id, t0, t1) => {
+          tl.fromTo(id, { opacity: 0, y: -40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)", immediateRender: false }, at(t0));
+          if (t1) tl.to(id, { opacity: 0, y: -20, scale: 0.96, duration: 0.2, ease: "power2.in" }, at(t1) - 0.2);
+        };
+        const pop = (id, t, from = {}) => tl.fromTo(id, { opacity: 0, scale: 0.5, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, at(t));
+        const slide = (id, t) => tl.fromTo(id, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, at(t));
+        const bump = (id, t, s = 1.08) => tl.fromTo(id, { scale: 1 }, { scale: s, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, at(t));
+        const fade = (id, t, d = 0.15) => tl.to(id, { opacity: 0, duration: d }, at(t) - d);
+        const natH = (el) => { const css = el.style.cssText; el.style.display = "flow-root"; el.style.height = "auto"; const h = el.offsetHeight; el.style.cssText = css; return h; };
+        const grow = (id, t, from = 0, d = 0.3) => {
+          const el = document.querySelector(id), h = natH(el);
+          tl.fromTo(el, { height: from }, { height: h, duration: d, ease: "power2.out", immediateRender: false }, at(t));
+          tl.set(el, { clipPath: "none", height: "auto" }, at(t) + d);
+          return h;
+        };
+
+        // ---- hook: 1 keyword -> 35 AI searches; Day 20; the tool's own result ----
+        tl.fromTo("#hook", { opacity: 0, scale: 0.85, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 0);
+        bump("#hook .q span", 0.62, 1.06);
+        tl.fromTo("#hday", { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.35, ease: "back.out(2.2)", immediateRender: false }, at(1.11));
+        grow("#g_shot", 2.32, 0, 0.35);
+        tl.fromTo("#shot", { opacity: 0, y: 60, rotationX: 35, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, at(2.32));
+        tl.fromTo("#shot .ring", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, at(2.91));
+        pop("#shot .tag", 3.42, { rotation: -12 });
+        tl.to("#hook", { opacity: 0, y: -20, duration: 0.18 }, at(4.12) - 0.18);
+
+        // ---- recap: last video = query fan-out: keyword / phrase / long-tail -> parts -> AI engines -> one compiled answer ----
+        show("#rc", 4.16, 17.92);
+        bump("#rc .hd b", 7.27);
+        grow("#g_rc1", 9.48);
+        const rcc = document.querySelectorAll("#rc1 .chip");
+        pop(rcc[0], 9.48, { y: 20 }); pop(rcc[1], 10.21, { y: 20 }); pop(rcc[2], 11.08, { y: 20 });
+        grow("#g_rc2", 12.50);
+        tl.fromTo("#rcl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, at(12.50));
+        tl.fromTo("#rc2 .mini", { opacity: 0, scale: 0.4, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, stagger: 0.1, ease: "back.out(2.2)", immediateRender: false }, at(12.79));
+        grow("#g_rc3", 13.47);
+        tl.fromTo("#rc3 .logos img", { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, stagger: 0.1, ease: "back.out(2.2)", immediateRender: false }, at(13.47));
+        tl.fromTo("#rca", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, at(15.34));
+        tl.fromTo("#rc3 .logos img", { y: 0 }, { y: -10, duration: 0.1, yoyo: true, repeat: 1, stagger: 0.06, ease: "sine.inOut", immediateRender: false }, at(15.34));
+        pop("#rcp", 16.73, { x: -30 });
+
+        // ---- but how do you know which queries you've covered, what to cover, what's missing ----
+        show("#how", 17.97, 25.46);
+        grow("#g_h1", 22.13); slide("#h1", 22.13);
+        grow("#g_h2", 24.04); slide("#h2", 24.04);
+        grow("#g_h3", 24.78); slide("#h3", 24.78);
+
+        // ---- topical cluster: your website + its topics -> SEO recommends you; but AI SEO is different ----
+        show("#tc", 25.50, 34.27);
+        pop("#nc", 27.00);
+        tl.to("#hub line", { strokeDashoffset: 0, duration: 0.35, stagger: 0.08, ease: "power2.out" }, at(28.93));
+        ["#t1", "#t3", "#t2", "#t4"].forEach((id, k) => tl.fromTo(id, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)", immediateRender: false }, at(29.10) + k * 0.12));
+        bump("#hub", 31.49, 1.04);
+        grow("#g_tcp", 33.27); pop("#tcp", 33.27, { y: 20 });
+        tl.fromTo("#diff", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(34.99) - 0.1);
+        bump("#diff .k2", 35.51, 1.1);
+        fade("#diff", 36.44, 0.18);
+
+        // ---- in AI SEO use the query fan-out technique; it's simple ----
+        tl.fromTo("#qf", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(36.48));
+        bump("#qf .k2", 37.78, 1.06); bump("#qf .k2", 40.59, 1.06);
+        grow("#g_qfs", 42.09); pop("#qfs", 42.09, { y: 20 });
+        tl.to("#qf", { opacity: 0, duration: 0.12 }, SCREEN_T - 0.12);
+
+        // ---- the tool: over the blurred page, the address typed in, then it opens ----
+        flash(SCREEN_T - 0.02, 0.7);
+        tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, SCREEN_T);
+        tl.fromTo("#tool", { opacity: 0, y: 120, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, SCREEN_T);
+        pop("#ttag", 43.10, { rotation: -16 });
+        const us = document.querySelectorAll("#tool .url span");
+        us.forEach((s, k) => tl.set(s, { display: "inline" }, at(43.53) + k * 0.075));
+        tl.fromTo("#ucar", { opacity: 1 }, { opacity: 0, duration: 0.28, repeat: 7, yoyo: true, ease: "steps(1)", immediateRender: false }, SCREEN_T);
+        tl.fromTo("#go", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, SCREEN_T + 0.25);
+        tl.to("#go", { opacity: 0, scale: 0.92, duration: 0.15 }, at(44.42) - 0.15);
+        tl.fromTo("#brand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, at(44.42));
+        tl.fromTo("#ttl", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, at(44.42) + 0.12);
+        tl.fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, at(44.80));
+        pop("#tc1", 44.80);
+        tl.fromTo("#tc2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, at(44.80) + 0.14);
+        bump("#brand", 45.97, 1.15);
+        const P1 = T(1392 / 30);
+        tl.to("#tool", { opacity: 0, scale: 1.12, y: -40, duration: 0.3, ease: "power2.in" }, P1 - 0.22);
+        tl.to("#dim", { opacity: 0, duration: 0.35 }, P1 - 0.1);
+
+        // ---- many other tools too ----
+        tl.fromTo("#morep", { opacity: 0, y: -30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(46.95));
+        fade("#morep", 48.70, 0.2);
+
+        // ---- the form, step by step; the box follows the page through the camera ----
+        const FLD = { seed: [400, 851, 924, 890], site: [400, 928, 924, 967], mail: [400, 1003, 924, 1043], loc: [400, 1080, 924, 1119], btn: [400, 1133, 924, 1168] };
+        const steps = [[50.37, "seed"], [55.43, "site"], [57.31, "mail"], [59.36, "loc"], [60.56, "btn"]];
+        const stepT = steps.map(([t]) => at(t));
+        show("#step", 49.75, 61.05);
+        steps.forEach(([t, f], i) => {
+          const n = i + 1, t0 = at(t), t1 = i + 1 < steps.length ? at(steps[i + 1][0]) : at(61.05);
+          const tn = n === 1 ? at(49.75) + 0.1 : t0;     // the card opens on step 1: its number is there from the start
+          tl.fromTo("#sn" + n, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, tn);
+          if (i) tl.to("#sn" + i, { opacity: 0, y: -60, duration: 0.2 }, t0);
+          if (n === 1) tl.fromTo("#st1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, at(49.75));
+          else tl.fromTo("#st" + n, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, t0);
+          if (i) tl.to("#st" + i, { opacity: 0, x: 30, duration: 0.2 }, t0);
+          if (i === 0) tl.to("#kc", { opacity: 0, duration: 0.2 }, stepT[1]);
+          tl.to(`#step .dots i:nth-child(${n})`, { backgroundColor: "#ffd426", duration: 0.2 }, tn);
+          tl.fromTo("#bd" + n, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, t0 + 0.08);
+          tl.to("#bd" + n, { opacity: 0, duration: 0.12 }, t1);
+        });
+        pop("#kc1", 51.32, { y: 16 }); pop("#kc2", 53.16, { y: 16 }); pop("#kc3", 54.26, { y: 16 });
+        tl.to("#kc1", { opacity: 0.45, duration: 0.2 }, at(53.16)); tl.to("#kc2", { opacity: 0.45, duration: 0.2 }, at(54.26));
+        bump("#kc3", 54.50, 1.12);
+        tl.fromTo("#fbox", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, stepT[0]);
+        tl.fromTo("#fbox", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, stepT[0]);
+        fade("#fbox", 60.92, 0.15);                 // gone as the page switches to "Generating your queries" (60.73)
+        track("#fbox", stepT[0], at(61.05), stepper(steps.map(([t, f]) => [at(t), FLD[f]]), 0.3), 6);
+        // click
+        const CLICK = at(60.70), cc = camAt(CLICK), [rx, ry] = p2o(cc, 670, 1146);
+        tl.set("#rip", { left: rx, top: ry }, 0);
+        tl.fromTo("#rip b", { opacity: 0.95, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.4, ease: "power2.out", immediateRender: false }, CLICK);
+        tl.fromTo("#rip i", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out", immediateRender: false }, CLICK);
+
+        // ---- results: 35 queries from 1 keyword, in seconds ----
+        show("#res", 61.45, 65.62);
+        const n35 = { v: 0 }, n35el = document.getElementById("n35");
+        for (let k = 0; k <= 12; k++) tl.set(n35el, { innerHTML: String(Math.round(35 * smooth(k / 12))) }, at(61.45) + 0.05 + k * 0.045);
+        grow("#g_rs", 63.47); pop("#rs1", 63.47, { x: -30 }); pop("#rs2", 64.78, { x: -30 });
+        tl.fromTo("#tbox", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(61.75));
+        fade("#tbox", 65.62, 0.15);
+        track("#tbox", at(61.75), at(65.62), () => [178, 822, 415, 900], 10);
+
+        // ---- all the queries -> cover them -> your content gets picked -> seen in AI search, Gemini, AI Overviews ----
+        show("#all", 66.70, 77.10);
+        grow("#g_a1", 70.88); pop("#a1", 70.88, { y: 20 });
+        tl.fromTo("#a1b", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, at(72.79));
+        pop("#a2", 72.79, { x: -30 });
+        grow("#g_a3", 74.47);
+        tl.fromTo("#a3", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, at(74.47));
+        const alg = document.querySelectorAll("#all .logos img");
+        tl.fromTo([alg[0], alg[1]], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.1, ease: "back.out(2.2)", immediateRender: false }, at(74.60));
+        pop("#lgm", 75.38); pop("#lgo", 75.90); pop("#a4", 76.03, { x: -20 });
+        // the query column, while the page sits still (header row at page y 872 from 67.0 s to 70.0 s)
+        tl.fromTo("#tbox", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, at(67.35));
+        tl.to("#tbox", { opacity: 0, duration: 0.15 }, at(69.95));
+        track("#tbox", at(67.35), at(69.95), () => [166, 848, 306, 1520], 6);
+
+        // ---- the columns, as he names them (header row at page y 787 from 78.0 s) ----
+        show("#cols", 77.70, 86.30);
+        const CL = { type: [306, 762, 436, 1480], intent: [438, 762, 556, 1480], pop: [640, 762, 748, 1480], rel: [750, 762, 852, 1480], prom: [854, 762, 962, 1480] };
+        const named = [[79.30, "type", "#c1"], [80.42, "intent", "#c2"], [83.11, "pop", "#c3"], [84.15, "rel", "#c4"], [85.19, "prom", "#c5"]];
+        named.forEach(([t, k, id], i) => {
+          pop(id, t, { y: 16 });
+          tl.set(id, { className: "cc on" }, at(t));
+          if (i + 1 < named.length) tl.set(id, { className: "cc" }, at(named[i + 1][0]));
+        });
+        pop("#c6", 86.10, { y: 16 }); tl.set("#c6", { className: "cc on" }, at(86.10));
+        bump("#c2", 81.51); bump("#c2", 81.99);
+        tl.fromTo("#tbox", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, at(79.30));
+        tl.to("#tbox", { opacity: 0, duration: 0.15 }, at(86.25));
+        track("#tbox", at(79.30), at(86.25), stepper(named.map(([t, k]) => [at(t), CL[k]]), 0.28), 4);
+        // tier: the page scrolls here, so the tiers get their own card over it
+        tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.8, duration: 0.2, immediateRender: false }, at(86.30));
+        tl.fromTo("#tiers", { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, at(86.30));
+        tl.fromTo("#tiers .tr", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.14, ease: "back.out(1.8)", immediateRender: false }, at(86.46));
+        tl.to("#tiers", { opacity: 0, scale: 0.96, duration: 0.2 }, at(87.70) - 0.2);
+        tl.to("#dim", { opacity: 0, duration: 0.25 }, at(87.70) - 0.15);
+        // cover them all
+        tl.fromTo("#cvall", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(88.30));
+        bump("#cvall .k2", 88.91, 1.08);
+        fade("#cvall", 90.05, 0.2);
+
+        // ---- 101% -> your content shows in AI Overviews / Gemini, your website as the source ----
+        tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.85, duration: 0.35, immediateRender: false }, at(90.05));
+        tl.fromTo("#p101", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, at(90.24));
+        tl.fromTo("#aio", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, at(92.28));
+        pop("#gm", 93.05, { x: 30 });
+        tl.to("#aio .ln", { scaleX: 1, duration: 0.4, stagger: 0.16, ease: "power2.out" }, at(93.68));
+        bump("#me", 94.30, 1.05);
+        tl.fromTo("#aio .lb", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, at(95.27));
+        pop("#myw", 95.40); pop("#aio .sc:not(.me)", 95.62);
+        bump("#myw", 96.53, 1.15);
+        tl.to("#pay", { opacity: 0, duration: 0.15 }, CTA_T - 0.12);
+        tl.to("#dim", { opacity: 0, duration: 0.12 }, CTA_T - 0.12);
+        flash(CTA_T - 0.02, 0.6);
+
+        // ---- sign-off: follow ----
+        tl.fromTo("#ctap", { opacity: 0, scale: 0.5, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, at(99.18));
+        bump("#ctap", 101.18, 1.08);
+        tl.to("#ctap", { opacity: 0, scale: 0.9, duration: 0.15 }, END_T - 0.05);
+
+        // ---- end card on the held, blurred last frame ----
+        tl.fromTo("#end .f", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, END_T + 0.12);
+        tl.fromTo("#end .sv", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, END_T + 0.34);
+        tl.fromTo("#end .h", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, END_T + 0.5);
+        tl.to("#end .f", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, END_T + 0.8);
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      }
+    </script>
+    <script src="captions.js"></script>
+    <script>document.fonts.ready.then(build);</script>
+  </body>
+</html>

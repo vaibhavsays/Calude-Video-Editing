@@ -11,7 +11,7 @@ Each link is a permanent GitHub Release download, so it keeps working.
 | 4 | One Week After | 383.1 MB | Done | `output/One_Week_After_Website_Live.mp4` |
 | 5 | AI Content (Day 18) | 444.1 MB | Done | `output/Day18_Copy_Paste_AI_Content.mp4` |
 | 6 | Query fan-out (Day 19) | 500.5 MB | Done | `output/Day19_Query_Fan_Out.mp4` |
-| 7 | Query fan-out practical (Day 20) | 537.3 MB | To edit | |
+| 7 | Query fan-out practical (Day 20) | 537.3 MB | Done | `output/Day20_Query_Fan_Out_Tool.mp4` |
 
 ## Links and checksums
 
@@ -37,3 +37,4 @@ Each link is a permanent GitHub Release download, so it keeps working.
 7. **Query fan-out practical (Day 20)**
    https://github.com/vaibhavsays/Calude-Video-Editing/releases/download/DAY20/Query.fan.out.practicle.day.20.mp4
    sha256 `20d5e3fa0b3a3557090d80409a0621147042e1b0820fb55fb1346a64a4704d69`
+   Edit note: the email address typed into the tool's form is blurred wherever it is on screen (privacy).
